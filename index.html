@@ -54,7 +54,7 @@
     background: linear-gradient(120deg, #60a5fa, #a78bfa);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .nav ul { display: flex; gap: 22px; list-style: none; }
+  .nav ul { display: flex; gap: 22px; list-style: none; min-width: 0; }
   .nav a { font-size: 13px; color: var(--muted); transition: color 0.2s; }
   .nav a:hover { color: #e2e8f0; }
 
@@ -89,9 +89,27 @@
     color: #a8b6cc; background: rgba(148, 163, 184, 0.1);
     border: 1px solid var(--line);
   }
+  .cta-row { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 12px 24px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .btn-primary {
+    color: #0b1220;
+    background: linear-gradient(120deg, #93c5fd, #c4b5fd);
+    box-shadow: 0 14px 32px -16px rgba(147, 197, 253, 0.9);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 38px -16px rgba(196, 181, 253, 0.95); }
+  .btn-ghost {
+    color: #cbd5e1; background: rgba(148, 163, 184, 0.07);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover { color: #fff; border-color: rgba(167, 139, 250, 0.55); }
 
   /* ---------- 通用区块 ---------- */
-  section { padding: 62px 0; scroll-margin-top: 70px; }
+  section { padding: 74px 0; scroll-margin-top: 70px; }
   .sec-head { margin-bottom: 32px; }
   .sec-head .kicker {
     font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
@@ -206,8 +224,11 @@
     .grid.g4 { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
-    .nav ul { display: none; }
-    .hero { padding: 66px 0 54px; }
+    .nav .shell { gap: 12px; }
+    .nav ul { gap: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .nav ul::-webkit-scrollbar { display: none; }
+    .nav li { flex: 0 0 auto; }
+    .hero { padding: 60px 0 48px; }
     section { padding: 46px 0; }
     .grid.g2, .flow { grid-template-columns: 1fr; }
     .card { padding: 18px 16px; }
@@ -241,6 +262,10 @@
     <span>新房</span>
     <span>租赁</span>
     <span>装修对接</span>
+  </div>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#contact">加我微信</a>
+    <a class="btn btn-ghost" href="#service">看看能帮什么</a>
   </div>
 </header>
 
