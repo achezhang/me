@@ -254,6 +254,71 @@
     font-size: 12.5px; color: var(--warn-ink); line-height: 1.8;
   }
 
+  /* ---------- 限购速查表 ---------- */
+  .lead { margin: 0 20px 14px; font-size: 13px; color: var(--ink-2); line-height: 1.9; }
+  .lead strong { color: var(--ink); }
+  .tbl-wrap {
+    margin: 0 20px 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.15);
+  }
+  .tbl { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 12.5px; }
+  .tbl thead th {
+    text-align: left; white-space: nowrap;
+    padding: 10px 12px;
+    background: rgba(0, 200, 120, 0.1);
+    color: var(--green-deep);
+    font-weight: 600; letter-spacing: 0.02em;
+    border-bottom: 1px solid var(--line);
+  }
+  .tbl thead th i {
+    display: block; font-style: normal;
+    font-size: 11px; font-weight: 400;
+    color: var(--ink-3); margin-top: 2px; letter-spacing: 0;
+  }
+  .tbl td, .tbl tbody th {
+    padding: 11px 12px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+    vertical-align: top;
+    line-height: 1.7;
+    font-weight: 400;
+    text-align: left;
+  }
+  .tbl tbody th {
+    position: sticky; left: 0; z-index: 1;
+    background: var(--card);
+    border-right: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tbl td b { color: var(--green-deep); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .tbl td i, .tbl tbody th i {
+    display: block; font-style: normal;
+    font-size: 11px; color: var(--ink-3);
+    margin-top: 2px; font-weight: 400;
+    white-space: normal;
+  }
+  .tbl td.mute { color: var(--ink-3); }
+  .notes { margin: 0 20px 4px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .notes li {
+    list-style: none; position: relative;
+    padding-left: 15px;
+    font-size: 12.5px; color: var(--ink-2); line-height: 1.85;
+  }
+  .notes li + li { margin-top: 4px; }
+  .notes li::before {
+    content: ""; position: absolute; left: 0; top: 11px;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--dot);
+  }
+  .notes li b, .notes li strong { color: var(--ink); font-weight: 600; }
+  .src { margin: 12px 20px 18px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
+
   /* ---------- 交割工具包 ---------- */
   .tool {
     margin: 0 20px 18px;
@@ -316,6 +381,10 @@
     .step:not(:last-child)::after { left: -42px; top: 52px; border-left-width: 4px; border-right-width: 4px; border-top-width: 7px; }
     .step .body::before { left: -20px; width: 20px; top: 22px; }
     summary { padding: 15px 15px; font-size: 15px; }
+    .lead { margin: 0 15px 12px; }
+    .tbl-wrap { margin: 0 15px 12px; }
+    .notes { margin: 0 15px 4px; }
+    .src { margin: 10px 15px 15px; }
     .kps { padding: 0 15px 15px 15px; }
     .kps li { font-size: 13px; }
     .tool { margin: 0 15px 15px; padding: 13px 13px 12px; }
@@ -357,14 +426,127 @@
     <div class="step">
       <div class="num">01</div>
       <div class="body">
-        <details class="card">
+        <details class="card" open>
           <summary>购房资质确认<span class="arrow">▾</span></summary>
-          <ul class="kps">
-            <li>先确认<strong>能不能买</strong>：沪籍 / 非沪籍、已婚 / 单身、名下已有几套房，决定可买套数。</li>
-            <li>非沪籍看社保或个税<strong>连续缴纳</strong>记录，断缴、补缴都可能影响认定。</li>
-            <li>再看<strong>能不能贷</strong>：征信、收入流水、负债率，公积金与商贷额度分开算。</li>
-            <li>这一步先做，别等看中房子才发现没资格。</li>
+          <p class="lead">上海限购卡的是<strong>住宅</strong>，而且只卡<strong>外环内的套数</strong>，外环外基本放开。商住、使用权房是另一套规则，先对号入座。</p>
+
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>购房群体</th>
+                  <th>住宅 · 外环内</th>
+                  <th>住宅 · 外环外</th>
+                  <th>商住<i>公寓式办公 / 公寓式酒店</i></th>
+                  <th>使用权房<i>公有住房承租权</i></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>本市户籍家庭 / 沪籍成年单身</th>
+                  <td><b>2 套</b></td>
+                  <td><b>不限</b></td>
+                  <td>不限购<i>不占住宅套数</i></td>
+                  <td>可买<i>家庭已有 2 户（套）及以上不行</i></td>
+                </tr>
+                <tr>
+                  <th>沪籍·多子女家庭<i>二孩及以上，至少 1 名未成年</i></th>
+                  <td><b>3 套</b></td>
+                  <td><b>不限</b></td>
+                  <td>不限购</td>
+                  <td>可买</td>
+                </tr>
+                <tr>
+                  <th>非沪籍·社保或个税满 1 年</th>
+                  <td><b>1 套</b></td>
+                  <td><b>不限</b></td>
+                  <td>不限购</td>
+                  <td class="mute">不可<i>只限本市户籍</i></td>
+                </tr>
+                <tr>
+                  <th>非沪籍·满 3 年</th>
+                  <td><b>2 套</b></td>
+                  <td><b>不限</b></td>
+                  <td>不限购</td>
+                  <td class="mute">不可</td>
+                </tr>
+                <tr>
+                  <th>非沪籍·持居住证满 5 年<i>无需社保</i></th>
+                  <td><b>1 套</b></td>
+                  <td><b>1 套</b><i>外环外也计入</i></td>
+                  <td>不限购</td>
+                  <td class="mute">不可</td>
+                </tr>
+                <tr>
+                  <th>非沪籍·居住证积分达标 + 满 3 年</th>
+                  <td><b>2 套</b><i>按沪籍执行</i></td>
+                  <td><b>不限</b></td>
+                  <td>不限购</td>
+                  <td class="mute">不可</td>
+                </tr>
+                <tr>
+                  <th>非沪籍·多子女家庭<i>满 1 年 / 满 3 年</i></th>
+                  <td><b>2 套 / 3 套</b></td>
+                  <td><b>不限</b></td>
+                  <td>不限购</td>
+                  <td class="mute">不可</td>
+                </tr>
+                <tr>
+                  <th>境外个人<i>外国人、港澳台、华侨</i></th>
+                  <td><b>1 套</b><i>全市，外环外也计入</i></td>
+                  <td><b>计入</b></td>
+                  <td>不限购</td>
+                  <td class="mute">不可</td>
+                </tr>
+                <tr>
+                  <th>境内企业<i>含一手、二手住宅</i></th>
+                  <td><b>原则 1 套</b><i>设立满 5 年 + 累计纳税 100 万 + 10 名职工社保公积金满 5 年</i></td>
+                  <td><b>同左</b></td>
+                  <td>不限购</td>
+                  <td class="mute">不可<i>政府指定企业除外</i></td>
+                </tr>
+                <tr>
+                  <th>原籍上海的现役军人</th>
+                  <td><b>2 套</b><i>按沪籍家庭执行</i></td>
+                  <td><b>不限</b></td>
+                  <td>不限购</td>
+                  <td>视户籍情况</td>
+                </tr>
+                <tr>
+                  <th>驻沪部队·外省市籍现役军人<i>军官 / 士官</i></th>
+                  <td><b>1 套</b><i>免社保、个税证明</i></td>
+                  <td><b>不限</b></td>
+                  <td>不限购</td>
+                  <td class="mute">不可</td>
+                </tr>
+                <tr>
+                  <th>在站博士后 / 学生集体户博士生<i>户口段“100”的博士后、本市学生集体户口博士研究生</i></th>
+                  <td><b>1 套</b><i>免社保、个税证明</i></td>
+                  <td><b>不限</b></td>
+                  <td>不限购</td>
+                  <td class="mute">不可</td>
+                </tr>
+                <tr>
+                  <th>外地户籍本科 / 硕士在读<i>学生集体户口</i></th>
+                  <td class="mute">不可买</td>
+                  <td class="mute">不可买</td>
+                  <td>不限购</td>
+                  <td class="mute">不可</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul class="notes">
+            <li><strong>套数怎么数</strong>：已登记产权的、已网签的、新房已认购的，三种都算；一套房两个家庭共有，两家各算一套。</li>
+            <li><strong>外环外的住房不计入套数</strong>，只有境外个人和持居住证满 5 年的人例外。</li>
+            <li>社保、个税必须<strong>连续</strong>缴纳，补缴不认；非沪籍卖掉名下全部住房后可置换 1 套，免社保证明。</li>
+            <li><strong>商住</strong>确实不限购，但用途登记为「居住」的酒店式公寓仍按住宅限购；商住不能落户、没有学区、不能用公积金，首付 30% 起、贷款年限短，水电按商用价。</li>
+            <li><strong>使用权房</strong>走「公有住房差价换房」流程，只限本市户籍，独用成套公房的承租权不能有偿转让，不能按揭、要全款，但<strong>不占商品住房套数</strong>。</li>
+            <li>企业买的住宅（2018 年 7 月 3 日后购入）要满 5 年才能再上市交易；买 2000 年前竣工、70㎡ 以下二手房给职工租住，不限套数。</li>
           </ul>
+
+          <p class="src">口径按 2026 年 2 月 26 日施行的「沪七条」及 2025 年 8 月 26 日六部门通知整理，参照上海市房地产交易中心限购问答。个案以各区交易中心窗口审核为准，可拨 962269 确认。</p>
         </details>
       </div>
     </div>
