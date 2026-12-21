@@ -305,7 +305,6 @@
     white-space: normal;
   }
   .tbl td.mute { color: var(--ink-3); }
-  .tbl-hint { display: none; }
   .notes { margin: 0 20px 4px; padding-top: 12px; border-top: 1px dashed var(--line); }
   .notes li {
     list-style: none; position: relative;
@@ -384,10 +383,27 @@
     .step .body::before { left: -20px; width: 20px; top: 22px; }
     summary { padding: 15px 15px; font-size: 15px; }
     .lead { margin: 0 15px 12px; }
-    .tbl-wrap { margin: 0 15px 12px; }
-    .tbl { min-width: 620px; }
-    .tbl tbody th { white-space: nowrap; }
-    .tbl-hint { display: block; margin: -6px 15px 10px; font-size: 11px; color: var(--ink-3); text-align: right; }
+    .tbl-wrap { margin: 0 15px 12px; overflow: visible; border: 0; background: none; border-radius: 0; }
+    .tbl, .tbl tbody, .tbl tr, .tbl tbody th, .tbl td { display: block; width: auto; }
+    .tbl thead { display: none; }
+    .tbl tr {
+      border: 1px solid var(--line); border-radius: 10px;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 10px 12px 4px; margin-bottom: 8px;
+    }
+    .tbl tbody th {
+      position: static; border: 0; border-right: 0; background: none;
+      padding: 0 0 4px; font-size: 13px;
+    }
+    .tbl td { border: 0; border-top: 1px dashed rgba(255, 255, 255, 0.07); padding: 5px 0; font-size: 12px; }
+    .tbl tr > td:first-of-type { border-top: 0; }
+    .tbl td::before {
+      content: attr(data-l); display: inline-block;
+      width: 62px; white-space: nowrap;
+      color: var(--ink-3); font-size: 11px;
+    }
+    .tbl td b { font-size: 12.5px; }
+    .tbl td i { display: inline; margin-top: 0; margin-left: 4px; font-size: 11px; }
     .notes { margin: 0 15px 4px; }
     .src { margin: 10px 15px 15px; }
     .kps { padding: 0 15px 15px 15px; }
@@ -449,99 +465,98 @@
               <tbody>
                 <tr>
                   <th>本市户籍家庭 / 沪籍成年单身</th>
-                  <td><b>2 套</b></td>
-                  <td><b>不限</b></td>
-                  <td>不限购<i>不占住宅套数</i></td>
-                  <td>可买<i>家庭已有 2 户（套）及以上不行</i></td>
+                  <td data-l="外环内"><b>2 套</b></td>
+                  <td data-l="外环外"><b>不限</b></td>
+                  <td data-l="商住">不限购<i>不占住宅套数</i></td>
+                  <td data-l="使用权房">可买<i>家庭已有 2 户（套）及以上不行</i></td>
                 </tr>
                 <tr>
                   <th>沪籍·多子女家庭<i>二孩及以上，至少 1 名未成年</i></th>
-                  <td><b>3 套</b></td>
-                  <td><b>不限</b></td>
-                  <td>不限购</td>
-                  <td>可买</td>
+                  <td data-l="外环内"><b>3 套</b></td>
+                  <td data-l="外环外"><b>不限</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房">可买</td>
                 </tr>
                 <tr>
                   <th>非沪籍·社保或个税满 1 年</th>
-                  <td><b>1 套</b></td>
-                  <td><b>不限</b></td>
-                  <td>不限购</td>
-                  <td class="mute">不可<i>只限本市户籍</i></td>
+                  <td data-l="外环内"><b>1 套</b></td>
+                  <td data-l="外环外"><b>不限</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可<i>只限本市户籍</i></td>
                 </tr>
                 <tr>
                   <th>非沪籍·满 3 年</th>
-                  <td><b>2 套</b></td>
-                  <td><b>不限</b></td>
-                  <td>不限购</td>
-                  <td class="mute">不可</td>
+                  <td data-l="外环内"><b>2 套</b></td>
+                  <td data-l="外环外"><b>不限</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
                   <th>非沪籍·持居住证满 5 年<i>无需社保</i></th>
-                  <td><b>1 套</b></td>
-                  <td><b>1 套</b><i>外环外也计入</i></td>
-                  <td>不限购</td>
-                  <td class="mute">不可</td>
+                  <td data-l="外环内"><b>1 套</b></td>
+                  <td data-l="外环外"><b>1 套</b><i>外环外也计入</i></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
                   <th>非沪籍·居住证积分达标 + 满 3 年</th>
-                  <td><b>2 套</b><i>按沪籍执行</i></td>
-                  <td><b>不限</b></td>
-                  <td>不限购</td>
-                  <td class="mute">不可</td>
+                  <td data-l="外环内"><b>2 套</b><i>按沪籍执行</i></td>
+                  <td data-l="外环外"><b>不限</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
                   <th>非沪籍·多子女家庭<i>满 1 年 / 满 3 年</i></th>
-                  <td><b>2 套 / 3 套</b></td>
-                  <td><b>不限</b></td>
-                  <td>不限购</td>
-                  <td class="mute">不可</td>
+                  <td data-l="外环内"><b>2 套 / 3 套</b></td>
+                  <td data-l="外环外"><b>不限</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
                   <th>境外个人<i>外国人、港澳台、华侨</i></th>
-                  <td><b>1 套</b><i>全市，外环外也计入</i></td>
-                  <td><b>计入</b></td>
-                  <td>不限购</td>
-                  <td class="mute">不可</td>
+                  <td data-l="外环内"><b>1 套</b><i>全市，外环外也计入</i></td>
+                  <td data-l="外环外"><b>计入</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
                   <th>境内企业<i>含一手、二手住宅</i></th>
-                  <td><b>原则 1 套</b><i>设立满 5 年 + 本市累计纳税 100 万 + 10 名职工</i></td>
-                  <td><b>同左</b></td>
-                  <td>不限购</td>
-                  <td class="mute">不可<i>政府指定企业除外</i></td>
+                  <td data-l="外环内"><b>原则 1 套</b><i>设立满 5 年 + 本市累计纳税 100 万 + 10 名职工</i></td>
+                  <td data-l="外环外"><b>同左</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可<i>政府指定企业除外</i></td>
                 </tr>
                 <tr>
                   <th>原籍上海的现役军人</th>
-                  <td><b>2 套</b><i>按沪籍家庭执行</i></td>
-                  <td><b>不限</b></td>
-                  <td>不限购</td>
-                  <td>视户籍情况</td>
+                  <td data-l="外环内"><b>2 套</b><i>按沪籍家庭执行</i></td>
+                  <td data-l="外环外"><b>不限</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房">视户籍情况</td>
                 </tr>
                 <tr>
                   <th>驻沪部队·外省市籍现役军人<i>军官 / 士官</i></th>
-                  <td><b>1 套</b><i>免社保、个税证明</i></td>
-                  <td><b>不限</b></td>
-                  <td>不限购</td>
-                  <td class="mute">不可</td>
+                  <td data-l="外环内"><b>1 套</b><i>免社保、个税证明</i></td>
+                  <td data-l="外环外"><b>不限</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
                   <th>在站博士后 / 学生集体户博士生<i>户口段“100”的博士后、本市学生集体户口博士研究生</i></th>
-                  <td><b>1 套</b><i>免社保、个税证明</i></td>
-                  <td><b>不限</b></td>
-                  <td>不限购</td>
-                  <td class="mute">不可</td>
+                  <td data-l="外环内"><b>1 套</b><i>免社保、个税证明</i></td>
+                  <td data-l="外环外"><b>不限</b></td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
                   <th>外地户籍本科 / 硕士在读<i>学生集体户口</i></th>
-                  <td class="mute">不可买</td>
-                  <td class="mute">不可买</td>
-                  <td>不限购</td>
-                  <td class="mute">不可</td>
+                  <td data-l="外环内" class="mute">不可买</td>
+                  <td data-l="外环外" class="mute">不可买</td>
+                  <td data-l="商住">不限购</td>
+                  <td data-l="使用权房" class="mute">不可</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="tbl-hint">表格可左右滑动 →</p>
 
           <ul class="notes">
             <li><strong>套数怎么数</strong>：已登记产权的、已网签的、新房已认购的，三种都算；一套房两个家庭共有，两家各算一套。</li>
