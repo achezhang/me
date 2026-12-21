@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
 <title>静安的阿朝爱找房 · 实话实说房</title>
+<meta name="description" content="上海链家经纪人张朝（阿朝）的名片与联系方式，覆盖全上海二手房、新房、租赁与装修。">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -12,14 +14,15 @@
     align-items: center;
     justify-content: center;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: radial-gradient(circle at 30% 20%, #1e293b 0%, #0f172a 60%, #020617 100%);
+    background: radial-gradient(circle at 30% 12%, #1e293b 0%, #0f172a 58%, #020617 100%);
     color: #e2e8f0;
     text-align: center;
-    padding: 32px 24px;
+    padding: 52px 20px 44px;
   }
-  .card { max-width: 720px; }
+  .wrap { width: 100%; max-width: 660px; }
+
   h1 {
-    font-size: clamp(28px, 6.4vw, 52px);
+    font-size: clamp(26px, 6vw, 46px);
     letter-spacing: 0.06em;
     font-weight: 700;
     line-height: 1.35;
@@ -29,24 +32,23 @@
     color: transparent;
   }
   .divider {
-    width: 56px;
+    width: 54px;
     height: 3px;
     border-radius: 2px;
-    margin: 28px auto 24px;
+    margin: 24px auto 20px;
     background: linear-gradient(90deg, #60a5fa, #a78bfa);
     opacity: 0.85;
   }
   .subtitle {
-    font-size: clamp(15px, 2.6vw, 20px);
-    letter-spacing: 0.32em;
-    text-indent: 0.32em;
+    font-size: clamp(14px, 2.4vw, 19px);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
     color: #cbd5e1;
     font-weight: 500;
   }
   .subtitle .dot {
     display: inline-block;
-    width: 7px;
-    height: 7px;
+    width: 7px; height: 7px;
     border-radius: 50%;
     background: #34d399;
     margin-right: 12px;
@@ -54,13 +56,79 @@
     text-indent: 0;
     box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
   }
+  .tags {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .tags span {
+    font-size: 12.5px;
+    line-height: 1;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: #a8b6cc;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+  }
+
+  .bizcard { margin-top: 38px; }
+  .frame {
+    position: relative;
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 24px 60px -18px rgba(2, 6, 23, 0.9), 0 0 0 1px rgba(148, 163, 184, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .frame:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 30px 70px -18px rgba(2, 6, 23, 0.95), 0 0 0 1px rgba(167, 139, 250, 0.5);
+  }
+  .frame img { display: block; width: 100%; height: auto; }
+  .hint {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #8595ac;
+    letter-spacing: 0.04em;
+  }
+  .hint b { color: #c4b5fd; font-weight: 600; }
+  .foot {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #5c6b81;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 40px 16px 36px; }
+    .bizcard { margin-top: 30px; }
+    .hint { font-size: 12.5px; line-height: 1.7; }
+  }
 </style>
 </head>
 <body>
-  <div class="card">
+  <main class="wrap">
     <h1>静安的阿朝爱找房</h1>
     <div class="divider"></div>
     <p class="subtitle"><span class="dot"></span>实话实说房</p>
-  </div>
+    <div class="tags">
+      <span>全上海</span>
+      <span>二手房</span>
+      <span>新房</span>
+      <span>租赁</span>
+      <span>装修</span>
+    </div>
+
+    <section class="bizcard">
+      <a class="frame" href="assets/card.webp" target="_blank" rel="noopener" title="点开看大图">
+        <img src="assets/card.webp" alt="上海链家 AChE 张朝 的名片，手机 18301820831，微信二维码" width="1516" height="905">
+      </a>
+      <p class="hint">长按名片 <b>识别图中二维码</b>，微信直接加我</p>
+      <p class="foot">上海链家 · AChE 张朝 · 静安</p>
+    </section>
+  </main>
 </body>
 </html>
