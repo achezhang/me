@@ -3,417 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#0f172a">
 <link rel="icon" href="assets/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <title>静安的阿朝爱找房 · 实话实说房</title>
-<meta name="description" content="上海链家经纪人张朝（阿朝）：静安为主，覆盖全上海二手房、新房、租赁与装修对接。">
-<meta property="og:title" content="静安的阿朝爱找房 · 实话实说房">
-<meta property="og:description" content="上海链家经纪人张朝（阿朝）：静安为主，覆盖全上海二手房、新房、租赁与装修对接。">
-<meta property="og:type" content="profile">
+<meta name="description" content="上海链家经纪人张朝（阿朝）的名片与微信二维码。">
 <style>
-  :root {
-    --bg: #0b1220;
-    --card: rgba(148, 163, 184, 0.07);
-    --line: rgba(148, 163, 184, 0.16);
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --dim: #64748b;
-    --accent: #a78bfa;
-  }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background:
-      radial-gradient(circle at 20% 0%, #1b2740 0%, transparent 45%),
-      radial-gradient(circle at 85% 12%, #241a3b 0%, transparent 42%),
-      var(--bg);
-    color: var(--text);
-    line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
+    background: radial-gradient(circle at 30% 12%, #1e293b 0%, #0f172a 58%, #020617 100%);
+    color: #e2e8f0;
+    text-align: center;
+    padding: 52px 20px 44px;
   }
-  a { color: inherit; text-decoration: none; }
-  .shell { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 22px; }
+  .wrap { width: 100%; max-width: 660px; }
 
-  /* ---------- 顶部导航 ---------- */
-  .nav {
-    position: sticky; top: 0; z-index: 20;
-    backdrop-filter: blur(14px);
-    background: rgba(11, 18, 32, 0.82);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-  }
-  .nav .shell {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 58px; gap: 16px;
-  }
-  .nav .brand { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
-  .nav .brand span {
-    background: linear-gradient(120deg, #60a5fa, #a78bfa);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-  }
-  .nav ul { display: flex; gap: 22px; list-style: none; min-width: 0; }
-  .nav a { font-size: 13px; color: var(--muted); transition: color 0.2s; }
-  .nav a:hover { color: #e2e8f0; }
-
-  /* ---------- 主视觉 ---------- */
-  .hero { padding: 92px 0 76px; text-align: center; }
-  .hero h1 {
-    font-size: clamp(28px, 6.2vw, 50px);
+  h1 {
+    font-size: clamp(26px, 6vw, 46px);
     letter-spacing: 0.06em;
     font-weight: 700;
     line-height: 1.35;
     background: linear-gradient(120deg, #60a5fa, #a78bfa 50%, #f472b6);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
   .divider {
-    width: 54px; height: 3px; border-radius: 2px;
-    margin: 26px auto 22px;
+    width: 54px;
+    height: 3px;
+    border-radius: 2px;
+    margin: 24px auto 20px;
     background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    opacity: 0.85;
   }
   .subtitle {
-    font-size: clamp(14px, 2.4vw, 18px);
-    letter-spacing: 0.3em; text-indent: 0.3em;
-    color: #cbd5e1; font-weight: 500;
+    font-size: clamp(14px, 2.4vw, 19px);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    color: #cbd5e1;
+    font-weight: 500;
   }
   .subtitle .dot {
-    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-    background: #34d399; margin-right: 12px; vertical-align: middle;
-    text-indent: 0; box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
-  }
-  .tags { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .tags span {
-    font-size: 12.5px; padding: 8px 13px; border-radius: 999px;
-    color: #a8b6cc; background: rgba(148, 163, 184, 0.1);
-    border: 1px solid var(--line);
-  }
-  .cta-row { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 12px 24px; border-radius: 999px;
-    font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
-  }
-  .btn-primary {
-    color: #0b1220;
-    background: linear-gradient(120deg, #93c5fd, #c4b5fd);
-    box-shadow: 0 14px 32px -16px rgba(147, 197, 253, 0.9);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 38px -16px rgba(196, 181, 253, 0.95); }
-  .btn-ghost {
-    color: #cbd5e1; background: rgba(148, 163, 184, 0.07);
-    border: 1px solid var(--line);
-  }
-  .btn-ghost:hover { color: #fff; border-color: rgba(167, 139, 250, 0.55); }
-
-  /* ---------- 通用区块 ---------- */
-  section { padding: 74px 0; scroll-margin-top: 70px; }
-  .sec-head { margin-bottom: 32px; }
-  .sec-head .kicker {
-    font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
-    color: var(--accent); opacity: 0.85;
-  }
-  .sec-head h2 {
-    font-size: clamp(21px, 3.6vw, 28px);
-    font-weight: 700; letter-spacing: 0.02em; margin-top: 10px;
-  }
-  .sec-head p { color: var(--muted); font-size: 14.5px; margin-top: 10px; max-width: 62ch; }
-
-  .grid { display: grid; gap: 14px; }
-  .grid.g2 { grid-template-columns: repeat(2, 1fr); }
-  .grid.g4 { grid-template-columns: repeat(4, 1fr); }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px 20px;
-    transition: border-color 0.25s, transform 0.25s;
-  }
-  .card:hover { border-color: rgba(167, 139, 250, 0.42); transform: translateY(-2px); }
-  .card h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.01em; }
-  .card p { font-size: 13.5px; color: var(--muted); line-height: 1.8; }
-  .card .no {
-    display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
-    margin-bottom: 10px; letter-spacing: 0.1em;
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    margin-right: 12px;
+    vertical-align: middle;
+    text-indent: 0;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
   }
 
-  /* ---------- 关于我 ---------- */
-  .about p { font-size: 15px; color: #cbd5e1; margin-bottom: 14px; }
-  .about p:last-child { margin-bottom: 0; }
-  .about strong { color: #e9d5ff; font-weight: 600; }
-
-  /* ---------- 流程 ---------- */
-  .flow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .flow-col {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; padding: 24px 22px;
-  }
-  .flow-col h3 {
-    font-size: 14px; letter-spacing: 0.12em; color: var(--accent);
-    font-weight: 600; margin-bottom: 18px;
-  }
-  .steps { list-style: none; counter-reset: s; }
-  .steps li {
-    position: relative; padding-left: 34px; padding-bottom: 16px;
-    font-size: 14px; color: #cbd5e1;
-  }
-  .steps li:last-child { padding-bottom: 0; }
-  .steps li::before {
-    counter-increment: s; content: counter(s);
-    position: absolute; left: 0; top: 2px;
-    width: 22px; height: 22px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 600; color: #0b1220;
-    background: linear-gradient(135deg, #93c5fd, #c4b5fd);
-  }
-  .steps li::after {
-    content: ""; position: absolute; left: 10.5px; top: 26px; bottom: 2px;
-    width: 1px; background: var(--line);
-  }
-  .steps li:last-child::after { display: none; }
-  .steps li b { display: block; font-weight: 600; color: #e2e8f0; font-size: 14px; }
-  .steps li span { color: var(--dim); font-size: 12.5px; }
-
-  /* ---------- FAQ ---------- */
-  .faq { display: grid; gap: 10px; }
-  details {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 0 20px; overflow: hidden;
-  }
-  details[open] { border-color: rgba(167, 139, 250, 0.4); }
-  summary {
-    cursor: pointer; list-style: none; padding: 17px 0;
-    font-size: 14.5px; font-weight: 500; display: flex; gap: 12px; align-items: flex-start;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary::after {
-    content: "+"; margin-left: auto; color: var(--accent);
-    font-size: 16px; line-height: 1; transition: transform 0.2s;
-  }
-  details[open] summary::after { content: "–"; }
-  details p { font-size: 13.5px; color: var(--muted); padding: 0 0 18px; line-height: 1.85; }
-
-  /* ---------- 联系 ---------- */
-  .contact { text-align: center; padding-bottom: 40px; }
+  .bizcard { margin-top: 40px; }
   .frame {
-    display: block; border-radius: 16px; overflow: hidden; background: #fff;
-    box-shadow: 0 26px 64px -20px rgba(2, 6, 23, 0.95), 0 0 0 1px rgba(148, 163, 184, 0.2);
+    display: block;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 24px 60px -18px rgba(2, 6, 23, 0.9), 0 0 0 1px rgba(148, 163, 184, 0.22);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
   .frame:hover {
     transform: translateY(-3px);
-    box-shadow: 0 32px 74px -20px rgba(2, 6, 23, 1), 0 0 0 1px rgba(167, 139, 250, 0.5);
+    box-shadow: 0 30px 70px -18px rgba(2, 6, 23, 0.95), 0 0 0 1px rgba(167, 139, 250, 0.5);
   }
   .frame img { display: block; width: 100%; height: auto; }
-  .contact .hint { margin-top: 20px; font-size: 13px; color: #8595ac; }
-  .contact .hint b { color: #c4b5fd; font-weight: 600; }
-  .contact .lines { margin-top: 6px; font-size: 12.5px; color: var(--dim); line-height: 2; }
-
-  footer {
-    border-top: 1px solid rgba(148, 163, 184, 0.1);
-    padding: 24px 0 34px; text-align: center;
-    font-size: 12px; color: #4b5a71; line-height: 1.9;
+  .hint {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #8595ac;
+    letter-spacing: 0.04em;
   }
+  .hint b { color: #c4b5fd; font-weight: 600; }
 
-  @media (max-width: 720px) {
-    .nav ul { gap: 14px; }
-    .nav a { font-size: 12px; }
-    .nav .brand { font-size: 13px; }
-    .grid.g4 { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 560px) {
-    .nav .shell { gap: 12px; }
-    .nav ul { gap: 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .nav ul::-webkit-scrollbar { display: none; }
-    .nav li { flex: 0 0 auto; }
-    .hero { padding: 60px 0 48px; }
-    section { padding: 46px 0; }
-    .grid.g2, .flow { grid-template-columns: 1fr; }
-    .card { padding: 18px 16px; }
+  @media (max-width: 480px) {
+    body { padding: 40px 16px 36px; }
+    .bizcard { margin-top: 30px; }
+    .hint { font-size: 12.5px; line-height: 1.7; }
   }
 </style>
 </head>
 <body>
+  <main class="wrap">
+    <h1>静安的阿朝爱找房</h1>
+    <div class="divider"></div>
+    <p class="subtitle"><span class="dot"></span>实话实说房</p>
 
-<nav class="nav">
-  <div class="shell">
-    <div class="brand"><span>静安的阿朝爱找房</span></div>
-    <ul>
-      <li><a href="#about">关于我</a></li>
-      <li><a href="#service">能帮你做什么</a></li>
-      <li><a href="#why">为什么找我</a></li>
-      <li><a href="#flow">流程</a></li>
-      <li><a href="#faq">常见问题</a></li>
-      <li><a href="#contact">联系我</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero shell">
-  <h1>静安的阿朝爱找房</h1>
-  <div class="divider"></div>
-  <p class="subtitle"><span class="dot"></span>实话实说房</p>
-  <div class="tags">
-    <span>静安为主</span>
-    <span>全上海覆盖</span>
-    <span>二手房</span>
-    <span>新房</span>
-    <span>租赁</span>
-    <span>装修对接</span>
-  </div>
-  <div class="cta-row">
-    <a class="btn btn-primary" href="#contact">加我微信</a>
-    <a class="btn btn-ghost" href="#service">看看能帮什么</a>
-  </div>
-</header>
-
-<section id="about" class="shell">
-  <div class="sec-head">
-    <div class="kicker">About</div>
-    <h2>我是谁</h2>
-  </div>
-  <div class="about">
-    <p>我叫<strong>张朝</strong>，链家经纪人，客户习惯叫我“阿朝”。常年在静安跑盘，“静安的阿朝爱找房”就是我的日常。</p>
-    <p>做的是<strong>全上海</strong>的二手房、新房、租赁和装修对接，但重心一直在静安——这里的小区、楼栋朝向、物业脾气、周边生活半径，我基本能对得上号。</p>
-    <p>另外我在做视频号<strong>「实话实说房」</strong>，讲市场、讲房子，也讲踩过的坑。名字就是我的态度：能说的说清楚，不能承诺的不乱承诺。</p>
-  </div>
-</section>
-
-<section id="service" class="shell">
-  <div class="sec-head">
-    <div class="kicker">Service</div>
-    <h2>能帮你做什么</h2>
-    <p>买房、卖房、租房、装修，四件事各有一套打法，流程和坑都不一样。</p>
-  </div>
-  <div class="grid g2">
-    <div class="card">
-      <h3>买二手房</h3>
-      <p>需求梳理 → 集中带看 → 价格谈判 → 产权核验 → 网签 → 贷款 → 过户交房，全程有人跟着走。</p>
-    </div>
-    <div class="card">
-      <h3>买新房</h3>
-      <p>楼盘横向对比、认购与摇号流程陪同、付款节点提醒，避免错过认购和签约时间。</p>
-    </div>
-    <div class="card">
-      <h3>租房</h3>
-      <p>整租合租都做，按通勤和预算筛房，看房当场帮你确认押付方式、合同条款和交接清单。</p>
-    </div>
-    <div class="card">
-      <h3>装修对接</h3>
-      <p>帮你筛装修公司与施工队、横向比报价、关键节点验收，减少中途加项和信息差。</p>
-    </div>
-  </div>
-</section>
-
-<section id="why" class="shell">
-  <div class="sec-head">
-    <div class="kicker">Why me</div>
-    <h2>为什么找我</h2>
-  </div>
-  <div class="grid g4">
-    <div class="card">
-      <div class="no">01</div>
-      <h3>先说缺点</h3>
-      <p>房子有硬伤我会先讲，不合适就不硬推。买错房的成本，比多看几套高得多。</p>
-    </div>
-    <div class="card">
-      <div class="no">02</div>
-      <h3>熟静安</h3>
-      <p>常跑的板块，房源在什么位置、业主什么心态、成交到哪一步，心里有数。</p>
-    </div>
-    <div class="card">
-      <div class="no">03</div>
-      <h3>跟到底</h3>
-      <p>不是签完约就消失。贷款、过户、交房、水电燃气过户，都会盯着落地。</p>
-    </div>
-    <div class="card">
-      <div class="no">04</div>
-      <h3>不催单</h3>
-      <p>看房节奏你自己定。想先看看市场、先算算月供，微信随时问，不催。</p>
-    </div>
-  </div>
-</section>
-
-<section id="flow" class="shell">
-  <div class="sec-head">
-    <div class="kicker">Process</div>
-    <h2>大概是怎么走的</h2>
-    <p>下面是最常见的一条路径，实际会按你的情况调整。</p>
-  </div>
-  <div class="flow">
-    <div class="flow-col">
-      <h3>买房</h3>
-      <ol class="steps">
-        <li><b>明确需求</b><span>总价上限、月供承受力、通勤与学区优先级</span></li>
-        <li><b>集中带看</b><span>一次看 3–5 套，横向比较而不是零散看</span></li>
-        <li><b>议价与核验</b><span>谈价格、查产权、确认税费与户口情况</span></li>
-        <li><b>网签与贷款</b><span>签约、资金监管、按揭材料提交</span></li>
-        <li><b>过户与交房</b><span>缴税过户、水电燃气有线电视过户、交房验收</span></li>
-      </ol>
-    </div>
-    <div class="flow-col">
-      <h3>卖房</h3>
-      <ol class="steps">
-        <li><b>估价与挂牌</b><span>参考同小区真实成交，不看虚高挂牌</span></li>
-        <li><b>拍摄与推广</b><span>实拍房源、平台曝光、定向推荐给匹配客户</span></li>
-        <li><b>带看与反馈</b><span>记录每次带看反馈，及时修正价格和展示</span></li>
-        <li><b>议价谈判</b><span>筛真实意向客户，守住底价谈条件</span></li>
-        <li><b>签约与过户</b><span>合同、资金监管、过户、交房全流程陪同</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section id="faq" class="shell">
-  <div class="sec-head">
-    <div class="kicker">FAQ</div>
-    <h2>常被问到的问题</h2>
-  </div>
-  <div class="faq">
-    <details>
-      <summary>第一次买房，先定预算还是先定板块？</summary>
-      <p>先定预算：算出总价上限和能承受的月供，再去选板块。反过来先看板块容易越看越高，最后发现首付和月供都兜不住。</p>
-    </details>
-    <details>
-      <summary>挂牌价到底怎么定？</summary>
-      <p>看同小区、同户型近三个月的真实成交价，不是看邻居挂了多少。挂牌价虚高最直接的后果是没人来看，时间一长反而被动。</p>
-    </details>
-    <details>
-      <summary>中介费怎么收？</summary>
-      <p>按链家公开的收费标准执行，签任何文件之前会把费用写清楚、算给你看，不会临时增加项目。</p>
-    </details>
-    <details>
-      <summary>看房要做哪些准备？</summary>
-      <p>身份证、大致的首付与贷款资质情况。二手房建议白天看一次采光、晚上看一次噪音和停车，能看两次就别只看一次。</p>
-    </details>
-    <details>
-      <summary>学区对口怎么确认？</summary>
-      <p>以当年区教育局公布的招生对口方案为准，每年可能调整。我可以帮你查证和跟踪，但不做任何入学承诺。</p>
-    </details>
-  </div>
-</section>
-
-<section id="contact" class="shell contact">
-  <div class="sec-head" style="text-align:center">
-    <div class="kicker">Contact</div>
-    <h2>加个微信，随时问</h2>
-    <p style="margin-left:auto;margin-right:auto">不一定要买卖，先了解市场、算算预算都可以。</p>
-  </div>
-  <a class="frame" href="assets/card.webp" target="_blank" rel="noopener" title="点开看大图">
-    <img src="assets/card.webp" alt="上海链家 AChE 张朝 的名片，手机 18301820831，微信二维码" width="1516" height="905">
-  </a>
-  <p class="hint">长按名片 <b>识别图中二维码</b>，微信直接加我</p>
-  <p class="lines">上海链家 · AChE 张朝<br>静安为主 · 全上海二手房 / 新房 / 租赁 / 装修</p>
-</section>
-
-<footer>
-  <div class="shell">
-    © 2026 张朝 · 上海链家<br>
-    本站为个人展示页面，所列服务与流程供参考，不构成任何交易承诺。
-  </div>
-</footer>
-
+    <section class="bizcard">
+      <a class="frame" href="assets/card.webp" target="_blank" rel="noopener" title="点开看大图">
+        <img src="assets/card.webp" alt="上海链家 AChE 张朝 的名片，手机 18301820831，微信二维码" width="1516" height="905">
+      </a>
+      <p class="hint">长按名片 <b>识别图中二维码</b>，微信直接加我</p>
+    </section>
+  </main>
 </body>
 </html>
