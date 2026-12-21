@@ -217,10 +217,17 @@
     color: var(--green-deep);
     background: var(--chip-bg);
     display: flex; align-items: center; justify-content: center;
-    font-size: 17px; line-height: 1;
-    padding-top: 3px;
+    font-size: 0; line-height: 1;
     flex: 0 0 auto;
     transition: transform 0.25s, background 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  summary .arrow::before {
+    content: "";
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 11px solid currentColor;
+    margin-top: 2px;
   }
   summary:hover .arrow {
     border-color: rgba(46, 204, 128, 0.6);
