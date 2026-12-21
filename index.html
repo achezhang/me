@@ -211,15 +211,21 @@
   summary::-webkit-details-marker { display: none; }
   summary .arrow {
     margin-left: auto;
-    width: 20px; height: 20px;
+    width: 30px; height: 30px;
     border-radius: 50%;
     border: 1px solid var(--chip-line);
     color: var(--green-deep);
     background: var(--chip-bg);
     display: flex; align-items: center; justify-content: center;
-    font-size: 13px; line-height: 1;
+    font-size: 17px; line-height: 1;
+    padding-top: 3px;
     flex: 0 0 auto;
-    transition: transform 0.25s, background 0.25s, border-color 0.25s;
+    transition: transform 0.25s, background 0.25s, border-color 0.25s, box-shadow 0.25s;
+  }
+  summary:hover .arrow {
+    border-color: rgba(46, 204, 128, 0.6);
+    background: var(--soft);
+    box-shadow: 0 0 0 4px rgba(0, 200, 120, 0.1);
   }
   details[open] summary .arrow {
     transform: rotate(180deg);
