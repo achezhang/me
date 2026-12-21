@@ -265,10 +265,10 @@
     border-radius: 12px;
     background: rgba(0, 0, 0, 0.15);
   }
-  .tbl { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 12.5px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
   .tbl thead th {
-    text-align: left; white-space: nowrap;
-    padding: 10px 12px;
+    text-align: left;
+    padding: 9px 10px;
     background: rgba(0, 200, 120, 0.1);
     color: var(--green-deep);
     font-weight: 600; letter-spacing: 0.02em;
@@ -276,15 +276,15 @@
   }
   .tbl thead th i {
     display: block; font-style: normal;
-    font-size: 11px; font-weight: 400;
-    color: var(--ink-3); margin-top: 2px; letter-spacing: 0;
+    font-size: 10.5px; font-weight: 400;
+    color: var(--ink-3); margin-top: 2px; letter-spacing: 0; line-height: 1.5;
   }
   .tbl td, .tbl tbody th {
-    padding: 11px 12px;
+    padding: 9px 10px;
     border-top: 1px solid var(--line);
     color: var(--ink-2);
     vertical-align: top;
-    line-height: 1.7;
+    line-height: 1.65;
     font-weight: 400;
     text-align: left;
   }
@@ -294,7 +294,8 @@
     border-right: 1px solid var(--line);
     color: var(--ink);
     font-weight: 600;
-    white-space: nowrap;
+    white-space: normal;
+    min-width: 118px;
   }
   .tbl td b { color: var(--green-deep); font-weight: 700; font-size: 13px; white-space: nowrap; }
   .tbl td i, .tbl tbody th i {
@@ -304,6 +305,7 @@
     white-space: normal;
   }
   .tbl td.mute { color: var(--ink-3); }
+  .tbl-hint { display: none; }
   .notes { margin: 0 20px 4px; padding-top: 12px; border-top: 1px dashed var(--line); }
   .notes li {
     list-style: none; position: relative;
@@ -383,6 +385,9 @@
     summary { padding: 15px 15px; font-size: 15px; }
     .lead { margin: 0 15px 12px; }
     .tbl-wrap { margin: 0 15px 12px; }
+    .tbl { min-width: 620px; }
+    .tbl tbody th { white-space: nowrap; }
+    .tbl-hint { display: block; margin: -6px 15px 10px; font-size: 11px; color: var(--ink-3); text-align: right; }
     .notes { margin: 0 15px 4px; }
     .src { margin: 10px 15px 15px; }
     .kps { padding: 0 15px 15px 15px; }
@@ -500,7 +505,7 @@
                 </tr>
                 <tr>
                   <th>境内企业<i>含一手、二手住宅</i></th>
-                  <td><b>原则 1 套</b><i>设立满 5 年 + 累计纳税 100 万 + 10 名职工社保公积金满 5 年</i></td>
+                  <td><b>原则 1 套</b><i>设立满 5 年 + 本市累计纳税 100 万 + 10 名职工</i></td>
                   <td><b>同左</b></td>
                   <td>不限购</td>
                   <td class="mute">不可<i>政府指定企业除外</i></td>
@@ -536,6 +541,7 @@
               </tbody>
             </table>
           </div>
+          <p class="tbl-hint">表格可左右滑动 →</p>
 
           <ul class="notes">
             <li><strong>套数怎么数</strong>：已登记产权的、已网签的、新房已认购的，三种都算；一套房两个家庭共有，两家各算一套。</li>
