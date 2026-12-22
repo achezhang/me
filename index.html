@@ -240,6 +240,42 @@
     border-color: var(--chip-line-open);
   }
 
+  /* ---------- 第 02 步「选房」金色强调 ---------- */
+  .step--gold .num {
+    color: #241B00;
+    background: linear-gradient(140deg, #F5DC85, #C69A22);
+    box-shadow: 0 0 0 5px var(--ring), 0 0 20px rgba(226, 186, 68, 0.35);
+  }
+  .step--gold .body::before { background: rgba(226, 186, 68, 0.55); }
+  .step--gold:not(:last-child)::after { border-top-color: rgba(226, 186, 68, 0.85); }
+
+  .card--gold {
+    border-color: rgba(226, 186, 68, 0.45);
+    box-shadow: 0 0 0 1px rgba(226, 186, 68, 0.08), var(--shadow-card);
+  }
+  .card--gold:hover {
+    border-color: rgba(242, 208, 116, 0.8);
+    box-shadow: 0 0 0 1px rgba(226, 186, 68, 0.14), 0 14px 34px -18px rgba(226, 186, 68, 0.45);
+  }
+  .card--gold[open] {
+    border-color: rgba(242, 208, 116, 0.75);
+    box-shadow: 0 0 0 1px rgba(226, 186, 68, 0.12), 0 16px 36px -18px rgba(226, 186, 68, 0.4);
+  }
+  .card--gold summary .arrow {
+    color: #F2D074;
+    border-color: rgba(226, 186, 68, 0.45);
+    background: rgba(226, 186, 68, 0.12);
+  }
+  .card--gold summary:hover .arrow {
+    border-color: rgba(242, 208, 116, 0.85);
+    background: rgba(226, 186, 68, 0.2);
+    box-shadow: 0 0 0 4px rgba(226, 186, 68, 0.12);
+  }
+  .card--gold[open] summary .arrow {
+    border-color: rgba(242, 208, 116, 0.8);
+    background: rgba(226, 186, 68, 0.2);
+  }
+
   .kps { padding: 2px 20px 18px 20px; }
   .kps li {
     list-style: none;
@@ -395,6 +431,7 @@
     .flow { padding-left: 56px; }
     .flow::before { left: 17px; }
     .step .num { left: -56px; top: 4px; width: 36px; height: 36px; font-size: 12px; box-shadow: 0 0 0 4px var(--ring), var(--num-shadow-sm); }
+    .step--gold .num { box-shadow: 0 0 0 4px var(--ring), 0 0 16px rgba(226, 186, 68, 0.3); }
     .step:not(:last-child)::after { left: -42px; top: 52px; border-left-width: 4px; border-right-width: 4px; border-top-width: 7px; }
     .step .body::before { left: -20px; width: 20px; top: 22px; }
     summary { padding: 15px 15px; font-size: 15px; }
@@ -588,10 +625,10 @@
       </div>
     </div>
 
-    <div class="step">
+    <div class="step step--gold">
       <div class="num">02</div>
       <div class="body">
-        <details class="card">
+        <details class="card card--gold">
           <summary>选房<span class="arrow">▾</span></summary>
           <ul class="kps">
             <li>预算要拆成<strong>首付 + 税费 + 中介费 + 装修</strong>，别把钱全压在首付上。</li>
