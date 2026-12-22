@@ -389,6 +389,13 @@
   .hint b { color: var(--green-deep); font-weight: 600; }
 
   footer { padding: 30px 0 40px; text-align: center; font-size: 12px; color: var(--ink-4); }
+  footer a {
+    display: inline-block; margin-top: 8px;
+    color: var(--ink-4); text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  footer a:hover { color: var(--green-deep); border-color: rgba(46, 204, 128, 0.5); }
 
   @media (max-width: 560px) {
     .head { padding: 44px 0 32px; }
@@ -712,7 +719,7 @@
     <p class="hint">长按名片 <b>识别图中二维码</b>，微信直接加我</p>
   </section>
 
-  <footer>上海链家 · ache 张朝</footer>
+  <footer>上海链家 · ache 张朝<br><a href="LICENSE" target="_blank" rel="noopener">MIT License</a></footer>
 </main>
 
 <script>
