@@ -369,6 +369,21 @@
   .notes li b, .notes li strong { color: var(--ink); font-weight: 600; }
   .src { margin: 12px 20px 18px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
 
+  /* ---------- 特别注意事项 ---------- */
+  .notebox {
+    margin: 14px 20px 18px;
+    padding: 13px 15px 14px;
+    border: 1px dashed var(--tool-line);
+    background: var(--tool-bg);
+    border-radius: 12px;
+  }
+  .notebox-title {
+    margin: 0 0 8px;
+    font-size: 12.5px; font-weight: 700;
+    color: var(--green-deep); letter-spacing: 0.02em;
+  }
+  .notebox .notes { margin: 0; padding-top: 0; border-top: 0; }
+
   /* ---------- 交割工具包 ---------- */
   .tool {
     margin: 0 20px 18px;
@@ -459,6 +474,7 @@
     .tbl td i { display: inline; margin-top: 0; margin-left: 4px; font-size: 11px; }
     .notes { margin: 0 15px 4px; }
     .src { margin: 10px 15px 15px; }
+    .notebox { margin: 12px 15px 15px; padding: 12px 13px 13px; }
     .kps { padding: 0 15px 15px 15px; }
     .kps li { font-size: 13px; }
     .tool { margin: 0 15px 15px; padding: 13px 13px 12px; }
@@ -709,10 +725,19 @@
           <ul class="kps">
             <li>迁出时间与违约责任，最好在买卖合同里就写死。</li>
             <li>办理前确认原户口情况，派出所一般需要预约、带齐房产与身份材料。</li>
-            <li><strong>怎么确认上家户口已迁出</strong>：等卖家通知户口已迁出后，由新产权人之一携带<strong>产证和本人身份证</strong>，到所购房屋所在街道派出所查询核实。</li>
             <li>迁入看迁入地政策与房屋权属证明，提前问清所需材料。</li>
             <li>留好<strong>受理凭证</strong>，后续查进度、办后续手续都要用。</li>
           </ul>
+          <div class="notebox">
+            <p class="notebox-title">特别注意事项 · 如何核实上家户口已迁出</p>
+            <ul class="notes">
+              <li><strong>什么时候去</strong>：等卖家说户口已经迁出之后再去查，他还没迁就去，等于白跑一趟。</li>
+              <li><strong>谁去查</strong>：由新产权人之一<strong>本人</strong>到场，中介和上家都替代不了。</li>
+              <li><strong>带什么</strong>：新办的<strong>房产证原件 + 本人身份证原件</strong>，缺一样都查不了。</li>
+              <li><strong>去哪查</strong>：房屋所在街道的<strong>派出所户籍窗口</strong>，报房屋地址，查这个地址名下还有没有别人的户口。</li>
+              <li><strong>查到之后</strong>：确认地址下已无他人户口，把查询结果拍照存档，再按合同节点付尾款；如果还有户口没迁走，先别付尾款，按合同里的违约条款处理。</li>
+            </ul>
+          </div>
         </details>
       </div>
     </div>
