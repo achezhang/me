@@ -369,6 +369,27 @@
   .notes li b, .notes li strong { color: var(--ink); font-weight: 600; }
   .src { margin: 12px 20px 18px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
 
+  /* ---------- 选房 · 沿线参考 ---------- */
+  .ref-block { margin: 2px 20px 16px; }
+  .ref-title { font-size: 13px; font-weight: 700; color: var(--green-deep); margin: 16px 0 9px; letter-spacing: 0.02em; }
+  .ref-title:first-child { margin-top: 0; }
+  .line-list { display: flex; flex-direction: column; gap: 10px; }
+  .line-item { border: 1px dashed var(--tool-line); background: var(--tool-bg); border-radius: 12px; padding: 11px 13px; }
+  .line-name { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .line-name .line-no {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 32px; height: 20px; padding: 0 8px; border-radius: 6px;
+    background: var(--soft); color: var(--green-deep); font-size: 12px; margin-right: 7px;
+  }
+  .line-desc { margin-top: 4px; font-size: 12px; color: var(--ink-2); line-height: 1.8; }
+  .tag {
+    display: inline-block; padding: 1px 8px; border-radius: 999px;
+    background: var(--chip-bg); border: 1px solid var(--chip-line);
+    color: var(--ink-2); font-size: 11px; margin: 2px 4px 2px 0;
+  }
+  .tag b { color: var(--green-deep); font-weight: 600; }
+  .area-sub { margin: 12px 0 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em; }
+
   /* ---------- 特别注意事项 ---------- */
   .notebox {
     margin: 14px 20px 18px;
@@ -652,6 +673,288 @@
             <li>二手房建议<strong>白天看一次采光、晚上看一次噪音和停车</strong>。</li>
             <li>顺带确认：房龄、电梯、物业费、车位配比、周边配套与通勤。</li>
           </ul>
+
+          <div class="warn">下面的线路走向、板块、单价和小区均来自<strong>公开挂牌页面与公开线路资料</strong>整理，是选房方向参考，<strong>不是成交备案价</strong>；板块内老公房和次新商品房单价能差一倍以上，逐站 1/2/3 公里范围与成交排名公开渠道无法取得，具体房源、价格与成交情况以实时挂牌和内网核验为准。</div>
+
+          <div class="ref-block">
+            <p class="ref-title">按预算找板块</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>预算段<i>典型两房 / 三房总价</i></th>
+                    <th>典型板块</th>
+                    <th>参考单价</th>
+                    <th>通勤与环线</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>100–200 万</th>
+                    <td data-l="板块">宝山通河/泗塘、顾村，静安彭浦新村，普陀甘泉宜川小户型</td>
+                    <td data-l="单价"><b>2.6–4.0 万</b><i>元/㎡</i></td>
+                    <td data-l="通勤">1号线北段、7号线北段、18号线；中环外</td>
+                  </tr>
+                  <tr>
+                    <th>200–300 万</th>
+                    <td data-l="板块">通河/共康老公房两房、普陀甘泉宜川/真如老公房、1号线南段梅陇/田林/康健老公房</td>
+                    <td data-l="单价"><b>3.5–5.0 万</b><i>元/㎡</i></td>
+                    <td data-l="通勤">1/7/13号线；中外环</td>
+                  </tr>
+                  <tr>
+                    <th>300–400 万</th>
+                    <td data-l="板块">普陀真如/真光两房、1号线南段康健/田林/梅陇商品房、宝山共康次新两房</td>
+                    <td data-l="单价"><b>4.5–5.5 万</b><i>元/㎡</i></td>
+                    <td data-l="通勤">1/11/13/14号线；中外环</td>
+                  </tr>
+                  <tr>
+                    <th>400–600 万</th>
+                    <td data-l="板块">普陀长征/长风/武宁两房三房、1号线南段龙华/古美两房、大宁边缘</td>
+                    <td data-l="单价"><b>5.5–7.0 万</b><i>元/㎡</i></td>
+                    <td data-l="通勤">1/13/14/15号线；内环至中环</td>
+                  </tr>
+                  <tr>
+                    <th>600–1000 万</th>
+                    <td data-l="板块">静安曹家渡/江宁路/大宁改善两房三房、普陀长寿路/中远两湾城、苏河湾边缘</td>
+                    <td data-l="单价"><b>7.0–10 万</b><i>元/㎡</i></td>
+                    <td data-l="通勤">2/7/13/14号线；内环内 / 中环</td>
+                  </tr>
+                  <tr>
+                    <th>1000–1500 万</th>
+                    <td data-l="板块">静安南京西路/苏河湾/大宁次新三房、静安寺周边改善</td>
+                    <td data-l="单价"><b>10–13 万</b><i>元/㎡</i></td>
+                    <td data-l="通勤">2/7/12/13号线；内环核心</td>
+                  </tr>
+                  <tr>
+                    <th>1500 万以上</th>
+                    <td data-l="板块">静安寺/南京西路/苏河湾顶豪大平层、稀缺学区房</td>
+                    <td data-l="单价"><b>13 万以上</b><i>元/㎡</i></td>
+                    <td data-l="通勤">内环核心</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="ref-title">已运营线路全览（起讫与途经区）</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>线路</th><th>起讫站</th><th>途经行政区</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>1号线</th><td data-l="起讫">富锦路 — 莘庄</td><td data-l="途经">宝山 · 静安 · 黄浦 · 徐汇 · 闵行</td></tr>
+                  <tr><th>2号线</th><td data-l="起讫">蟠祥路(国家会计学院) — 浦东1号2号航站楼</td><td data-l="途经">青浦 · 闵行 · 长宁 · 静安 · 黄浦 · 浦东</td></tr>
+                  <tr><th>3号线</th><td data-l="起讫">江杨北路 — 上海南站</td><td data-l="途经">宝山 · 静安 · 虹口 · 普陀 · 长宁 · 徐汇</td></tr>
+                  <tr><th>4号线</th><td data-l="起讫">宜山路（环线）</td><td data-l="途经">徐汇 · 黄浦 · 浦东 · 静安 · 普陀 · 长宁 · 杨浦 · 虹口</td></tr>
+                  <tr><th>5号线</th><td data-l="起讫">莘庄 — 奉贤新城；支线 东川路 — 闵行开发区</td><td data-l="途经">闵行 · 奉贤</td></tr>
+                  <tr><th>6号线</th><td data-l="起讫">港城路 — 东方体育中心</td><td data-l="途经">浦东（东北—西南）</td></tr>
+                  <tr><th>7号线</th><td data-l="起讫">美兰湖 — 花木路</td><td data-l="途经">宝山 · 普陀 · 静安 · 徐汇 · 浦东</td></tr>
+                  <tr><th>8号线</th><td data-l="起讫">市光路 — 沈杜公路</td><td data-l="途经">杨浦 · 虹口 · 静安 · 黄浦 · 浦东 · 闵行</td></tr>
+                  <tr><th>9号线</th><td data-l="起讫">上海松江站 — 曹路</td><td data-l="途经">松江 · 闵行 · 徐汇 · 黄浦 · 浦东</td></tr>
+                  <tr><th>10号线</th><td data-l="起讫">虹桥火车站 — 基隆路；支线 航中路 — 龙溪路</td><td data-l="途经">闵行 · 长宁 · 徐汇 · 黄浦 · 静安 · 虹口 · 杨浦 · 浦东</td></tr>
+                  <tr><th>11号线</th><td data-l="起讫">嘉定北 — 迪士尼；支线 花桥 — 嘉定新城</td><td data-l="途经">嘉定 · 普陀 · 长宁 · 徐汇 · 浦东</td></tr>
+                  <tr><th>12号线</th><td data-l="起讫">七莘路 — 金海路；西延伸 洞泾 — 七莘路</td><td data-l="途经">闵行 · 徐汇 · 黄浦 · 静安 · 虹口 · 杨浦 · 浦东 · 松江</td></tr>
+                  <tr><th>13号线</th><td data-l="起讫">金运路 — 张江路</td><td data-l="途经">嘉定 · 普陀 · 静安 · 黄浦 · 浦东</td></tr>
+                  <tr><th>14号线</th><td data-l="起讫">封浜 — 桂桥路</td><td data-l="途经">嘉定 · 普陀 · 静安 · 黄浦 · 浦东</td></tr>
+                  <tr><th>15号线</th><td data-l="起讫">顾村公园 — 紫竹高新区</td><td data-l="途经">宝山 · 普陀 · 长宁 · 徐汇 · 闵行</td></tr>
+                  <tr><th>16号线</th><td data-l="起讫">龙阳路 — 滴水湖</td><td data-l="途经">浦东（临港方向）</td></tr>
+                  <tr><th>17号线</th><td data-l="起讫">虹桥火车站 — 西岑</td><td data-l="途经">闵行 · 青浦</td></tr>
+                  <tr><th>18号线</th><td data-l="起讫">航头 — 康文路</td><td data-l="途经">浦东 · 杨浦 · 宝山</td></tr>
+                  <tr><th>浦江线</th><td data-l="起讫">沈杜公路 — 汇臻路</td><td data-l="途经">闵行（浦江镇，胶轮接驳）</td></tr>
+                  <tr><th>市域机场线</th><td data-l="起讫">虹桥2号航站楼 — 浦东1号2号航站楼</td><td data-l="途经">闵行 · 长宁 · 浦东</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tool-note">磁浮线（龙阳路 — 浦东1号2号航站楼）为机场交通接驳，沿线不形成住宅选房板块。</p>
+
+            <p class="ref-title">静安 · 板块参考</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>板块</th><th>参考单价</th><th>公开挂牌代表小区</th><th>典型总价段</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>南京西路 / 静安寺</th>
+                    <td data-l="单价"><b>10 万+</b></td>
+                    <td data-l="代表小区"><span class="tag">国际丽都城</span><span class="tag">嘉天汇公寓</span><span class="tag">中粮天悦壹号</span><span class="tag">中凯城市之光</span></td>
+                    <td data-l="总价">1000 万以上，顶豪/学区另议</td>
+                  </tr>
+                  <tr>
+                    <th>苏河湾</th>
+                    <td data-l="单价"><b>11–14 万</b></td>
+                    <td data-l="代表小区"><span class="tag">华侨城苏河湾</span><span class="tag">苏河融景</span></td>
+                    <td data-l="总价">千万级起</td>
+                  </tr>
+                  <tr>
+                    <th>曹家渡 / 江宁路</th>
+                    <td data-l="单价"><b>7.8–10 万</b></td>
+                    <td data-l="代表小区"><span class="tag">静安河滨花园</span><span class="tag">三和花园</span><span class="tag">君御豪庭</span><span class="tag">静安晶华园</span></td>
+                    <td data-l="总价">600–1000 万</td>
+                  </tr>
+                  <tr>
+                    <th>大宁</th>
+                    <td data-l="单价"><b>6.4–9 万</b></td>
+                    <td data-l="代表小区"><span class="tag">达安花园</span><span class="tag">新梅共和城</span><span class="tag">静安府东区</span><span class="tag">万科翡翠雅宾利</span></td>
+                    <td data-l="总价">600–1200 万</td>
+                  </tr>
+                  <tr>
+                    <th>不夜城 / 西藏北路</th>
+                    <td data-l="单价"><b>6.4–9 万</b></td>
+                    <td data-l="代表小区"><span class="tag">上海壹街区</span><span class="tag">新湖青蓝国际</span></td>
+                    <td data-l="总价">500–900 万</td>
+                  </tr>
+                  <tr>
+                    <th>彭浦新村 / 永和阳城</th>
+                    <td data-l="单价"><b>&lt;6 万</b></td>
+                    <td data-l="代表小区">老公房 / 动迁房集中，以实地楼栋为准</td>
+                    <td data-l="总价">200–400 万刚需上车</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="ref-title">普陀 · 板块参考</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>板块</th><th>参考单价</th><th>公开挂牌代表小区</th><th>典型总价段</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>长寿路 / 武宁 / 中远两湾城</th>
+                    <td data-l="单价"><b>5.7–6.6 万</b></td>
+                    <td data-l="代表小区"><span class="tag">苏堤春晓名苑</span><span class="tag">秋水云庐</span><span class="tag">绿地世纪城</span></td>
+                    <td data-l="总价">400–800 万</td>
+                  </tr>
+                  <tr>
+                    <th>长风 / 环球港</th>
+                    <td data-l="单价"><b>5.7–6.1 万</b></td>
+                    <td data-l="代表小区">以实地楼栋为准</td>
+                    <td data-l="总价">400–700 万</td>
+                  </tr>
+                  <tr>
+                    <th>真如</th>
+                    <td data-l="单价"><b>4.5–7.5 万</b></td>
+                    <td data-l="代表小区"><span class="tag">申兴华庭</span><span class="tag">阳光西班牙</span><span class="tag">真如西村</span><span class="tag">上海星港</span></td>
+                    <td data-l="总价">250–700 万</td>
+                  </tr>
+                  <tr>
+                    <th>甘泉宜川</th>
+                    <td data-l="单价"><b>4.7–5.0 万</b></td>
+                    <td data-l="代表小区"><span class="tag">甘泉一村</span><span class="tag">甘泉二村</span><span class="tag">南泉苑</span><span class="tag">长新小区</span></td>
+                    <td data-l="总价">150–300 万</td>
+                  </tr>
+                  <tr>
+                    <th>长征</th>
+                    <td data-l="单价"><b>6.0–7.3 万</b></td>
+                    <td data-l="代表小区"><span class="tag">象源丽都</span><span class="tag">金沙雅苑</span><span class="tag">金沙嘉年华</span><span class="tag">真源小区</span></td>
+                    <td data-l="总价">600–900 万</td>
+                  </tr>
+                  <tr>
+                    <th>真光</th>
+                    <td data-l="单价"><b>4.1–5.2 万</b></td>
+                    <td data-l="代表小区"><span class="tag">上海家园</span><span class="tag">清涧六小区</span><span class="tag">普陀香樟苑</span></td>
+                    <td data-l="总价">220–400 万</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="ref-title">宝山 · 共康 / 通河 / 大场 / 顾村</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>板块</th><th>参考单价</th><th>公开挂牌代表小区</th><th>典型总价段</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>共康</th>
+                    <td data-l="单价"><b>3.9–6.5 万</b></td>
+                    <td data-l="代表小区"><span class="tag">宝宸怡景园</span><span class="tag">九英里</span><span class="tag">共康四村</span></td>
+                    <td data-l="总价">200–560 万</td>
+                  </tr>
+                  <tr>
+                    <th>通河 / 泗塘</th>
+                    <td data-l="单价"><b>2.6–5.4 万</b></td>
+                    <td data-l="代表小区"><span class="tag">通河六村</span><span class="tag">通河八村</span><span class="tag">呼玛二村</span><span class="tag">民主敦发小区</span><span class="tag">好家园</span></td>
+                    <td data-l="总价">120–500 万</td>
+                  </tr>
+                  <tr>
+                    <th>大华</th>
+                    <td data-l="单价"><b>约 4.4 万</b></td>
+                    <td data-l="代表小区"><span class="tag">宝山文华苑</span></td>
+                    <td data-l="总价">300–500 万</td>
+                  </tr>
+                  <tr>
+                    <th>顾村</th>
+                    <td data-l="单价"><b>2.5–2.7 万</b></td>
+                    <td data-l="代表小区"><span class="tag">馨佳园</span><span class="tag">新天地荻泾花园</span></td>
+                    <td data-l="总价">150–300 万</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="ref-title">其他区 · 板块单价参考</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>区域</th><th>挂牌均价参考</th><th>典型板块与价位</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>黄浦</th><td data-l="均价"><b>约 8.3 万</b></td><td data-l="板块">南京东路、老西门、世博滨江，核心区总价门槛高</td></tr>
+                  <tr><th>徐汇</th><td data-l="均价"><b>约 6.8 万</b></td><td data-l="板块">徐汇滨江/湖南路 11–14 万，徐家汇/田林/康健 5–7 万</td></tr>
+                  <tr><th>虹口</th><td data-l="均价"><b>约 6.4 万</b></td><td data-l="板块">北外滩、四川北路、曲阳，约 5.5–8 万</td></tr>
+                  <tr><th>长宁</th><td data-l="均价"><b>约 5.4 万</b></td><td data-l="板块">古北约 9 万、新华路约 7.1 万、中山公园约 5.2 万</td></tr>
+                  <tr><th>杨浦</th><td data-l="均价"><b>约 5.4 万</b></td><td data-l="板块">新江湾城约 7.9 万、鞍山/周家嘴路 5.8–5.9 万、中原约 3.8 万</td></tr>
+                  <tr><th>闵行</th><td data-l="均价"><b>约 4.2 万</b></td><td data-l="板块">金虹桥/古美罗阳 5.4–5.6 万、静安新城约 4.9 万、浦江镇 2.5–4.5 万</td></tr>
+                  <tr><th>嘉定</th><td data-l="均价"><b>约 3.2 万</b></td><td data-l="板块">南翔 3.9 万、马陆 3.7 万、嘉定新城 3.7 万</td></tr>
+                  <tr><th>浦东</th><td data-l="均价"><b>跨度较大</b></td><td data-l="板块">内环陆家嘴/源深 7–9 万，金桥/金杨 3.2–5.9 万，张江 4.4–8.9 万，唐镇 3.9–6 万，周浦康桥 3.3–5.4 万，川沙 3.3–4 万，曹路 3.3–3.7 万，航头 2.6–3.3 万</td></tr>
+                  <tr><th>青浦</th><td data-l="均价"><b>2.6–7.1 万</b></td><td data-l="板块">徐泾大虹桥 4.2–7.1 万，赵巷 2.5–4.7 万，青浦新城 2.6–3.4 万</td></tr>
+                  <tr><th>松江</th><td data-l="均价"><b>1.9–4 万</b></td><td data-l="板块">佘山 1.9–2.9 万，泗泾/九亭 3–4 万，松江大学城约 3 万</td></tr>
+                  <tr><th>奉贤</th><td data-l="均价"><b>1.6–2.5 万</b></td><td data-l="板块">南桥 / 奉贤新城</td></tr>
+                  <tr><th>临港</th><td data-l="均价"><b>2–3.1 万</b></td><td data-l="板块">滴水湖 2–3.1 万，惠南 1.8–2.9 万</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="ref-title">在建 / 规划线路预告</p>
+            <div class="line-list">
+              <div class="line-item">
+                <p class="line-name"><span class="line-no">19号线</span>宝山站 — 世博大道（南北向）</p>
+                <p class="line-desc">串联宝山、虹口、静安/黄浦、浦东、闵行；分段开通，北段 2027 年底、南段 2028 年底、中段 2031 年底。</p>
+              </div>
+              <div class="line-item">
+                <p class="line-name"><span class="line-no">20号线</span>一期及东延伸 · 普陀 — 浦东北部</p>
+                <p class="line-desc">交通路(金昌路) — 新园路，经普陀、静安、虹口、杨浦、浦东，串联真如、大宁、五角场、森兰、外高桥；西段/东段 2030 年底、中段 2032 年底。</p>
+              </div>
+              <div class="line-item">
+                <p class="line-name"><span class="line-no">21号线</span>一期及东延伸 · 浦东南北向</p>
+                <p class="line-desc">服务迪士尼、东站枢纽、张江、金桥、广兰路一带。</p>
+              </div>
+              <div class="line-item">
+                <p class="line-name"><span class="line-no">22号线</span>崇明线 · 崇明 — 长兴 — 浦东</p>
+                <p class="line-desc">打通崇明与市区的轨连接，沿线板块尚在培育期。</p>
+              </div>
+              <div class="line-item">
+                <p class="line-name"><span class="line-no">23号线</span>一期 · 闵行开发区 — 徐汇滨江</p>
+                <p class="line-desc">经吴泾，联系闵行南部与徐汇滨江方向。</p>
+              </div>
+              <div class="line-item">
+                <p class="line-name"><span class="line-no">延伸 / 市域</span>15 南延 · 13 西/东延伸 · 12 西延 · 嘉闵线 · 南汇线 · 示范区线</p>
+                <p class="line-desc">15 号线南延伸、13 号线西/东延伸、12 号线西延伸(洞泾)；市域嘉闵线(嘉定新城—虹桥—莘庄)、南汇线、示范区线(青浦—水乡客厅)。</p>
+              </div>
+            </div>
+            <p class="tool-note">在建 / 规划线路尚未通车，沿线暂无稳定在售样本，板块与价格以通车前公开规划为准，这里只作方向预告。</p>
+
+            <ul class="notes">
+              <li><strong>公开成交活跃参考</strong>：2026 年 10 月宝山月度成交套数靠前的有馨佳园（35 套）、呼玛三村（28 套）、通河一村（27 套），以老破小流通为主；这是公开月度榜单口径，不代表未来表现。</li>
+              <li>想看具体预算内的在售房源，<strong>把首付和通勤方向告诉我</strong>，我按板块、户型、楼层帮你筛实时在架的房子。</li>
+            </ul>
+          </div>
+
+          <p class="src">线路走向依据公开轨道交通线路资料；板块单价与代表小区整理自安居客、我爱我家、房天下等公开挂牌页面及公开楼市分析（2026 年 8–12 月），均为挂牌参考、非成交备案价；在建线路以官方规划为准。实际总价、房源与成交活跃度以实时挂牌和内网核验为准。</p>
         </details>
       </div>
     </div>
