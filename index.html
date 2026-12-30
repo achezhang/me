@@ -91,9 +91,9 @@
     --num-shadow: 0 1px 2px rgba(28, 27, 31, 0.18), 0 2px 6px 2px rgba(28, 27, 31, 0.12);
     --num-shadow-sm: 0 1px 2px rgba(28, 27, 31, 0.16);
 
-    --shadow-card: 0 1px 2px rgba(28, 27, 31, 0.12), 0 1px 3px 1px rgba(28, 27, 31, 0.08);
-    --shadow-card-hover: 0 1px 2px rgba(28, 27, 31, 0.12), 0 2px 6px 2px rgba(28, 27, 31, 0.10);
-    --shadow-card-open: 0 1px 3px rgba(28, 27, 31, 0.12), 0 6px 14px 4px rgba(28, 27, 31, 0.12);
+    --shadow-card: 0 2px 5px rgba(28, 27, 31, 0.10), 0 8px 20px 4px rgba(28, 27, 31, 0.09);
+    --shadow-card-hover: 0 3px 6px rgba(28, 27, 31, 0.12), 0 12px 26px 6px rgba(28, 27, 31, 0.12);
+    --shadow-card-open: 0 2px 6px rgba(28, 27, 31, 0.12), 0 16px 32px 8px rgba(28, 27, 31, 0.14);
 
     --shadow-frame: 0 1px 2px rgba(28, 27, 31, 0.14), 0 8px 22px -6px rgba(28, 27, 31, 0.22);
     --shadow-frame-hover: 0 2px 4px rgba(28, 27, 31, 0.16), 0 14px 30px -8px rgba(28, 27, 31, 0.28);
@@ -154,7 +154,6 @@
   .tip-link a:hover { color: var(--btn-2); }
 
   /* ---------- 展开/收起（MD tonal 按钮） ---------- */
-  .toolbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
   .toggle {
     appearance: none; border: 1px solid transparent; background: var(--md-primary-container);
     color: var(--md-on-primary-container); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.02em;
@@ -246,15 +245,16 @@
   /* ---------- 可点开的卡片（MD3 surface card） ---------- */
   details.card {
     background: var(--card);
-    border: 1px solid var(--line);
+    border: 1.25px solid rgba(26, 28, 26, 0.16);
     border-radius: 16px;
     overflow: hidden;
     box-shadow: var(--shadow-card);
-    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s;
   }
   details.card:hover {
     border-color: rgba(22, 121, 81, 0.35);
     box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
   }
   details.card[open] {
     border-color: rgba(22, 121, 81, 0.4);
@@ -313,7 +313,7 @@
   .step--gold:not(:last-child)::after { border-top-color: rgba(122, 89, 0, 0.7); }
 
   .card--gold {
-    border-color: rgba(122, 89, 0, 0.28);
+    border-color: rgba(122, 89, 0, 0.36);
     box-shadow: var(--shadow-card);
   }
   .card--gold:hover {
@@ -551,6 +551,23 @@
   }
   .calc-err { color: var(--md-error); font-size: 12px; }
 
+  /* ---------- 流程分组标题（买卖 / 租房） ---------- */
+  .group-head { margin: 36px 0 18px; padding-left: 0; }
+  .group-head .gh-title {
+    font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .group-head .gh-title::before {
+    content: ""; width: 5px; height: 18px; border-radius: 3px;
+    background: var(--md-primary); display: inline-block;
+  }
+  .group-head .gh-sub { margin: 5px 0 0 15px; font-size: 12.5px; color: var(--ink-3); line-height: 1.7; }
+  .group-head .gh-tools { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .flow + .group-head { margin-top: 10px; }
+
+  /* ---------- 末尾公共资料组（跨业务工具卡，不带流程轴） ---------- */
+  .tools { display: flex; flex-direction: column; gap: 18px; }
+
   /* ---------- 名片 ---------- */
   .bizcard { margin-top: 52px; text-align: center; }
   .frame {
@@ -558,15 +575,22 @@
     max-width: 420px;
     margin-left: auto;
     margin-right: auto;
-    border-radius: 20px;
+    border-radius: 22px;
     overflow: hidden;
     background: #fff;
-    box-shadow: var(--shadow-frame);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid rgba(28, 27, 31, 0.08);
+    box-shadow:
+      0 2px 4px rgba(28, 27, 31, 0.10),
+      0 10px 20px -4px rgba(28, 27, 31, 0.16),
+      0 24px 48px -12px rgba(22, 121, 81, 0.18);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
   .frame:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-frame-hover);
+    transform: translateY(-5px);
+    box-shadow:
+      0 3px 6px rgba(28, 27, 31, 0.12),
+      0 16px 28px -6px rgba(28, 27, 31, 0.20),
+      0 32px 60px -14px rgba(22, 121, 81, 0.26);
   }
   .frame img { display: block; width: 100%; height: auto; }
   .hint { margin-top: 18px; font-size: 13px; color: var(--ink-3); letter-spacing: 0.04em; }
@@ -667,15 +691,11 @@
   <h1>静安的阿朝爱找房</h1>
   <div class="divider"></div>
   <p class="subtitle"><span class="dot"></span>实话实说房［新房（新房不收中介费）、二手房、租赁、装修、房产解抵押垫资］</p>
-  <p class="tip">上海二手房买卖全流程 · 点开每一步看知识点</p>
+  <p class="tip">新房 / 二手房买卖 · 租房全流程 · 点开每一步看知识点</p>
   <p class="tip-extra">本站属于静态站点，信息具有时效性；如发现有落后最新事实的地方，可随时联系本站底部所贴名片作者，提醒作者更新。</p>
 </header>
 
 <main class="shell">
-
-  <div class="toolbar">
-    <button class="toggle" id="toggleAll" type="button">全部展开</button>
-  </div>
 
   <details class="card ai-card">
     <summary>
@@ -720,10 +740,18 @@
     </div>
   </details>
 
+  <div class="group-head">
+    <div class="gh-title">买卖流程</div>
+    <p class="gh-sub">购房资格 → 选房 → 签定金合同 → 签正式买卖合同 → 办贷款 → 缴税过户 → 迁户口 → 物业交割 → 房产税缴纳。新房、二手房买卖适用，先核资格、再定房，款项与条款落纸面。</p>
+    <div class="gh-tools">
+      <button class="toggle" id="toggleAll" type="button">全部展开</button>
+    </div>
+  </div>
+
   <div class="flow" id="flow">
 
     <div class="step">
-      <div class="num">01</div>
+      <div class="num">P1</div>
       <div class="body">
         <details class="card">
           <summary>购房资质确认<span class="arrow">▾</span></summary>
@@ -890,7 +918,7 @@
     </div>
 
     <div class="step step--gold">
-      <div class="num">02</div>
+      <div class="num">P2</div>
       <div class="body">
         <details class="card card--gold">
           <summary>选房<span class="arrow">▾</span></summary>
@@ -1392,7 +1420,7 @@
     </div>
 
     <div class="step">
-      <div class="num">03</div>
+      <div class="num">P3</div>
       <div class="body">
         <details class="card">
           <summary>签定金合同<span class="arrow">▾</span></summary>
@@ -1426,7 +1454,7 @@
     </div>
 
     <div class="step">
-      <div class="num">04</div>
+      <div class="num">P4</div>
       <div class="body">
         <details class="card">
           <summary>签正式买卖合同<span class="arrow">▾</span></summary>
@@ -1476,7 +1504,7 @@
     </div>
 
     <div class="step">
-      <div class="num">05</div>
+      <div class="num">P5</div>
       <div class="body">
         <details class="card">
           <summary>办贷款<span class="arrow">▾</span></summary>
@@ -1584,7 +1612,7 @@
     </div>
 
     <div class="step">
-      <div class="num">06</div>
+      <div class="num">P6</div>
       <div class="body">
         <details class="card">
           <summary>缴税过户<span class="arrow">▾</span></summary>
@@ -1696,7 +1724,7 @@
     </div>
 
     <div class="step">
-      <div class="num">07</div>
+      <div class="num">P7</div>
       <div class="body">
         <details class="card">
           <summary>迁户口<span class="arrow">▾</span></summary>
@@ -1751,7 +1779,7 @@
     </div>
 
     <div class="step">
-      <div class="num">08</div>
+      <div class="num">P8</div>
       <div class="body">
         <details class="card">
           <summary>物业交割<span class="arrow">▾</span></summary>
@@ -1798,69 +1826,7 @@
     </div>
 
     <div class="step">
-      <div class="num">09</div>
-      <div class="body">
-        <details class="card">
-          <summary>收款收据<span class="arrow">▾</span></summary>
-          <div class="tool">
-            <a class="dl" href="assets/receipt.pdf" download="收款收据.pdf" target="_blank" rel="noopener">↓ 下载《收款收据》</a>
-            <ul class="tool-tips">
-              <li>收到<strong>定金、部分房价款、租赁保证金（押金）、租金</strong>等款项时，出具给付款方留存。</li>
-              <li>按实际情况勾选买卖 / 租赁、买受方 / 承租方及款项性质，<strong>金额大小写写全</strong>。</li>
-              <li>收款人签字、身份证件号码、联系地址、联系电话、签收时间逐项填完整。</li>
-              <li>一式两份，收款人和付款方各执一份，签字后拍照存档。</li>
-            </ul>
-            <p class="tool-note">微信里打不开的话，点右上角「···」→「在浏览器打开」，就能保存或转发打印。</p>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="num">10</div>
-      <div class="body">
-        <details class="card">
-          <summary>圣都整装<span class="arrow">▾</span></summary>
-          <p class="lead">买房只是第一步，装修同样要选靠谱品牌。<strong>圣都整装</strong>是贝壳旗下直营整装品牌，2002 年创始于杭州，2022 年并入贝壳集团，在上海等多个城市落地，提供从设计、施工、主材辅材、全屋定制到软装家电的一站式整装服务。</p>
-
-          <ul class="kps">
-            <li><strong>报价透明</strong>：全案报价、用材用量一次列清，套餐内容与个性化增减项写进合同，避免低价签单后中途加价、恶意增项。</li>
-            <li><strong>材料透明</strong>：主材辅材品牌、型号明确，大牌严选、集中集采，材料可查验质检证书。</li>
-            <li><strong>施工透明</strong>：从需求沟通、上门量房、方案沟通、精准报价到开工、进度播报、竣工验收，全流程线上可查；水电、基装、竣工等关键节点逐项验收。</li>
-            <li><strong>资金透明 · 资金存管</strong>：装修款冻结在消费者本人银行账户，在水电验收、基装验收、竣工验收等关键环节，满意后再解冻放款；线上实时查询状态，利息收益归消费者。</li>
-            <li><strong>服务透明</strong>：服务条款、质保年限、售后内容写入合同；售后执行「14815」机制——1 小时响应、48 小时给出解决方案、15 天内处理完毕。</li>
-          </ul>
-
-          <div class="notebox">
-            <p class="notebox-title">售后质保</p>
-            <ul class="notes">
-              <li>埋在墙体、地面内的电气网络管线、给排水管道，保修 <b>8 年</b>；有防水要求的卫生间防渗漏工程保修 <b>5 年</b>；其他装修部位保修 <b>2 年</b>，具体项目与年限以保修卡为准。</li>
-            </ul>
-          </div>
-
-          <div class="notebox">
-            <p class="notebox-title">为什么选品牌整装，而不是小装修公司</p>
-            <ul class="notes">
-              <li><strong>品牌历史与口碑可追溯</strong>：圣都 2002 年创立、贝壳全资直营，有规模化供应链和标准化交付体系，不是做完就找不到人的小作坊；客户评价与设计师收入挂钩，品牌敢承诺、敢赔付。</li>
-              <li><strong>风险更可控</strong>：小装修公司常见低价签单后中途加价、材料以次充好、工期拖延、售后无人对接，甚至卷款跑路；品牌整装在合同、资金存管、工地管控和售后团队上都有兜底。</li>
-              <li><strong>成本与售后更稳</strong>：集中集采使材料价格更可控，售后有固定团队和保修年限承接，不用业主自己四处找人维修。</li>
-            </ul>
-          </div>
-
-          <div class="tool">
-            <p class="ref-title">免费上门勘测 · 免费出方案</p>
-            <ul class="tool-tips">
-              <li>有装修计划（新房、二手房翻新、局部改造均可）的朋友，可联系您的<strong>上海链家经纪人</strong>，安排圣都整装设计师<strong>免费上门勘测户型</strong>、沟通需求并出具设计方案。</li>
-              <li>是否签约、选择哪一档套餐与材料配置，由您比较方案和报价后自行决定。</li>
-            </ul>
-            <p class="tool-note">品牌背景、五大透明、资金存管与售后质保信息整理自贝壳 / 圣都公开资料及 2025 年 11 月上海圣都资金存管服务升级公开报道；套餐价格、材料清单、保修年限与售后时效以正式签约合同及保修卡为准。</p>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <div class="step">
-      <div class="num">11</div>
+      <div class="num">P9</div>
       <div class="body">
         <details class="card">
           <summary>房产税缴纳<span class="arrow">▾</span></summary>
@@ -1916,6 +1882,231 @@
 
   </div>
 
+  <div class="group-head">
+    <div class="gh-title">租房流程</div>
+    <p class="gh-sub">找房看房 → 核实出租方与房源 → 谈租金押金 → 签合同 → 网签备案 → 入住交接 → 租期与退房。租房不限购，但要核实出租权、签书面合同、留好交接凭证。</p>
+    <div class="gh-tools">
+      <button class="toggle" id="toggleLease" type="button">全部展开</button>
+    </div>
+  </div>
+
+  <div class="flow" id="flow-lease">
+
+    <div class="step">
+      <div class="num">R1</div>
+      <div class="body">
+        <details class="card">
+          <summary>找房看房<span class="arrow">▾</span></summary>
+          <p class="lead">先把房源和实地情况看清楚，再谈钱；网上图片与实际可能有出入，<strong>务必实地看房</strong>。</p>
+          <ul class="notes">
+            <li>优先选正规品牌经纪机构或官方住房租赁平台，房源审核、合同规范和纠纷处理相对有保障。</li>
+            <li>白天看一次采光、噪音与通风，晚上再看一次周边安静度、楼道照明和停车情况。</li>
+            <li>顺带确认通勤、地铁、菜市场、便利店、快递、电梯、物业费与网络覆盖。</li>
+            <li>警惕异常低价：租金明显低于同小区、又说不出正当理由的，多半有坑。</li>
+            <li>对方以「住户还在住、签约就搬」为由拒绝看房，或催你尽快下定，要提高警惕。</li>
+          </ul>
+          <div class="warn"><strong>群租红线：</strong>不得分隔搭建后出租、不得按床位出租；厨房、卫生间、阳台、储藏室等非居住空间不得单独住人；每个房间居住人数不超过 2 人（有法定赡养、抚养、扶养义务关系的除外），人均居住面积不低于 5 ㎡。</div>
+          <div class="notebox">
+            <p class="notebox-title">合租要提前说清</p>
+            <ul class="notes">
+              <li>在合同里写清租金、水电网物业分摊、房间与公共部位使用、作息、访客、养宠等规则。</li>
+              <li>明确中途有人退租时，剩余费用和转租责任如何划分。</li>
+              <li>合租人若是二房东，须确认其转租已经房东同意，并尽量直接与房东书面约定。</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">R2</div>
+      <div class="body">
+        <details class="card">
+          <summary>核实出租方与房源<span class="arrow">▾</span></summary>
+          <p class="lead">见真房东、看到真房子、核实出租权之前，<strong>不交一分钱</strong>。</p>
+          <ul class="notes">
+            <li><strong>产权人本人：</strong>核对不动产权证（房产证）与身份证原件，姓名逐字一致；证件复印件可与合同一并留存。公有住房核对租赁卡，确认出租人与卡上承租人一致。</li>
+            <li><strong>共有产权：</strong>按份共有需占份额三分之二以上共有人同意，共同共有需全体共有人同意。</li>
+            <li><strong>代理人：</strong>须出示产权人书面授权（委托材料），确认代理权限包含出租；最好产权人到场，或办公证委托。</li>
+            <li><strong>二房东（转租）：</strong>要求出示其与产权人 / 代理人签订的原租赁合同，确认已同意转租、原合同仍在租期内；转租期限不得超过二房东剩余租期。未经同意转租的，产权人可解除原合同，转租合同可能无法继续履行。</li>
+            <li><strong>抵押 / 查封 / 权属争议：</strong>尽量避开已设定抵押的房屋（在后成立的租赁权不能对抗抵押权）；被查封扣押、权属有争议、违法建筑、危房、擅自改变房屋使用性质的，依法不得出租。</li>
+          </ul>
+          <p class="src">依据《民法典》第 715–718 条、上海市住房租赁条例及上海法院普法材料整理；具体以签约时核验的产权状态和合同约定为准。</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">R3</div>
+      <div class="body">
+        <details class="card">
+          <summary>谈租金、押金与费用<span class="arrow">▾</span></summary>
+          <p class="lead">租金、押金、各项费用由谁承担，<strong>全部写进合同</strong>，不做口头约定。</p>
+          <ul class="notes">
+            <li><strong>租金：</strong>金额、支付周期（押几付几）、支付时间、收款账户写清；租金付给产权人本人账户，不转私人或第三方代收卡。</li>
+            <li><strong>押金（租赁保证金）：</strong>金额、退还条件、退还时间写进合同。押金并非严格法定概念，以双方约定为准；租客无违约、结清费用、未损坏房屋，退租后应按约退还。</li>
+            <li>可依约扣除 / 没收的常见情形：提前退租、擅自转租、拖欠租金、未结清水电燃气费、人为损坏房屋等；押金不足以弥补损失的，可另行追偿；押金与违约金一般不重复主张。</li>
+            <li><strong>费用承担：</strong>水费、电费、燃气费、网络费、有线电视费、物业费等由谁付、怎么付逐项约定；交房前产生的费用由出租方结清。</li>
+            <li><strong>中介费：</strong>通过经纪机构成交的，佣金标准与支付方以门店公示和居间合同为准。</li>
+          </ul>
+          <div class="warn">警惕「租金贷 / 分期付租」套路：被要求办理贷款分期、或一次性付长期房租的，务必谨慎。</div>
+          <div class="tool">
+            <ul class="tool-tips">
+              <li>收款时写明款项性质（押金 / 租金 / 其他）、金额、房屋坐落与双方签字，留作凭证。</li>
+              <li>收款收据范本见文末「常用工具 · 公共资料」，可直接下载填写。</li>
+            </ul>
+            <p class="tool-note">依据《民法典》合同编及上海法院押金纠纷裁判口径整理；押金能否扣除以合同明确约定和实际损失为准。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">R4</div>
+      <div class="body">
+        <details class="card">
+          <summary>签租赁合同<span class="arrow">▾</span></summary>
+          <p class="lead">租期六个月以上应当签订书面合同；用官方示范文本，<strong>条款填全再签字，不签空白合同</strong>。</p>
+          <ul class="notes">
+            <li><strong>必备条款：</strong>房屋坐落与用途、租赁期限、租金及支付期限与方式、押金、随房家具家电清单、维修责任、解除与违约责任、退租与续租条件、争议解决。</li>
+            <li><strong>家具家电：</strong>种类、数量、品牌型号、现状列成清单作为合同附件，交接时拍照、录像留存。</li>
+            <li><strong>装修改造：</strong>未经出租人同意，承租人不得对房屋改善或增设他物；计划装修的，费用承担与补偿在合同中约定清楚。</li>
+            <li>口头承诺不落纸面不产生效力；示范文本之外的特殊约定，用补充协议写明。</li>
+          </ul>
+          <div class="tool">
+            <a class="dl" href="assets/lease-contract.pdf" download="上海市居住房屋租赁合同（示范文本）.pdf" target="_blank" rel="noopener">↓ 下载《上海市居住房屋租赁合同（示范文本）》</a>
+            <a class="dl" href="https://fgj.sh.gov.cn/sfht1/20250919/b9ce0077792c49439e68ff25d0d5270a.html" target="_blank" rel="noopener">→ 市房管局 · 居住房屋租赁合同示范文本页</a>
+            <p class="tool-note">示范文本为官方参考；正式网签备案以租赁平台和窗口为准，条款复杂时可咨询专业人士。依据《民法典》第 704、707、715 条及上海市房屋管理局示范合同整理。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">R5</div>
+      <div class="body">
+        <details class="card">
+          <summary>租赁网签备案<span class="arrow">▾</span></summary>
+          <p class="lead">签约后可办理租赁合同网签备案；备案不影响合同效力，也是办理居住登记、居住证的居住证明之一。</p>
+          <ul class="notes">
+            <li><strong>办理渠道：</strong>随申办 APP / 微信 / 支付宝小程序搜索「我要租房」，或一网通办线上办；也可到区住房租赁服务中心、街镇社区事务受理中心线下办；通过经纪机构、住房租赁企业成交的，由其代办。</li>
+            <li><strong>材料：</strong>网签（备案）申请书、身份证明、住房权属证明；电子证照库可共享的免提交原件。</li>
+            <li><strong>要点：</strong>整套出租可线上办理，按间出租须线下办理；备案有效期不超过 3 年，到期自动失效；全体当事人须在主申请人签名后 10 日内完成签名，超时须重新发起。</li>
+            <li><strong>与居住证：</strong>租房凭租赁合同或备案证明办理居住登记；居住登记满半年（或申领前连续缴纳社保 6 个月且当月在缴）可申领居住证。</li>
+          </ul>
+          <div class="tool">
+            <a class="dl" href="https://zwdt.sh.gov.cn/smzy/shell_pc/personal/netsignNote" target="_blank" rel="noopener">→ 一网通办 · 住房租赁网签备案在线办理须知</a>
+            <a class="dl" href="https://zfzl.fgj.sh.gov.cn/serve/serve.html" target="_blank" rel="noopener">→ 上海市住房租赁公共服务平台</a>
+            <a class="dl" href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/5cb5c392-3e25-4fbc-86b4-74d8116775f5" target="_blank" rel="noopener">→ 一网通办 · 居住登记申请</a>
+            <p class="tool-note">依据《上海市住房租赁合同网签备案操作规定》《上海市居住证申办实施细则》及一网通办事项页整理；材料、时限以平台当年公告为准。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">R6</div>
+      <div class="body">
+        <details class="card">
+          <summary>入住交接<span class="arrow">▾</span></summary>
+          <p class="lead">交房当天逐项抄表、验房、清点物品，签交接书并拍照留存。</p>
+          <ul class="notes">
+            <li><strong>抄表：</strong>水表、电表、燃气表底数当场抄录，核对物业费、水电燃气网络等是否已结清，留存单据。</li>
+            <li><strong>验房：</strong>门窗、上下水、电路、灯具、家电、家具逐项试用；既有损坏、污渍拍照记录，写进交接书。</li>
+            <li><strong>物品：</strong>对照合同清单清点家具家电、钥匙、门禁卡、信箱钥匙、车位卡等数量与状态。</li>
+            <li>交接书由出租方、承租方、经纪人见证签字，各执一份。</li>
+            <li>水、电、燃气、宽带等户名更名，按各公用事业单位要求办理；具体材料与网点以对应营业厅或平台为准。</li>
+          </ul>
+          <div class="tool">
+            <a class="dl" href="assets/lease-handover.pdf" download="租赁房屋交接书.pdf" target="_blank" rel="noopener">↓ 下载《租赁房屋交接书》</a>
+            <ul class="tool-tips">
+              <li>入住、退房交接都可用这份；表底数、物品清单和现状当场填好。</li>
+            </ul>
+            <p class="tool-note">依据上海法院交接纠纷普法材料整理；自然损耗与人为损坏的界定见退房模块。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="num">R7</div>
+      <div class="body">
+        <details class="card">
+          <summary>租期与退房<span class="arrow">▾</span></summary>
+          <p class="lead">分清自然损耗与人为损坏，按合同约定退租、退押金。</p>
+          <ul class="notes">
+            <li><strong>维修责任：</strong>有约定从约定；无约定由出租方履行维修义务。需要维修时可要求出租人在合理期限内维修，出租人不修的，承租人可自行维修、费用由出租人负担；因维修影响使用的，可相应减租或延长租期；因承租人过错造成损坏的，出租人不承担维修义务。</li>
+            <li><strong>自然损耗：</strong>按房屋性质正常使用产生的老化、磨损（墙面自然发黄、电器老化失灵、柜体变形等），不承担赔偿责任；故意、疏忽或不当使用造成的损坏，照价赔偿。</li>
+            <li><strong>续约 / 提前退租：</strong>续租提前协商，必要时续签合同并办理备案变更；提前退租属违约，按合同违约条款处理，可先与房东协商、另找租客承接以减少损失。</li>
+            <li><strong>退房：</strong>按约定时间返还房屋，结清各项费用，清点物品、交还钥匙门禁；房东验房无违约后按约退押金。</li>
+            <li><strong>留存证据：</strong>合同、转账记录、沟通记录、交接照片 / 录像；协商不成可向区房管部门、12345 热线反映，或依法起诉。</li>
+          </ul>
+          <p class="src">依据《民法典》第 710、712、713、714、733 条及上海法院裁判口径整理；押金扣除与赔偿金额以合同约定和举证为准。</p>
+        </details>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="group-head">
+    <div class="gh-title">常用工具 · 公共资料</div>
+    <p class="gh-sub">买卖、租房都能用的单据范本与服务，独立于两条流程之外；点开查看说明与下载入口。</p>
+  </div>
+
+  <div class="tools">
+    <details class="card">
+      <summary>收款收据<span class="arrow">▾</span></summary>
+      <div class="tool">
+        <a class="dl" href="assets/receipt.pdf" download="收款收据.pdf" target="_blank" rel="noopener">↓ 下载《收款收据》</a>
+        <ul class="tool-tips">
+          <li>收到<strong>定金、部分房价款、租赁保证金（押金）、租金</strong>等款项时，出具给付款方留存。</li>
+          <li>按实际情况勾选买卖 / 租赁、买受方 / 承租方及款项性质，<strong>金额大小写写全</strong>。</li>
+          <li>收款人签字、身份证件号码、联系地址、联系电话、签收时间逐项填完整。</li>
+          <li>一式两份，收款人和付款方各执一份，签字后拍照存档。</li>
+        </ul>
+        <p class="tool-note">微信里打不开的话，点右上角「···」→「在浏览器打开」，就能保存或转发打印。</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>圣都整装<span class="arrow">▾</span></summary>
+      <p class="lead">买房只是第一步，装修同样要选靠谱品牌。<strong>圣都整装</strong>是贝壳旗下直营整装品牌，2002 年创始于杭州，2022 年并入贝壳集团，在上海等多个城市落地，提供从设计、施工、主材辅材、全屋定制到软装家电的一站式整装服务。</p>
+
+      <ul class="kps">
+        <li><strong>报价透明</strong>：全案报价、用材用量一次列清，套餐内容与个性化增减项写进合同，避免低价签单后中途加价、恶意增项。</li>
+        <li><strong>材料透明</strong>：主材辅材品牌、型号明确，大牌严选、集中集采，材料可查验质检证书。</li>
+        <li><strong>施工透明</strong>：从需求沟通、上门量房、方案沟通、精准报价到开工、进度播报、竣工验收，全流程线上可查；水电、基装、竣工等关键节点逐项验收。</li>
+        <li><strong>资金透明 · 资金存管</strong>：装修款冻结在消费者本人银行账户，在水电验收、基装验收、竣工验收等关键环节，满意后再解冻放款；线上实时查询状态，利息收益归消费者。</li>
+        <li><strong>服务透明</strong>：服务条款、质保年限、售后内容写入合同；售后执行「14815」机制——1 小时响应、48 小时给出解决方案、15 天内处理完毕。</li>
+      </ul>
+
+      <div class="notebox">
+        <p class="notebox-title">售后质保</p>
+        <ul class="notes">
+          <li>埋在墙体、地面内的电气网络管线、给排水管道，保修 <b>8 年</b>；有防水要求的卫生间防渗漏工程保修 <b>5 年</b>；其他装修部位保修 <b>2 年</b>，具体项目与年限以保修卡为准。</li>
+        </ul>
+      </div>
+
+      <div class="notebox">
+        <p class="notebox-title">为什么选品牌整装，而不是小装修公司</p>
+        <ul class="notes">
+          <li><strong>品牌历史与口碑可追溯</strong>：圣都 2002 年创立、贝壳全资直营，有规模化供应链和标准化交付体系，不是做完就找不到人的小作坊；客户评价与设计师收入挂钩，品牌敢承诺、敢赔付。</li>
+          <li><strong>风险更可控</strong>：小装修公司常见低价签单后中途加价、材料以次充好、工期拖延、售后无人对接，甚至卷款跑路；品牌整装在合同、资金存管、工地管控和售后团队上都有兜底。</li>
+          <li><strong>成本与售后更稳</strong>：集中集采使材料价格更可控，售后有固定团队和保修年限承接，不用业主自己四处找人维修。</li>
+        </ul>
+      </div>
+
+      <div class="tool">
+        <p class="ref-title">免费上门勘测 · 免费出方案</p>
+        <ul class="tool-tips">
+          <li>有装修计划（新房、二手房翻新、局部改造均可）的朋友，可联系您的<strong>上海链家经纪人</strong>，安排圣都整装设计师<strong>免费上门勘测户型</strong>、沟通需求并出具设计方案。</li>
+          <li>是否签约、选择哪一档套餐与材料配置，由您比较方案和报价后自行决定。</li>
+        </ul>
+        <p class="tool-note">品牌背景、五大透明、资金存管与售后质保信息整理自贝壳 / 圣都公开资料及 2025 年 11 月上海圣都资金存管服务升级公开报道；套餐价格、材料清单、保修年限与售后时效以正式签约合同及保修卡为准。</p>
+      </div>
+    </details>
+  </div>
+
   <section class="bizcard">
     <a class="frame" href="assets/card.webp" target="_blank" rel="noopener" title="点开看大图">
       <img src="assets/card.webp" alt="上海链家 ache 张朝 的名片，手机 18301820831，微信二维码" width="1516" height="905">
@@ -1935,13 +2126,18 @@
 
 <script>
   (function () {
-    var btn = document.getElementById('toggleAll');
-    var items = document.querySelectorAll('main details');
-    btn.addEventListener('click', function () {
-      var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
-      Array.prototype.forEach.call(items, function (d) { d.open = !allOpen; });
-      btn.textContent = allOpen ? '全部展开' : '全部收起';
-    });
+    function bindToggle(btnId, scopeSel) {
+      var btn = document.getElementById(btnId);
+      if (!btn) return;
+      var items = document.querySelectorAll(scopeSel);
+      btn.addEventListener('click', function () {
+        var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
+        Array.prototype.forEach.call(items, function (d) { d.open = !allOpen; });
+        btn.textContent = allOpen ? '全部展开' : '全部收起';
+      });
+    }
+    bindToggle('toggleAll', '#flow details');
+    bindToggle('toggleLease', '#flow-lease details');
 
     var toTop = document.getElementById('toTop');
     function onScroll() {
