@@ -79,6 +79,11 @@
     --btn-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.6);
     --btn-shadow-hover: 0 14px 26px -10px rgba(0, 0, 0, 0.7);
     --toggle-hover-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.6);
+
+    --ai-red: #F0565A;
+    --ai-red-deep: #FF7A7E;
+    --ai-red-line: rgba(230, 57, 70, 0.42);
+    --ai-red-soft: rgba(230, 57, 70, 0.12);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -120,20 +125,62 @@
     background: var(--green); margin-right: 12px; vertical-align: middle;
     text-indent: 0;
   }
-  .tip { margin-top: 18px; font-size: 12.5px; color: var(--dim); letter-spacing: 0.06em; }
+  .tip { margin-top: 18px; font-size: 14.5px; font-weight: 600; color: var(--dim); letter-spacing: 0.06em; }
+  .tip-extra { margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink-3); line-height: 1.8; letter-spacing: 0.03em; }
+  .tip-link { margin-top: 10px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.03em; }
+  .tip-link a { color: #4D9BFF; text-decoration: underline; text-underline-offset: 3px; }
+  .tip-link a:hover { color: #7DB8FF; }
 
   /* ---------- 展开/收起 ---------- */
   .toolbar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
   .toggle {
-    appearance: none; border: 1px solid var(--toggle-line); background: var(--toggle-bg);
-    color: var(--muted); font: inherit; font-size: 12px; letter-spacing: 0.05em;
-    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    appearance: none; border: 1px solid rgba(77, 155, 255, 0.35); background: rgba(77, 155, 255, 0.08);
+    color: #4D9BFF; font: inherit; font-size: 14.5px; font-weight: 700; letter-spacing: 0.05em;
+    padding: 7px 14px; border-radius: 999px; cursor: pointer;
     transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
   }
   .toggle:hover {
-    color: var(--green-deep); border-color: rgba(46, 204, 128, 0.45);
-    box-shadow: var(--toggle-hover-shadow);
+    color: #7DB8FF; border-color: rgba(77, 155, 255, 0.6);
+    box-shadow: 0 0 0 4px rgba(77, 155, 255, 0.12);
   }
+
+  /* ---------- 独立模块：上海房产AI观（红色可折叠） ---------- */
+  .ai-card {
+    margin-bottom: 30px;
+  }
+  .ai-card:hover, .ai-card[open] { border-color: var(--ai-red-line); }
+  .ai-card summary { gap: 12px; flex-wrap: wrap; }
+  .ai-card .ai-title { font-size: 16px; font-weight: 700; letter-spacing: 0.03em; color: var(--ai-red-deep); }
+  .ai-card .ai-sub { font-size: 12px; color: var(--ink-3); letter-spacing: 0.05em; }
+  .ai-card summary .arrow { color: var(--ai-red-deep); border-color: var(--ai-red-line); background: var(--ai-red-soft); }
+  .ai-card summary:hover .arrow { border-color: var(--ai-red-line); background: var(--ai-red-soft); box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.12); }
+  .ai-card[open] summary .arrow { background: var(--ai-red-soft); border-color: var(--ai-red-line); }
+  .ai-card .ai-inner { padding: 0 20px 18px; }
+  .ai-card .ai-desc { margin: 0 0 16px; font-size: 12.5px; color: var(--ink-2); line-height: 1.8; }
+  .ai-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .ai-slot {
+    border: 1px dashed var(--ai-red-line);
+    background: var(--ai-red-soft);
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .ai-slot .ai-name {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 700; color: var(--ai-red-deep);
+  }
+  .ai-slot .ai-name .ai-badge {
+    width: 18px; height: 18px; border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; color: #fff; flex: none; line-height: 1;
+  }
+  .ai-badge--doubao { background: #F04438; }
+  .ai-badge--deepseek { background: #3B5BFD; }
+  .ai-badge--hunyuan { background: #0052D9; }
+  .ai-badge--gemini { background: #4796E3; }
+  .ai-badge--chatgpt { background: #10A37F; }
+  .ai-badge--grok { background: #1F2328; }
+  .ai-slot .ai-body { margin-top: 9px; font-size: 12.5px; color: var(--ink-3); line-height: 1.8; }
+  .ai-slot .ai-meta { margin-top: 9px; font-size: 11px; color: var(--ink-4); letter-spacing: 0.03em; }
 
   /* ---------- 竖向流程轴 ---------- */
   .flow { position: relative; padding-left: 68px; padding-bottom: 10px; }
@@ -206,16 +253,16 @@
     font-size: 15.5px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: var(--ink);
+    color: #4D9BFF;
   }
   summary::-webkit-details-marker { display: none; }
   summary .arrow {
     margin-left: auto;
     width: 30px; height: 30px;
     border-radius: 50%;
-    border: 1px solid var(--chip-line);
-    color: var(--green-deep);
-    background: var(--chip-bg);
+    border: 1px solid rgba(77, 155, 255, 0.4);
+    color: #4D9BFF;
+    background: rgba(77, 155, 255, 0.12);
     display: flex; align-items: center; justify-content: center;
     font-size: 0; line-height: 1;
     flex: 0 0 auto;
@@ -230,14 +277,14 @@
     margin-top: 2px;
   }
   summary:hover .arrow {
-    border-color: rgba(46, 204, 128, 0.6);
-    background: var(--soft);
-    box-shadow: 0 0 0 4px rgba(0, 200, 120, 0.1);
+    border-color: rgba(77, 155, 255, 0.6);
+    background: rgba(77, 155, 255, 0.16);
+    box-shadow: 0 0 0 4px rgba(77, 155, 255, 0.12);
   }
   details[open] summary .arrow {
     transform: rotate(180deg);
-    background: var(--soft);
-    border-color: var(--chip-line-open);
+    background: rgba(77, 155, 255, 0.16);
+    border-color: rgba(77, 155, 255, 0.4);
   }
 
   /* ---------- 第 02 步「选房」金色强调 ---------- */
@@ -261,6 +308,7 @@
     border-color: rgba(242, 208, 116, 0.75);
     box-shadow: 0 0 0 1px rgba(226, 186, 68, 0.12), 0 16px 36px -18px rgba(226, 186, 68, 0.4);
   }
+  .card--gold summary { color: #F2D074; }
   .card--gold summary .arrow {
     color: #F2D074;
     border-color: rgba(226, 186, 68, 0.45);
@@ -404,6 +452,22 @@
     color: var(--green-deep); letter-spacing: 0.02em;
   }
   .notebox .notes { margin: 0; padding-top: 0; border-top: 0; }
+  .guide-steps { margin: 0; padding: 0; list-style: none; counter-reset: g; }
+  .guide-steps li {
+    position: relative; padding-left: 26px; margin-top: 8px;
+    font-size: 12.5px; color: var(--ink-2); line-height: 1.85;
+    counter-increment: g;
+  }
+  .guide-steps li::before {
+    content: counter(g);
+    position: absolute; left: 0; top: 3px;
+    width: 18px; height: 18px; border-radius: 6px;
+    background: var(--soft); color: var(--green-deep);
+    font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .guide-steps li b, .guide-steps li strong { color: var(--ink); font-weight: 600; }
+  .guide-note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.85; }
 
   /* ---------- 交割工具包 ---------- */
   .tool {
@@ -417,14 +481,15 @@
     display: inline-flex; align-items: center; gap: 8px;
     padding: 9px 17px;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--btn-1), var(--btn-2));
-    color: #fff;
+    border: 1px solid rgba(77, 155, 255, 0.45);
+    background: rgba(77, 155, 255, 0.12);
+    color: #4D9BFF;
     font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em;
     text-decoration: none;
-    box-shadow: var(--btn-shadow);
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s, background 0.2s, color 0.2s;
   }
-  .dl:hover { transform: translateY(-2px); box-shadow: var(--btn-shadow-hover); }
+  .dl:hover { transform: translateY(-2px); background: rgba(77, 155, 255, 0.18); color: #7DB8FF; }
+  .tool + .tool { margin-top: 12px; }
   .tool-tips { margin-top: 11px; }
   .tool-tips li {
     list-style: none; position: relative;
@@ -438,6 +503,39 @@
   }
   .tool-tips li b, .tool-tips li strong { color: var(--ink); font-weight: 600; }
   .tool-note { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
+
+  /* ---------- 贷款计算器（红色系） ---------- */
+  .tool.calc { background: var(--ai-red-soft); border-color: var(--ai-red-line); }
+  .calc-title { color: var(--ai-red-deep); }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .calc-field { display: flex; flex-direction: column; gap: 5px; }
+  .calc-field span { font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.02em; }
+  .calc-field input, .calc-field select {
+    width: 100%; padding: 9px 10px; border-radius: 9px;
+    border: 1px solid var(--line); background: rgba(0, 0, 0, 0.18);
+    color: var(--ink); font-size: 13px; font-family: inherit;
+  }
+  .calc-field select { appearance: none; -webkit-appearance: none; }
+  .calc-field input:focus, .calc-field select:focus { outline: none; border-color: var(--ai-red-deep); }
+  .calc-out { margin-top: 13px; display: flex; flex-direction: column; gap: 9px; }
+  .calc-main {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding: 12px 13px; border-radius: 10px;
+    background: rgba(230, 57, 70, 0.14); border: 1px solid var(--ai-red-line);
+  }
+  .calc-main .cm-label { font-size: 12px; color: var(--ink-2); }
+  .calc-main .cm-value { font-size: 21px; font-weight: 700; color: var(--ai-red-deep); letter-spacing: 0.01em; }
+  .calc-main .cm-value small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 3px; }
+  .calc-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+  .calc-row { display: flex; flex-direction: column; gap: 2px; }
+  .calc-row .cr-label { font-size: 11.5px; color: var(--ink-3); }
+  .calc-row .cr-value { font-size: 14px; color: var(--ink); font-weight: 600; }
+  .calc-warn {
+    padding: 9px 12px; border-radius: 0 8px 8px 0;
+    border-left: 2px solid var(--warn-line); background: var(--warn-bg);
+    color: var(--warn-ink); font-size: 12px; line-height: 1.8;
+  }
+  .calc-err { color: var(--warn-ink); font-size: 12px; }
 
   /* ---------- 名片 ---------- */
   .bizcard { margin-top: 52px; text-align: center; }
@@ -462,7 +560,24 @@
 
   footer { padding: 30px 0 40px; text-align: center; font-size: 12px; color: var(--ink-4); }
 
+  /* ---------- 回到顶部 ---------- */
+  #toTop {
+    position: fixed; right: 24px; bottom: 28px; z-index: 60;
+    width: 46px; height: 46px; border-radius: 50%;
+    border: none; cursor: pointer;
+    background: linear-gradient(135deg, #4D9BFF, #2F6FD6);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--btn-shadow);
+    opacity: 0; transform: translateY(12px); pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  #toTop.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #toTop:hover { transform: translateY(-2px); box-shadow: var(--btn-shadow-hover); }
+  #toTop svg { width: 20px; height: 20px; }
+
   @media (max-width: 560px) {
+    #toTop { right: 18px; bottom: 22px; width: 42px; height: 42px; }
+    .ai-grid { grid-template-columns: 1fr; }
     .head { padding: 44px 0 32px; }
     .flow { padding-left: 56px; }
     .flow::before { left: 17px; }
@@ -500,11 +615,27 @@
     .kps li { font-size: 13px; }
     .tool { margin: 0 15px 15px; padding: 13px 13px 12px; }
     .tool-tips li { font-size: 12px; }
+    .calc-grid, .calc-sub { grid-template-columns: 1fr; }
     .step { padding-bottom: 20px; }
   }
 
   /* 打印时转成白底黑字，省墨也更清楚 */
+  /* ---------- 全站承诺水印 ---------- */
+  .watermark {
+    position: fixed; top: -12%; left: -12%;
+    width: 124%; height: 124%;
+    z-index: 90; overflow: hidden;
+    transform: rotate(-24deg) scale(1.35);
+    pointer-events: none; user-select: none; -webkit-user-select: none;
+  }
+  .watermark span {
+    display: inline-block; white-space: nowrap;
+    margin: 16px 20px; font-size: 13px; letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.12);
+  }
+
   @media print {
+    .watermark { display: none; }
     :root {
       --bg: #fff; --card: #fff; --card-open: #fff;
       --ink: #111; --ink-2: #333; --ink-3: #555; --ink-4: #666;
@@ -514,16 +645,22 @@
     details.card { border-color: #ddd; background: #fff; box-shadow: none; }
     .kps li { color: #333; }
     .head h1 { color: #111; }
+    summary, .toggle, .dl, .tip-link a { color: #111 !important; }
+    .dl { background: #fff; border-color: #999; }
   }
 </style>
 </head>
 <body>
 
+<div class="watermark" aria-hidden="true"></div>
+
 <header class="head shell">
   <h1>静安的阿朝爱找房</h1>
   <div class="divider"></div>
-  <p class="subtitle"><span class="dot"></span>实话实说房</p>
+  <p class="subtitle"><span class="dot"></span>实话实说房［新房（新房不收中介费）、二手房、租赁、装修、房产解抵押垫资］</p>
   <p class="tip">上海二手房买卖全流程 · 点开每一步看知识点</p>
+  <p class="tip-extra">本站属于静态站点，信息具有时效性；如发现有落后最新事实的地方，可随时联系本站底部所贴名片作者，提醒作者更新。</p>
+  <p class="tip-link">👉 <a href="https://mp.weixin.qq.com/s/-PeeSWJy-YDNiF06sIpEYA" target="_blank" rel="noopener">查看《上海链家安心服务承诺》（微信内打开体验更佳；中介服务选择链家的根本原因；尊贵的链家客户必读、应知的权益）</a></p>
 </header>
 
 <main class="shell">
@@ -532,6 +669,49 @@
     <button class="toggle" id="toggleAll" type="button">全部展开</button>
   </div>
 
+  <details class="card ai-card">
+    <summary>
+      <span class="ai-title">上海房产AI观</span>
+      <span class="ai-sub">各大 AI · 本月楼市走势观点</span>
+      <span class="arrow"></span>
+    </summary>
+    <div class="ai-inner">
+      <p class="ai-desc">汇总主流 AI 对上海二手房与楼市本月走势的预测和判断，每月更新；AI 观点仅供参考，不构成买卖建议。</p>
+      <div class="ai-grid">
+        <div class="ai-slot">
+          <span class="ai-name"><span class="ai-badge ai-badge--doubao">D</span>豆包</span>
+          <p class="ai-body">未来一年上海楼市更可能延续筑底后的温和分化修复：整体价格难现全面普涨，核心区与配套成熟、地铁沿线的品质次新相对抗跌，远郊及老旧房源仍有压力。成交以刚需和置换链条为主，活跃度取决于置换政策与信贷环境能否延续；板块分化继续拉大，选房优先流动性、通勤和产品力。政策仍以支持合理需求、畅通置换为主，大幅强刺激空间有限。自住结合月供承受力与长期持有来选，不必追涨杀跌。</p>
+          <p class="ai-meta">更新日期：2026-12-30 ｜ 模型：豆包 Doubao（网页对话，版本以当前豆包为准）</p>
+        </div>
+        <div class="ai-slot">
+          <span class="ai-name"><span class="ai-badge ai-badge--deepseek">D</span>DeepSeek</span>
+          <p class="ai-body">量稳价弱、底部盘整：价格难现全面反弹，下行空间收窄，整体局部企稳磨底。成交维持高位，但由低价刚需与置换链条驱动，属以价换量。板块呈 K 型分化：有规划/产业利好且已充分调整的板块相对抗跌，远郊无产业、核心区老破大继续承压；新房与老二手房产品代际差拉大。政策重心转向畅通置换，补贴与信贷宽松有望延续、大幅加码空间有限。自住优先看流动性（低总价、地铁沿线、房龄较新），算清置换账，不赌升值。</p>
+          <p class="ai-meta">更新日期：2026-12-30 ｜ 模型：DeepSeek 网页版（深度思考·联网搜索）</p>
+        </div>
+        <div class="ai-slot">
+          <span class="ai-name"><span class="ai-badge ai-badge--hunyuan">H</span>混元</span>
+          <p class="ai-body">量稳价升、结构性修复：核心资产温和上行、远郊继续磨底的 K 型行情，非全面普涨。价格稳中微涨、全年累计涨幅多为个位数，核心品质房源弹性更大，远郊仍在磨底；成交维持高位平台，置换链条托底。板块分化最确定：内中环品质次新与配套成熟板块议价收窄，远郊以价换量、去化慢。政策宽松基调不变，重心转向疏通置换与供给侧改革，补贴能否续作是关键变量。自住优先地段与流动性、产品力、可控总价，回避远郊三无房源，用足首付与补贴政策，不赌短线。</p>
+          <p class="ai-meta">更新日期：2026-12-30 ｜ 模型：腾讯混元 Hy4（元宝专家模式·联网搜索）</p>
+        </div>
+        <div class="ai-slot">
+          <span class="ai-name"><span class="ai-badge ai-badge--gemini">✦</span>Gemini</span>
+          <p class="ai-body">量稳价平、结构分化、以价换量，难现普涨。价格以止跌企稳为主、局部微涨或阴跌，2027 年约 4.6 万套限售解禁高峰压制上行空间。成交维持韧性但偏结构化，低总价刚需与改善接力，信贷修复决定高度。板块分化延续：核心区次新与优质学区抗跌，远郊及无配套老破小流动性承压。政策延续控增量、去库存、扩需求与现房导向，公积金、以旧换新（当前节点至 2027-03-31）及收储偏托底。自住建议控杠杆、重地段与现房品质，优先可核验配套与流动性标的，切忌追高。</p>
+          <p class="ai-meta">更新日期：2026-12-30 ｜ 模型：Gemini（版本未在对话中披露）</p>
+        </div>
+        <div class="ai-slot">
+          <span class="ai-name"><span class="ai-badge ai-badge--chatgpt">C</span>ChatGPT</span>
+          <p class="ai-body">筑底企稳、温和修复为主，整体大涨概率较低，板块分化进一步加剧。价格温和震荡，优质房源可能小幅上涨，整体难现普涨（11 月二手价同比 +3.3%）。成交预计维持相对活跃但增长空间有限，呈季节性波动（1—11 月成交同比 +17%）。核心区、地铁沿线、优质学区及成熟配套板块相对抗跌，远郊、老旧小区和高总价房源承压。政策宽松支持基调有望延续，公积金、购房补贴等定向支持值得关注，大规模刺激不宜过度期待。自住不必盲目追涨也不必过度等待，优先配套成熟、通勤便利、价格合理的房源，重点关注房屋质量与实际成交价。</p>
+          <p class="ai-meta">更新日期：2026-12-30 ｜ 模型：GPT-6</p>
+        </div>
+        <div class="ai-slot">
+          <span class="ai-name"><span class="ai-badge ai-badge--grok">X</span>Grok</span>
+          <p class="ai-body">温和调整、结构性分化：整体价格以温和调整或窄幅震荡为主，大幅普涨普跌概率都低，核心地段优质房源仍有韧性。成交活跃度有望企稳，但难爆发式增长，取决于信心恢复、需求释放与政策边际改善。板块分化加剧：核心城区、交通便利、配套成熟及稀缺/改善型区域优于外围与老旧小区，学区、产业对板块价值影响更凸显。政策以稳为主并可能结构性优化，人才/多孩家庭、郊区新城定向支持，以及信贷、交易成本优化或适时推出。自住理性看待波动、不追涨杀跌，聚焦地段、交通、配套与居住品质，关注长期价值与稀缺资源，市场平稳期积极寻觅符合自身条件的优质房源。</p>
+          <p class="ai-meta">更新日期：2026-12-30 ｜ 模型：Grok 4.20（模型自报日期 2024-05-16，疑为时钟误差）</p>
+        </div>
+      </div>
+    </div>
+  </details>
+
   <div class="flow" id="flow">
 
     <div class="step">
@@ -539,6 +719,24 @@
       <div class="body">
         <details class="card">
           <summary>购房资质确认<span class="arrow">▾</span></summary>
+          <div class="notebox">
+            <p class="notebox-title">线上先验资格 · 购房条件码（俗称「购房绿码」）</p>
+            <p class="guide-note">下定、签合同之前，可先在「随申办」或「一网通办」上自助核验购房资格。这套「购房条件码」由市房管部门依托政务数据自动比对身份、户籍、婚姻、子女、社保、房产等信息，线上与线下交易窗口执行同一套限购政策；提交后一般 30 分钟内出结果，不用先跑交易中心。</p>
+            <ol class="guide-steps">
+              <li>打开「随申办」APP，或登录「一网通办」平台，搜索服务关键词<strong>「购房条件自助查验」</strong>。</li>
+              <li>按页面提示填报购房家庭信息；<strong>有配偶的</strong>，需完成配偶实名认证后再提交申请。</li>
+              <li>等待系统自动核验，在「我的办件」里查看核验结果。</li>
+              <li>核验通过即生成<strong>绿色购房条件码</strong>，可出示给售楼处或中介，用于认购新房、网签二手房买卖合同。</li>
+            </ol>
+            <ul class="notes">
+              <li><strong>绿码</strong>：核验通过，具备相应购房条件。</li>
+              <li><strong>黄码</strong>：待核验，数据或材料不全；按提示在核验界面上传材料原件照片即可线上复核，不必再跑交易中心。</li>
+              <li><strong>结果判定不符合</strong>：即不具备当前限购条件，可先对照下方限购口径，核对户籍、社保、名下房产等情况。</li>
+            </ul>
+            <p class="tip-link">👉 <a href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/408a8ae0-76c1-47ec-8b90-c9b5c6d8b977" target="_blank" rel="noopener">一网通办 · 购房条件自助查验（官方事项页）</a></p>
+            <p class="guide-note">业务咨询：<strong>962269</strong>；也可前往拟购房屋所在区房地产交易中心窗口咨询。本教程依据一网通办事项页及 2026 年 11 月各区房管部门公开指南整理，具体以系统当时核验结果与窗口审核为准。</p>
+          </div>
+
           <p class="lead">上海限购卡的是<strong>住宅</strong>，而且只卡<strong>外环内的套数</strong>，外环外基本放开。商住、使用权房是另一套规则，先对号入座。</p>
 
           <div class="tbl-wrap">
@@ -672,11 +870,215 @@
             <li>同小区不同楼栋、楼层、朝向，价差不小，尽量横向比较而不是零散看。</li>
             <li>二手房建议<strong>白天看一次采光、晚上看一次噪音和停车</strong>。</li>
             <li>顺带确认：房龄、电梯、物业费、车位配比、周边配套与通勤。</li>
+            <li><strong>不利设施提前披露</strong>：签合同前、甚至带看阶段，经纪人就会主动告知——房子是否发生过自杀、他杀等非自然死亡，是否有漏水，周边是否有高压变电站、垃圾站、殡仪馆等不利设施。</li>
           </ul>
 
-          <div class="warn">下面的线路走向、板块、单价和小区均来自<strong>公开挂牌页面与公开线路资料</strong>整理，是选房方向参考，<strong>不是成交备案价</strong>；板块内老公房和次新商品房单价能差一倍以上，逐站 1/2/3 公里范围与成交排名公开渠道无法取得，具体房源、价格与成交情况以实时挂牌和内网核验为准。</div>
-
           <div class="ref-block">
+
+            <p class="ref-title">学区梯队参考（民间口碑 · 非官方排名）</p>
+            <div class="warn">
+              <strong>先看风险</strong>：教育部门从未公布过小学官方排名，下面的一 / 二 / 三梯队均来自教育自媒体、中介和家长群的民间口碑整理，版本多、口径不一，仅供选板块时参考。对口地段每年由各区教委公布并可能调整，买房前务必核对当年对口居委、人户一致、五年一户 / 五年一孩、多校划片等政策；<strong>买学位房不等于锁定入学</strong>。
+            </div>
+            <ul class="notes">
+              <li><strong>一梯队</strong>：全市公认头部名校，约 20 所，学位溢价最高。</li>
+              <li><strong>二梯队</strong>：各区中流砥柱，约 40–50 所，性价比相对高，普通家庭最值得关注。</li>
+              <li><strong>三梯队</strong>：潜力新校或名校托管普小，赌的是未来，溢价较低。</li>
+            </ul>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>行政区</th><th>一梯队（民间）</th><th>二梯队（民间）</th><th>三梯队（民间）</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>静安<br><i>含原闸北</i></th>
+                    <td data-l="一梯队"><span class="tag">静教院附校</span><span class="tag">一师附小</span><span class="tag">静安一中心</span><span class="tag">闸北实验小学</span></td>
+                    <td data-l="二梯队"><span class="tag">万航渡路小学</span><span class="tag">静安三中心</span><span class="tag">上外静小</span><span class="tag">大宁国际小学</span><span class="tag">闸北一中心</span><span class="tag">闸北二中心</span><span class="tag">闸北三中心</span><span class="tag">威海路三小</span><span class="tag">扬波外国语</span></td>
+                    <td data-l="三梯队"><span class="tag">静安实验</span><span class="tag">彭浦新村一小</span><span class="tag">陈鹤琴小学</span><span class="tag">市西小学</span><span class="tag">西康路三小</span><span class="tag">静安二中心</span><span class="tag">中山北路小学</span><span class="tag">田家炳小学</span></td>
+                  </tr>
+                  <tr>
+                    <th>徐汇</th>
+                    <td data-l="一梯队"><span class="tag">汇师小学</span><span class="tag">建襄小学</span><span class="tag">高安路一小</span><span class="tag">向阳小学</span><span class="tag">世外(民)</span><span class="tag">盛大花园(民)</span></td>
+                    <td data-l="二梯队"><span class="tag">徐汇一中心</span><span class="tag">交大附小</span><span class="tag">上师大一附小</span><span class="tag">东安路二小</span><span class="tag">园南小学</span><span class="tag">田林三小</span><span class="tag">田林四小</span><span class="tag">求知小学</span><span class="tag">上海小学</span><span class="tag">师三实验</span></td>
+                    <td data-l="三梯队"><span class="tag">徐汇实验小学</span><span class="tag">康宁科技实小</span><span class="tag">上实附小</span><span class="tag">华理附小</span><span class="tag">徐教院附小</span><span class="tag">启新小学</span></td>
+                  </tr>
+                  <tr>
+                    <th>黄浦</th>
+                    <td data-l="一梯队"><span class="tag">上海市实验小学</span><span class="tag">上外黄浦外国语</span><span class="tag">蓬莱路二小</span><span class="tag">卢湾二中心</span><span class="tag">曹光彪小学</span></td>
+                    <td data-l="二梯队"><span class="tag">黄浦一中心</span><span class="tag">卢湾一中心</span><span class="tag">北京东路小学</span><span class="tag">复兴东路三小</span><span class="tag">徽宁路三小</span><span class="tag">师专附小</span><span class="tag">永昌(民)</span></td>
+                    <td data-l="三梯队"><span class="tag">七色花小学</span><span class="tag">巨鹿路一小</span><span class="tag">海华小学</span><span class="tag">新凌小学</span><span class="tag">裘锦秋实验</span></td>
+                  </tr>
+                  <tr>
+                    <th>长宁</th>
+                    <td data-l="一梯队"><span class="tag">江苏路五小</span><span class="tag">愚园路一小</span><span class="tag">长宁实验小学</span></td>
+                    <td data-l="二梯队"><span class="tag">天山一小</span><span class="tag">建青实验</span><span class="tag">绿苑小学</span><span class="tag">幸福小学</span><span class="tag">适存小学</span><span class="tag">包玉刚(民)</span></td>
+                    <td data-l="三梯队"><span class="tag">法华镇路三小</span><span class="tag">复旦小学</span><span class="tag">开元小学</span><span class="tag">玉屏南路小学</span><span class="tag">新虹桥小学</span></td>
+                  </tr>
+                  <tr>
+                    <th>虹口</th>
+                    <td data-l="一梯队"><span class="tag">上外附小</span><span class="tag">虹口三中心</span></td>
+                    <td data-l="二梯队"><span class="tag">广灵路小学</span><span class="tag">虹口四中心</span><span class="tag">虹口二中心</span><span class="tag">上音虹口实小</span></td>
+                    <td data-l="三梯队"><span class="tag">四川北路一小</span><span class="tag">中州路一小</span><span class="tag">多伦同心小学</span><span class="tag">广中路小学</span></td>
+                  </tr>
+                  <tr>
+                    <th>杨浦</th>
+                    <td data-l="一梯队"><span class="tag">打虎山路一小</span><span class="tag">二师附小</span><span class="tag">控江二小</span><span class="tag">民办打一外语</span><span class="tag">杨浦双语(民)</span><span class="tag">阳浦小学(民)</span></td>
+                    <td data-l="二梯队"><span class="tag">上音实验小学部</span><span class="tag">复旦附小</span><span class="tag">齐齐哈尔路一小</span><span class="tag">水丰路小学</span><span class="tag">复旦科技园实验</span><span class="tag">长阳实验</span></td>
+                    <td data-l="三梯队"><span class="tag">平凉路三小</span><span class="tag">许昌路五小</span><span class="tag">中原路小学</span><span class="tag">五角场小学</span><span class="tag">杨教院实小</span></td>
+                  </tr>
+                  <tr>
+                    <th>普陀</th>
+                    <td data-l="一梯队"><span class="tag">华师大附小</span><span class="tag">金洲小学(民)</span><span class="tag">培佳双语(民)</span></td>
+                    <td data-l="二梯队"><span class="tag">新普陀小学</span><span class="tag">江宁学校</span><span class="tag">中山北路一小</span><span class="tag">洵阳路小学</span></td>
+                    <td data-l="三梯队">区内其余普通公办，以当年对口为准</td>
+                  </tr>
+                  <tr>
+                    <th>浦东</th>
+                    <td data-l="一梯队"><span class="tag">上实</span><span class="tag">明珠小学</span><span class="tag">福山外国语</span><span class="tag">六师附小</span><span class="tag">平和双语(民)</span><span class="tag">福山正达(民)</span></td>
+                    <td data-l="二梯队"><span class="tag">建平实验</span><span class="tag">洋泾-菊园</span><span class="tag">浦东二中心</span><span class="tag">竹园小学</span><span class="tag">海桐小学</span><span class="tag">浦明师范附小</span><span class="tag">进才实验</span><span class="tag">昌邑小学</span><span class="tag">澧溪小学</span></td>
+                    <td data-l="三梯队"><span class="tag">张江高科实小</span><span class="tag">浦东南路小学</span><span class="tag">上南二村</span><span class="tag">龚路中心</span><span class="tag">北蔡中心</span><span class="tag">御桥小学</span><span class="tag">莲溪小学</span><span class="tag">惠南小学</span></td>
+                  </tr>
+                  <tr>
+                    <th>闵行</th>
+                    <td data-l="一梯队"><span class="tag">七宝明强</span><span class="tag">闵行区实验小学</span><span class="tag">七宝外国语(民)</span></td>
+                    <td data-l="二梯队"><span class="tag">莘庄镇小</span><span class="tag">文来实验</span><span class="tag">七宝实验小学</span><span class="tag">协和双语(民)</span><span class="tag">田园外语</span><span class="tag">江川路小学</span><span class="tag">平南小学</span><span class="tag">康城实验</span></td>
+                    <td data-l="三梯队"><span class="tag">莘松小学</span><span class="tag">新梅小学</span><span class="tag">龙柏一小</span><span class="tag">华师大紫竹</span><span class="tag">日新实验</span></td>
+                  </tr>
+                  <tr>
+                    <th>宝山</th>
+                    <td data-l="一梯队"><span class="tag">宝山实验小学</span><span class="tag">宝山一中心</span></td>
+                    <td data-l="二梯队"><span class="tag">华曜宝山实验(民)</span><span class="tag">同洲模范(民)</span><span class="tag">宝山世外(民)</span></td>
+                    <td data-l="三梯队">区内其余普通公办，以当年对口为准</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tool-note">嘉定、青浦、松江、奉贤、金山、崇明、临港等外围板块民间梯队样本较少，不做跨区排名，以各区教委公布的对口地段和本地口碑校为准。</p>
+
+            <p class="area-sub">学区房代表小区与价位（公开挂牌 / 成交样本）</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>常见对口学校</th><th>板块</th><th>代表小区</th><th>类型 / 电梯</th><th>参考单价</th><th>典型总价</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>静教院附校</th>
+                    <td data-l="板块">静安曹家渡</td>
+                    <td data-l="小区">静安晶华园</td>
+                    <td data-l="电梯">商品房 · 有电梯</td>
+                    <td data-l="单价"><b>约 12.9 万</b><i>元/㎡</i></td>
+                    <td data-l="总价">1 房约 848 万起</td>
+                  </tr>
+                  <tr>
+                    <th>明珠 A</th>
+                    <td data-l="板块">浦东潍坊</td>
+                    <td data-l="小区">潍坊十村</td>
+                    <td data-l="电梯">老公房 · 多无电梯</td>
+                    <td data-l="单价"><b>约 6.4 万</b><i>元/㎡</i></td>
+                    <td data-l="总价">1 房约 245 万</td>
+                  </tr>
+                  <tr>
+                    <th>七宝明强</th>
+                    <td data-l="板块">闵行七宝</td>
+                    <td data-l="小区">万科城市花园</td>
+                    <td data-l="电梯">商品房 · 有电梯</td>
+                    <td data-l="单价"><b>约 4.9 万</b><i>元/㎡</i></td>
+                    <td data-l="总价">两房约 458 万</td>
+                  </tr>
+                  <tr>
+                    <th>上外黄浦 + 大同</th>
+                    <td data-l="板块">黄浦世博滨江</td>
+                    <td data-l="小区">金中苑</td>
+                    <td data-l="电梯">1997 商品房 · 有电梯</td>
+                    <td data-l="单价"><b>8.0–8.3 万</b><i>元/㎡</i></td>
+                    <td data-l="总价">两房 635–670 万</td>
+                  </tr>
+                  <tr>
+                    <th>交大附小 + 南模</th>
+                    <td data-l="板块">徐汇徐家汇</td>
+                    <td data-l="小区">凯旋一村、南丹小区</td>
+                    <td data-l="电梯">1980s 老公房 · 多无电梯</td>
+                    <td data-l="单价"><b>10–11.2 万</b><i>元/㎡</i></td>
+                    <td data-l="总价">一房 333–373 万，两房 468–640 万</td>
+                  </tr>
+                  <tr>
+                    <th>园南小学 + 园南中学</th>
+                    <td data-l="板块">徐汇长桥</td>
+                    <td data-l="小区">园南新村</td>
+                    <td data-l="电梯">老公房 · 多无电梯</td>
+                    <td data-l="单价"><b>约 6.5 万</b><i>元/㎡</i></td>
+                    <td data-l="总价">两房约 353 万</td>
+                  </tr>
+                  <tr>
+                    <th>徐教院附小</th>
+                    <td data-l="板块">徐汇长桥</td>
+                    <td data-l="小区">长桥四村</td>
+                    <td data-l="电梯">老公房 · 多无电梯</td>
+                    <td data-l="单价"><b>3.9–5.1 万</b><i>元/㎡</i></td>
+                    <td data-l="总价">一房 153–206 万</td>
+                  </tr>
+                  <tr>
+                    <th>曹杨二中附属(九年一贯)</th>
+                    <td data-l="板块">普陀曹杨</td>
+                    <td data-l="小区">曹杨三村</td>
+                    <td data-l="电梯">老公房 · 无电梯</td>
+                    <td data-l="单价">板块内低位</td>
+                    <td data-l="总价">一房 176–200 万</td>
+                  </tr>
+                  <tr>
+                    <th>新普陀小学 + 梅陇中学</th>
+                    <td data-l="板块">普陀曹杨</td>
+                    <td data-l="小区">曹杨金杨园</td>
+                    <td data-l="电梯">商品房 · 有电梯</td>
+                    <td data-l="单价"><b>5.7–6.0 万</b><i>元/㎡</i></td>
+                    <td data-l="总价">两房 399–420 万</td>
+                  </tr>
+                  <tr>
+                    <th>华师大四附中(九年一贯)</th>
+                    <td data-l="板块">普陀长风</td>
+                    <td data-l="小区">中海紫御豪庭</td>
+                    <td data-l="电梯">商品房 · 有电梯</td>
+                    <td data-l="单价">板块内高位</td>
+                    <td data-l="总价">三房 1045–1080 万</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="notes">
+              <li><strong>老破小上车</strong>：1980–90 年代新村，多为 6 层无电梯，单价被学位抬高，靠小户型上车。</li>
+              <li><strong>商品房改善</strong>：1995 年后次新，带电梯、物业较好，总价高，兼顾居住与学位。</li>
+              <li><strong>九年一贯制</strong>：小学初中一起对口，升学确定性相对高，受改善家庭青睐。</li>
+              <li>小区与学校的对应以当年教委划片为准，表内为常见对口 / 周边代表，不保证现行对口。</li>
+            </ul>
+
+            <p class="ref-title">转学政策科普：能不能转、怎么转</p>
+            <div class="warn">
+              <strong>先说总原则</strong>：义务教育阶段符合条件可以申请转学，但转入哪所学校由<strong>区教育局统筹安排</strong>，家长不能自己挑学校；热门一、二梯队学校地段生通常已满额，一般没有空余学额接收转学生，转入多被安排到相对就近、有空额的普通公办校。学期中途原则上不办转学，毕业年级（五年级第二学期、九年级）不予转学，起始年级第一学期一般也不转；同一街镇内学校之间原则上不转学。
+            </div>
+            <div class="line-list">
+              <div class="line-item">
+                <p class="line-name"><span class="line-no">情形一</span>本市户籍，已在上海别的区读了几个年级，想转来本区</p>
+                <p class="line-desc"><strong>能否转</strong>：可以申请，前提是户籍随家长跨区迁到本区，学生与户主为直系亲属；人户分离的需在本区办理居住地登记并提供本区房产。</p>
+                <p class="line-desc"><strong>主要材料</strong>：本区户口簿、出生证明、与户籍地址一致的房产证（产权人为户主本人全部或共同共有）、现就读学校出具的《上海市中小学生学籍信息表》；集体户 / 社区公共户另需《本市户籍人户分离人员居住登记凭证》。</p>
+                <p class="line-desc"><strong>怎么转</strong>：学期末 / 寒暑假窗口期，通过随申办或区教育小程序、转学系统网上登记 → 区教育局审核 → 统筹安排学校 → 接收校通知后办理转入。能否进目标梯队校，看该校当年有没有空额，不保证。</p>
+              </div>
+              <div class="line-item">
+                <p class="line-name"><span class="line-no">情形二</span>孩子在江苏、浙江等外省读小学，想转来上海</p>
+                <p class="line-desc"><strong>本市户籍</strong>：凭本区户口簿、出生证明、本区房产 / 户籍、外省学籍信息表（含全国学籍号、在籍状态、年级班级，转出校盖章）、成绩报告单、预防接种卡等，回户籍地申请，由区教育局统筹安排公办学校。</p>
+                <p class="line-desc"><strong>非本市户籍（随迁子女）</strong>：需同时满足——孩子本人持有效期内《上海市居住证》或居住登记凭证；父母一方持有效期内《上海市居住证》，且近一年在本市职工社保累计满 6 个月（不含补缴）或连续 3 年办妥灵活就业登记；本区有房产证（产权人父母或学生本人）或住房租赁备案，证件地址一致；有积分通知书一并提供，积分高低影响统筹排序。</p>
+                <p class="line-desc"><strong>怎么转</strong>：在区公告窗口期向现就读学校申请转出、取得盖章学籍信息表，再通过随申办 / 区转学系统提交材料，区教育局按"人户一致优先、同类排序靠后"统筹安排；同样不能自选梯队学校。注意：非沪籍原在外省就读，拟转入七、八年级原则上不予转学（有标准积分通知书除外），小学阶段以各区公告为准。</p>
+              </div>
+            </div>
+            <ul class="notes">
+              <li><strong>现实建议</strong>：中途转学进一 / 二梯队名校基本不现实，热门校每年地段生已排满；想读优质学校，更稳妥的是在<strong>一年级入学前</strong>把户籍、房产、居住证积分准备到位，走当年招生对口或统筹。</li>
+              <li><strong>办理顺序</strong>：① 先核对户籍 / 居住证 / 积分 / 房产是否落在目标区 → ② 学期末盯紧区教育局转学公告窗口 → ③ 向现就读学校申请转出、拿学籍信息表 → ④ 网上登记交材料 → ⑤ 等统筹安排通知，再办转入手续。</li>
+              <li><strong>时间窗口</strong>：转学集中在寒暑假学期末办理，各区具体日期不同，逾期不受理；学籍遵循"籍随人走、一生一籍"，不接受重复或问题学籍。</li>
+            </ul>
+            <p class="tool-note">以上依据 2026 年市教委及各区公开文件整理为通用口径，各区细则、材料清单、窗口日期和统筹顺序存在差异，办理前请以当年所在区教育局官方公告为准。</p>
+
+            <div class="warn">下面的线路走向、板块、单价和小区均来自<strong>公开挂牌页面与公开线路资料</strong>整理，是选房方向参考，<strong>不是成交备案价</strong>；板块内老公房和次新商品房单价能差一倍以上，逐站 1/2/3 公里范围与成交排名公开渠道无法取得，具体房源、价格与成交情况以实时挂牌和内网核验为准。</div>
+
             <p class="ref-title">按预算找板块</p>
             <div class="tbl-wrap">
               <table class="tbl">
@@ -954,7 +1356,7 @@
             </ul>
           </div>
 
-          <p class="src">线路走向依据公开轨道交通线路资料；板块单价与代表小区整理自安居客、我爱我家、房天下等公开挂牌页面及公开楼市分析（2026 年 8–12 月），均为挂牌参考、非成交备案价；在建线路以官方规划为准。实际总价、房源与成交活跃度以实时挂牌和内网核验为准。</p>
+          <p class="src">线路走向依据公开轨道交通线路资料；板块单价与代表小区整理自安居客、我爱我家、房天下等公开挂牌页面及公开楼市分析（2026 年 8–12 月），均为挂牌参考、非成交备案价；在建线路以官方规划为准。小学梯队为民间教育自媒体、中介与家长口碑整理，教育部门从未官方排名，对口地段以各区教委当年公布为准；转学政策依据 2026 年市教委及各区公开文件整理，具体条件、材料与窗口以当年所在区教育局公告为准。实际总价、房源、入学资格与成交活跃度以实时挂牌、官方招生文件和内网核验为准。</p>
         </details>
       </div>
     </div>
@@ -970,6 +1372,7 @@
             <li>确认<strong>产权人全部到场</strong>或持有合法授权，核对身份证与房产证。</li>
             <li>税费由谁承担、贷款批不下来怎么办，都要落纸面。</li>
           </ul>
+          <div class="warn"><strong>签约资格：必须具备完全民事行为能力</strong>。年满 18 周岁、精神智力正常、能辨认自己行为的成年人才能独立签约；16 周岁以上以自己劳动收入为主要生活来源的，视为完全民事行为能力人。未满 8 周岁，或神志不清、不能辨认自己行为的，属无民事行为能力人，本人所签合同<strong>无效</strong>；8 周岁以上未成年人、不能完全辨认行为的成年人，合同须由法定代理人代理或追认。签约时核对身份证与本人状态，由本人当面签署，无资格者不能单独签字。</div>
           <div class="warn">这一步最容易吃亏：口头承诺一律不认，全部写进合同。</div>
         </details>
       </div>
@@ -979,13 +1382,14 @@
       <div class="num">04</div>
       <div class="body">
         <details class="card">
-          <summary>正式买卖合同<span class="arrow">▾</span></summary>
+          <summary>签正式买卖合同<span class="arrow">▾</span></summary>
           <ul class="kps">
             <li>走<strong>网签备案</strong>，合同信息要和网签一致，避免一房二卖。</li>
             <li>明确<strong>户口迁出期限和违约金</strong>，迁不走的扯皮最耗时间。</li>
             <li>尾款与交房、物业交割挂钩，留一部分尾款压尾。</li>
             <li>家具家电、保留的装修，列清单写进合同附件。</li>
           </ul>
+          <div class="warn"><strong>签约资格：必须具备完全民事行为能力</strong>。年满 18 周岁、精神智力正常、能辨认自己行为的成年人才能独立签约；16 周岁以上以自己劳动收入为主要生活来源的，视为完全民事行为能力人。未满 8 周岁，或神志不清、不能辨认自己行为的，属无民事行为能力人，本人所签合同<strong>无效</strong>；8 周岁以上未成年人、不能完全辨认行为的成年人，合同须由法定代理人代理或追认。签约时核对身份证与本人状态，由本人当面签署，无资格者不能单独签字。</div>
         </details>
       </div>
     </div>
@@ -996,11 +1400,104 @@
         <details class="card">
           <summary>办贷款<span class="arrow">▾</span></summary>
           <ul class="kps">
-            <li>材料：身份证、户口本、婚姻证明、收入证明、银行流水、征信报告。</li>
-            <li>组合贷要同时跑公积金和商贷，<strong>时间更长</strong>，合同节点要留余量。</li>
+            <li>贷款材料：身份证、户口本、婚姻证明、收入证明、银行流水、征信报告。</li>
             <li>银行<strong>评估价可能低于成交价</strong>，差额部分要自己补进首付。</li>
             <li>盯住审批与放款时间，和卖家约定的尾款节点要对得上。</li>
           </ul>
+
+          <div class="warn">
+            <strong>先看口径</strong>：首付比例、利率、额度、年限会随政策、LPR 浮动，并按个人征信、收入与所购房源核定；下面月供为示例测算，仅供参考，实际以贷款银行 / 公积金中心审批结果为准。
+          </div>
+
+          <p class="ref-title">一、纯商业贷款</p>
+          <div class="tool">
+            <ul class="tool-tips">
+              <li><strong>首付比例</strong>：首套不低于 15%；二套外环内不低于 25%，外环外不低于 15%（含宝山、嘉定全域）。</li>
+              <li><strong>贷款利率</strong>：以 5 年期以上 LPR 为基准加减点（2026 年 12 月 LPR 为 3.5%），银行按借款人资信定价；上海当前新发放住宅商贷约 3.05% 上下，首套、二套不再区分，具体以审批为准。</li>
+              <li><strong>贷款年限</strong>：住宅一般最长 30 年，同时受借款人年龄、房龄和银行规定限制；新规上限 40 年，实操以贷款银行核定为准。</li>
+              <li><strong>还款方式</strong>：按月还本付息，可选等额本息或等额本金（见下方说明）。</li>
+              <li><strong>还款能力</strong>：本次房贷月还款额一般不超过月收入 50%，月所有债务支出不超过月收入 60%。</li>
+            </ul>
+            <p class="tool-note">示例：贷款 100 万、30 年、年利率 3.05% —— 等额本息月供约 4243 元；等额本金首月约 5319 元，之后每月递减约 7 元。</p>
+          </div>
+
+          <p class="ref-title">二、纯公积金贷款</p>
+          <div class="tool">
+            <ul class="tool-tips">
+              <li><strong>申请条件</strong>：公积金账户正常缴存、缴存时间符合要求；家庭在全国无未结清的公积金贷款；本市购买第三套及以上不予贷款；征信与还款能力达标。</li>
+              <li><strong>最高额度</strong>：首套个人 100 万、家庭 200 万；缴补充公积金的个人再加 20 万、家庭再加 40 万（即 120 / 240 万）。二套个人 80 万、家庭 160 万（补充后 100 / 200 万）。多子女家庭上浮 20%，购买二星级及以上新建绿色建筑上浮 15%，两种可叠加，最高上浮 35%。</li>
+              <li><strong>贷款利率</strong>：首套 5 年以上 2.6%（5 年及以下 2.1%）；二套 5 年以上 3.075%（5 年及以下 2.525%）。</li>
+              <li><strong>贷款年限</strong>：不超过法定退休年龄后 5 年；一手房最长 30 年；二手房龄 20 年以下最长 30 年，20–35 年为「50 − 房龄」，35 年及以上最长 15 年。</li>
+              <li><strong>首付比例</strong>：首套不低于 20%；二套不低于 25%（临港新片区及嘉定、青浦、松江、奉贤、宝山、金山全域不低于 20%）。</li>
+              <li><strong>还款方式</strong>：等额本息或等额本金，按月还款。</li>
+            </ul>
+            <p class="tool-note">示例：贷款 100 万、30 年、年利率 2.6% —— 等额本息月供约 4003 元；等额本金首月约 4944 元，之后每月递减约 6 元。</p>
+          </div>
+
+          <p class="ref-title">三、组合贷款（公积金 + 商业贷款）</p>
+          <div class="tool">
+            <ul class="tool-tips">
+              <li><strong>适用情形</strong>：公积金额度不够覆盖总贷款时，先用足公积金可贷额度，差额部分走商业贷款，两部分合并为一笔组合贷。</li>
+              <li><strong>首付比例</strong>：须同时满足公积金与商贷的首付要求，按就高原则执行。</li>
+              <li><strong>贷款年限</strong>：公积金部分与商贷部分年限相互协调，通常取两者可贷年限中较短的一个。</li>
+              <li><strong>利率与计息</strong>：公积金部分按公积金利率、商贷部分按商贷利率分段计息，分别核算。</li>
+              <li><strong>还款方式</strong>：两部分还款方式一般保持一致，可约定分别扣款或合并还款；具体还款计划表由银行出具。</li>
+              <li><strong>办理提示</strong>：要同时跑公积金中心和贷款银行，审批、抵押、放款环节更长，合同里的付款与过户节点要留出余量。</li>
+            </ul>
+            <p class="tool-note">月供以公积金贷满 + 商贷补足的实际额度分段计算，可让经办银行按你的首付、年限和征信出具正式还款计划表。</p>
+          </div>
+
+          <p class="ref-title">两种还款方式怎么选</p>
+          <div class="tool">
+            <ul class="tool-tips">
+              <li><strong>等额本息</strong>：每月还款额固定，前期利息占比高、本金占比低，便于安排家庭现金流；总利息相对多一些，适合收入稳定、想月供压力均匀的家庭。</li>
+              <li><strong>等额本金</strong>：每月本金固定、利息随剩余本金递减，月供逐月减少；前期月供压力较大，总利息相对少，适合前期还款能力强、想省利息的家庭。</li>
+            </ul>
+            <p class="tool-note">贷款额度同时受房价、首付比例、缴存基数、月还本额占工资基数比例（一般不超过 40%）等限制；以上为 2026 年公开政策口径，办理前请以银行和上海公积金管理中心当年核定为准。公积金热线 12329，不动产 / 交易咨询 962988。</p>
+          </div>
+
+          <p class="ref-title calc-title">贷款计算器（本地估算）</p>
+          <div class="tool calc" id="loanCalc">
+            <div class="calc-grid">
+              <label class="calc-field">
+                <span>贷款类型</span>
+                <select id="lcType">
+                  <option value="commercial">纯商业贷款</option>
+                  <option value="fund">纯公积金贷款</option>
+                  <option value="combo">组合贷款</option>
+                </select>
+              </label>
+              <label class="calc-field">
+                <span>还款方式</span>
+                <select id="lcRepay">
+                  <option value="annuity">等额本息</option>
+                  <option value="principal">等额本金</option>
+                </select>
+              </label>
+              <label class="calc-field">
+                <span>贷款总额（万元）</span>
+                <input id="lcPrincipal" type="number" inputmode="decimal" min="1" step="1" value="100">
+              </label>
+              <label class="calc-field">
+                <span>年利率（%）</span>
+                <input id="lcRate" type="number" inputmode="decimal" min="0" max="20" step="0.01" value="3.05">
+              </label>
+              <label class="calc-field">
+                <span>贷款年限（年）</span>
+                <input id="lcYears" type="number" inputmode="numeric" min="1" max="30" step="1" value="30">
+              </label>
+              <label class="calc-field">
+                <span>借款人年龄（岁）</span>
+                <input id="lcAge" type="number" inputmode="numeric" min="18" max="75" step="1" value="30">
+              </label>
+              <label class="calc-field">
+                <span>所购房龄（年）</span>
+                <input id="lcHouseAge" type="number" inputmode="numeric" min="0" step="1" value="10">
+              </label>
+            </div>
+            <div class="calc-out" id="lcOut"></div>
+            <p class="tool-note">计算器只按填写的本金、利率、年限做本息估算，未含首付、税费、维修基金等；组合贷为公积金与商贷分段计息，这里按所填利率整体估算，仅供参考。年龄、房龄对应的可贷年限以银行与公积金中心核定为准。</p>
+          </div>
         </details>
       </div>
     </div>
@@ -1052,6 +1549,7 @@
           <summary>物业交割<span class="arrow">▾</span></summary>
           <ul class="kps">
             <li>水电燃气、物业费、有线电视<strong>抄表结清</strong>，留存缴费单据。</li>
+            <li>查<strong>维修资金（维修基金）</strong>账户是否足额，欠缴 / 不足额由上家过户前补缴齐（详见下方指南）。</li>
             <li>现场验房：门窗、水电、下水、家电逐项试机。</li>
             <li>钥匙、门禁卡、信箱钥匙、车位卡当面交接。</li>
             <li>签物业交割单，作为尾款结算的依据。</li>
@@ -1064,6 +1562,28 @@
               <li>再拍一张<strong>经纪人 + 买卖双方</strong>同框的现场照片。</li>
             </ul>
             <p class="tool-note">微信里打不开的话，点右上角「···」→「在浏览器打开」，就能保存或转发打印。</p>
+          </div>
+
+          <div class="tool">
+            <a class="dl" href="https://zwdt.sh.gov.cn/smzy/shell_pc/scene_wapper/utilitiesNote?id=141704" target="_blank" rel="noopener">→ 随申办 · 水电气视联办过户入口</a>
+            <ul class="tool-tips">
+              <li>拿到新产证后，新房东可在<strong>随申办 APP / 微信、支付宝「随申办」小程序</strong>，或上海市「一网通办」平台，搜索「<strong>不动产登记水电气视过户一件事</strong>」，一次申请同步办理<strong>水、电、燃气、有线电视</strong>更名过户，不用逐家跑营业厅。</li>
+              <li>办理前先与上家结清水、电、气、视费用，核对户号与权证地址一致，备好缴费通知单；提交申请后各单位一般 <strong>5 个工作日内</strong>完成审核。</li>
+              <li>咨询热线：不动产登记 <strong>962988</strong>；供水、燃气、有线电视可按账单上对应企业热线咨询。</li>
+            </ul>
+            <p class="tool-note">该入口为上海市政府「一网通办 / 随申办」官方平台；可办理事项、所需材料与办理时限以平台当年公告为准。</p>
+          </div>
+
+          <div class="tool">
+            <a class="dl" href="http://www.shgjj.com/" target="_blank" rel="noopener">→ 上海公积金 · 售后公房维修资金查询</a>
+            <ul class="tool-tips">
+              <li><strong>先分清房子是哪一类</strong>：普通商品住宅与售后公有住房（售后公房）的维修资金归集标准、查询渠道都不同，过户前都要先查账户余额是否足额；查出需补缴的，<strong>由前房东（上家）在过户前补缴齐</strong>，买家核对足额凭证并留存，未结清的写进买卖合同 / 交割单、押尾款。</li>
+              <li><strong>① 普通商品住宅（商品房）维修资金</strong>：足额标准按「建筑面积 × 每平方米成本价 1295 元 × 比例」计算，有电梯 7%、无电梯 5%；余额不足或需补足的，按系统提示金额补缴。查询 / 补缴走「<strong>上海物业</strong>」微信公众号：我的房屋 → 绑定房屋与产证 →「二手房交易补足维修资金」→ 查询及交款；也可在「上海公积金」APP、随申办查询，线下到小区物业管理处或区维修资金管理部门核实。备好产权人身份证号、房屋收件编号（产证 / 不动产权证条形码下数字），保留 14 位维修资金账号。</li>
+              <li><strong>② 售后公有住房（售后公房）维修资金</strong>：按本市公有住房出售政策归集，含房屋维修资金、电梯水泵大修更新资金、街坊公共设施管理维修资金，三项合并使用。查询走上海公积金网站（点「售后公房维修资金」→ 业主查询）、「上海公积金」APP、随申办；线下到房屋所在区公积金中心 / 管理部咨询。</li>
+              <li><strong>过户硬性要求</strong>：按《上海市住宅物业管理规定》，申请不动产转移登记时须同时提供已足额交纳专项维修资金的凭证；余额不足首期筹集金额 30% 的，业主须续筹。补足手续要在过户登记前完成。</li>
+              <li><strong>咨询渠道</strong>：市民服务热线 12345；售后公房 12329；商品住宅工作日 9:00–17:00 拨 63193189；开户银行：建设银行 95533、上海银行 95594。</li>
+            </ul>
+            <p class="tool-note">依据上海市房屋管理局《关于规范本市住宅维修资金管理的若干规定》及上海住宅物业网二手房交易补足维修资金公告整理；成本价、比例与办理渠道以平台当年公布为准。</p>
           </div>
         </details>
       </div>
@@ -1100,15 +1620,170 @@
   <footer>上海链家 · ache 张朝</footer>
 </main>
 
+<button id="toTop" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5"></path>
+    <path d="M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
 <script>
   (function () {
     var btn = document.getElementById('toggleAll');
-    var items = document.querySelectorAll('#flow details');
+    var items = document.querySelectorAll('main details');
     btn.addEventListener('click', function () {
       var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
       Array.prototype.forEach.call(items, function (d) { d.open = !allOpen; });
       btn.textContent = allOpen ? '全部展开' : '全部收起';
     });
+
+    var toTop = document.getElementById('toTop');
+    function onScroll() {
+      if (window.scrollY > 300) toTop.classList.add('show');
+      else toTop.classList.remove('show');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+</script>
+
+<script>
+  (function () {
+    var box = document.getElementById('loanCalc');
+    if (!box) return;
+    var el = {
+      type: document.getElementById('lcType'),
+      repay: document.getElementById('lcRepay'),
+      principal: document.getElementById('lcPrincipal'),
+      rate: document.getElementById('lcRate'),
+      years: document.getElementById('lcYears'),
+      age: document.getElementById('lcAge'),
+      houseAge: document.getElementById('lcHouseAge'),
+      out: document.getElementById('lcOut')
+    };
+    var defaultRate = { commercial: 3.05, fund: 2.6, combo: 3.05 };
+
+    function num(v) { var n = parseFloat(v); return isFinite(n) ? n : NaN; }
+    function fmt(n) { return Math.round(n).toLocaleString('zh-CN'); }
+
+    function maxYears(type, age, houseAge) {
+      var cap = 30;
+      var reasons = [];
+      var ageCap = (type === 'fund') ? (65 - age) : (70 - age);
+      if (ageCap < cap) { cap = Math.max(1, ageCap); reasons.push('年龄'); }
+      var houseCap;
+      if (type === 'fund') {
+        if (houseAge < 20) houseCap = 30;
+        else if (houseAge < 35) houseCap = 50 - houseAge;
+        else houseCap = 15;
+      } else {
+        houseCap = Math.max(15, Math.min(30, 50 - houseAge));
+      }
+      if (houseCap < cap) { cap = Math.max(1, houseCap); reasons.push('房龄'); }
+      return { limit: Math.max(1, Math.min(30, Math.round(cap))), reasons: reasons };
+    }
+
+    function calc() {
+      var P = num(el.principal.value) * 10000;
+      var annual = num(el.rate.value);
+      var years = num(el.years.value);
+      var age = num(el.age.value);
+      var houseAge = num(el.houseAge.value);
+      var type = el.type.value;
+      var repay = el.repay.value;
+      var html = '';
+
+      if (!(P > 0) || !(annual >= 0) || !(years >= 1) || !(age >= 18) || !(houseAge >= 0)) {
+        el.out.innerHTML = '<div class="calc-err">请把贷款金额、利率、年限、年龄、房龄填写完整。</div>';
+        return;
+      }
+
+      var r = annual / 100 / 12;
+      var n = Math.round(years * 12);
+      var totalPay, totalInterest, monthly, firstM, lastM, decrement;
+
+      if (repay === 'annuity') {
+        if (r === 0) { monthly = P / n; }
+        else {
+          var f = Math.pow(1 + r, n);
+          monthly = P * r * f / (f - 1);
+        }
+        totalPay = monthly * n;
+        totalInterest = totalPay - P;
+        html += '<div class="calc-main"><span class="cm-label">每月月供（固定）</span><span class="cm-value">' + fmt(monthly) + '<small>元 / 月</small></span></div>';
+        html += '<div class="calc-sub">';
+        html += '<div class="calc-row"><span class="cr-label">还款总额</span><span class="cr-value">' + fmt(totalPay) + ' 元</span></div>';
+        html += '<div class="calc-row"><span class="cr-label">总利息</span><span class="cr-value">' + fmt(totalInterest) + ' 元</span></div>';
+        html += '</div>';
+      } else {
+        var per = P / n;
+        firstM = per + P * r;
+        lastM = per + per * r;
+        decrement = per * r;
+        totalInterest = (n + 1) * P * r / 2;
+        totalPay = P + totalInterest;
+        html += '<div class="calc-main"><span class="cm-label">首月月供</span><span class="cm-value">' + fmt(firstM) + '<small>元 / 月</small></span></div>';
+        html += '<div class="calc-sub">';
+        html += '<div class="calc-row"><span class="cr-label">末月月供</span><span class="cr-value">' + fmt(lastM) + ' 元</span></div>';
+        html += '<div class="calc-row"><span class="cr-label">每月递减</span><span class="cr-value">' + fmt(decrement) + ' 元</span></div>';
+        html += '<div class="calc-row"><span class="cr-label">还款总额</span><span class="cr-value">' + fmt(totalPay) + ' 元</span></div>';
+        html += '<div class="calc-row"><span class="cr-label">总利息</span><span class="cr-value">' + fmt(totalInterest) + ' 元</span></div>';
+        html += '</div>';
+      }
+
+      var lim = maxYears(type, age, houseAge);
+      if (years > lim.limit) {
+        html += '<div class="calc-warn">按当前' + (lim.reasons.join('、') || '资质') + '，这类贷款年限一般不超过 ' + lim.limit + ' 年；你填写的 ' + Math.round(years) + ' 年可能无法全额获批，最终以银行 / 公积金中心核定为准。</div>';
+      }
+
+      el.out.innerHTML = html;
+    }
+
+    [el.type, el.repay, el.principal, el.rate, el.years, el.age, el.houseAge].forEach(function (node) {
+      node.addEventListener('input', calc);
+      node.addEventListener('change', calc);
+    });
+    el.type.addEventListener('change', function () {
+      el.rate.value = defaultRate[el.type.value];
+      calc();
+    });
+
+    calc();
+  })();
+</script>
+
+<script>
+  (function () {
+    var WM = [
+      '不吃差价 吃一赔十', '税费精算 补偿差额', '交易不成 佣金全退',
+      '真实房源 假一赔百', '签前查封 先行垫付', '房屋筛查 原价回购',
+      '物业交割 损失垫付', '房屋漏水 保固补偿', '过户枉跑 补偿一千',
+      '换房解约 补偿损失', '不利设施 签前披露', '90天退房 换租退费',
+      '租金押金 损失垫付', '租客无忧 超期赔百', '租住省心 不满即赔',
+      '租住安全 补偿损失', '底价购房 补偿差额', '退意向金 先行垫付',
+      '延期交房 法律援助', '带看爽约 补偿一千'
+    ];
+    var layer = document.querySelector('.watermark');
+    if (!layer) return;
+    function build() {
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var perRow = Math.max(2, Math.ceil((vw * 1.24) / 230));
+      var rows = Math.max(4, Math.ceil((vh * 1.24) / 46));
+      var total = perRow * rows;
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < total; i++) {
+        var s = document.createElement('span');
+        s.textContent = WM[i % WM.length];
+        frag.appendChild(s);
+      }
+      layer.innerHTML = '';
+      layer.appendChild(frag);
+    }
+    build();
+    window.addEventListener('resize', build);
   })();
 </script>
 
