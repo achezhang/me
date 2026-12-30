@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#167951">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#167951" id="metaThemeColor">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -12,6 +12,24 @@
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <title>静安的阿朝爱找房 · 实话实说房</title>
 <meta name="description" content="上海二手房购房全流程：资质确认、选房、定金、买卖合同、贷款、缴税过户、迁户口、物业交割，每一步的知识点都能点开看。">
+<script>
+  (function () {
+    var KEY = 'theme';
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function resolve() {
+      var saved = localStorage.getItem(KEY);
+      if (saved !== 'light' && saved !== 'dark') return mq.matches ? 'dark' : 'light';
+      return saved;
+    }
+    var root = document.documentElement;
+    root.dataset.theme = resolve();
+    // 系统切换时，仅在「跟随系统」模式下自动跟随
+    mq.addEventListener('change', function () {
+      var saved = localStorage.getItem(KEY);
+      if (saved !== 'light' && saved !== 'dark') root.dataset.theme = mq.matches ? 'dark' : 'light';
+    });
+  })();
+</script>
 <style>
   :root {
     color-scheme: light;
@@ -108,6 +126,123 @@
     --ai-red-soft: #F9DEDC;
   }
 
+  /* ============ 暗色模式（MD3 · 链家绿 tonal 暗色板） ============ */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --md-primary: #7DD8AE;
+    --md-on-primary: #003823;
+    --md-primary-container: #0E4E34;
+    --md-on-primary-container: #BEEBD2;
+    --md-tertiary: #8AD3BE;
+    --md-tertiary-container: #124F41;
+    --md-on-tertiary-container: #C8EDE1;
+    --md-bg: #121815;
+    --md-surface: #1B221E;
+    --md-surface-variant: #3D453F;
+    --md-surface-container: #212924;
+    --md-surface-container-high: #2A332D;
+    --md-outline: #8A948D;
+    --md-outline-variant: #3A453E;
+    --md-on-surface: #E2E8E3;
+    --md-on-surface-variant: #BFC8C1;
+    --md-on-surface-2: #9AA59E;
+    --md-error: #F2B8B5;
+    --md-error-container: #8C1D18;
+    --md-on-error-container: #F9DEDC;
+    --md-amber: #E8C766;
+    --md-amber-container: #4C3A00;
+
+    --bg: var(--md-bg);
+    --card: var(--md-surface);
+    --card-open: var(--md-surface-container);
+    --line: var(--md-outline-variant);
+    --ink: var(--md-on-surface);
+    --ink-2: var(--md-on-surface-variant);
+    --ink-3: var(--md-on-surface-2);
+    --ink-4: var(--md-outline);
+    --muted: var(--md-on-surface-variant);
+    --dim: var(--md-on-surface-2);
+
+    --green: var(--md-primary);
+    --green-deep: var(--md-primary);
+    --accent: var(--md-primary);
+    --soft: var(--md-primary-container);
+    --subtitle: var(--md-on-primary-container);
+
+    --chip-bg: var(--md-primary-container);
+    --chip-line: rgba(125, 216, 174, 0.35);
+    --chip-line-open: rgba(125, 216, 174, 0.55);
+
+    --btn-1: var(--md-primary);
+    --btn-2: #A9EBCB;
+
+    --tool-bg: var(--md-surface-container);
+    --tool-line: var(--md-outline-variant);
+
+    --toggle-bg: var(--md-primary-container);
+    --toggle-line: var(--md-outline-variant);
+
+    --warn-bg: #332A12;
+    --warn-line: #8A6E2A;
+    --warn-ink: #F0DCA6;
+
+    --ring: var(--md-surface);
+
+    --trunk: linear-gradient(180deg,
+      rgba(125, 216, 174, 0.50) 0%,
+      rgba(125, 216, 174, 0.30) 45%,
+      rgba(125, 216, 174, 0.18) 88%,
+      rgba(125, 216, 174, 0.04) 100%);
+    --branch: linear-gradient(90deg, rgba(125, 216, 174, 0.30), var(--md-outline-variant));
+    --arrow: rgba(125, 216, 174, 0.75);
+    --dot: var(--md-primary);
+
+    --num-1: var(--md-primary);
+    --num-2: #A9EBCB;
+    --num-shadow: 0 1px 2px rgba(0, 0, 0, 0.40), 0 2px 6px 2px rgba(0, 0, 0, 0.30);
+    --num-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.36);
+
+    --shadow-card: 0 2px 5px rgba(0, 0, 0, 0.30), 0 8px 20px 4px rgba(0, 0, 0, 0.26);
+    --shadow-card-hover: 0 3px 6px rgba(0, 0, 0, 0.34), 0 12px 26px 6px rgba(0, 0, 0, 0.30);
+    --shadow-card-open: 0 2px 6px rgba(0, 0, 0, 0.36), 0 16px 32px 8px rgba(0, 0, 0, 0.34);
+
+    --shadow-frame: 0 1px 2px rgba(0, 0, 0, 0.36), 0 8px 22px -6px rgba(0, 0, 0, 0.42);
+    --shadow-frame-hover: 0 2px 4px rgba(0, 0, 0, 0.40), 0 14px 30px -8px rgba(0, 0, 0, 0.48);
+
+    --btn-shadow: 0 1px 3px rgba(0, 0, 0, 0.40), 0 4px 10px 2px rgba(0, 0, 0, 0.30);
+    --btn-shadow-hover: 0 2px 5px rgba(0, 0, 0, 0.42), 0 8px 16px 4px rgba(0, 0, 0, 0.32);
+    --toggle-hover-shadow: 0 1px 2px rgba(0, 0, 0, 0.30);
+
+    --ai-red: #F2B8B5;
+    --ai-red-deep: #FFB4AB;
+    --ai-red-line: rgba(242, 184, 181, 0.32);
+    --ai-red-soft: #3A1E1C;
+  }
+
+  /* 暗色下硬编码亮色 / 边框的适配 */
+  :root[data-theme="dark"] body {
+    background:
+      radial-gradient(circle at 20% -6%, rgba(125, 216, 174, 0.10), transparent 46%),
+      radial-gradient(circle at 84% 2%, rgba(138, 211, 190, 0.08), transparent 40%),
+      var(--bg);
+  }
+  :root[data-theme="dark"] details.card { border-color: var(--line); }
+  :root[data-theme="dark"] details.card:hover { border-color: rgba(125, 216, 174, 0.35); }
+  :root[data-theme="dark"] details.card[open] { border-color: rgba(125, 216, 174, 0.40); }
+  :root[data-theme="dark"] .toggle:hover { background: var(--md-surface-container-high); }
+  :root[data-theme="dark"] .toggle:active { background: var(--md-surface-container-high); }
+  :root[data-theme="dark"] summary:hover .arrow { background: var(--md-primary-container); }
+  :root[data-theme="dark"] .card--gold summary:hover .arrow { background: var(--md-amber-container); }
+  :root[data-theme="dark"] .frame { background: var(--md-surface); border-color: var(--line); }
+  :root[data-theme="dark"] .ai-card .arrow,
+  :root[data-theme="dark"] .ai-card summary:hover .arrow { background: var(--ai-red-soft); }
+  :root[data-theme="dark"] .calc-field input,
+  :root[data-theme="dark"] .calc-field select { background: var(--md-surface-container); color: var(--ink); }
+  :root[data-theme="dark"] .tbl-wrap,
+  :root[data-theme="dark"] .tbl tbody th { background: var(--md-surface); }
+  :root[data-theme="dark"] .ai-badge--grok { background: #3A453F; }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { background: var(--bg); }
   body {
@@ -124,7 +259,19 @@
   .shell { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 22px; }
 
   /* ---------- 头部 ---------- */
-  .head { padding: 62px 0 40px; text-align: center; }
+  .head { position: relative; padding: 62px 0 40px; text-align: center; }
+  .theme-toggle {
+    position: absolute; top: 22px; right: 22px;
+    width: 42px; height: 42px; border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--md-surface-container);
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 18px; line-height: 1;
+    transition: background 0.2s, color 0.2s, transform 0.2s, border-color 0.2s;
+  }
+  .theme-toggle:hover { background: var(--md-surface-container-high); }
+  .theme-toggle:active { transform: scale(0.94); }
   .head h1 {
     font-size: clamp(24px, 5.4vw, 38px);
     letter-spacing: 0.02em;
@@ -629,6 +776,7 @@
     #toTop { right: 18px; bottom: 22px; width: 42px; height: 42px; border-radius: 14px; }
     .ai-grid { grid-template-columns: 1fr; }
     .head { padding: 44px 0 32px; }
+    .theme-toggle { top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 12px; }
     .flow { padding-left: 56px; }
     .flow::before { left: 17px; }
     .step .num { left: -56px; top: 4px; width: 36px; height: 36px; font-size: 12px; box-shadow: 0 0 0 4px var(--ring), var(--num-shadow-sm); }
@@ -688,6 +836,9 @@
 <body>
 
 <header class="head shell">
+  <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换外观主题" title="外观主题：跟随系统">
+    <span id="themeIcon" aria-hidden="true">🖥</span>
+  </button>
   <h1>静安的阿朝爱找房</h1>
   <div class="divider"></div>
   <p class="subtitle"><span class="dot"></span>实话实说房［新房（新房不收中介费）、二手房、租赁、装修、房产解抵押垫资］</p>
@@ -2123,6 +2274,37 @@
     <path d="M5 12l7-7 7 7"></path>
   </svg>
 </button>
+
+<script>
+  (function () {
+    var KEY = 'theme';
+    var order = ['auto', 'light', 'dark'];
+    var label = { auto: '跟随系统', light: '亮色', dark: '暗色' };
+    var icon = { auto: '🖥', light: '☀️', dark: '🌙' };
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var btn = document.getElementById('themeToggle');
+    var iconEl = document.getElementById('themeIcon');
+    var metaColor = document.getElementById('metaThemeColor');
+    if (!btn) return;
+
+    function currentMode() { return localStorage.getItem(KEY) || 'auto'; }
+    function apply() {
+      var mode = currentMode();
+      var theme = (mode === 'light' || mode === 'dark') ? mode : (mq.matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      if (iconEl) iconEl.textContent = icon[mode];
+      btn.title = '外观主题：' + label[mode];
+      if (metaColor) metaColor.content = theme === 'dark' ? '#121815' : '#167951';
+    }
+    btn.addEventListener('click', function () {
+      var next = order[(order.indexOf(currentMode()) + 1) % order.length];
+      localStorage.setItem(KEY, next);
+      apply();
+    });
+    mq.addEventListener('change', apply);
+    apply();
+  })();
+</script>
 
 <script>
   (function () {
