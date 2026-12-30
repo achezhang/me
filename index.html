@@ -620,22 +620,7 @@
   }
 
   /* 打印时转成白底黑字，省墨也更清楚 */
-  /* ---------- 全站承诺水印 ---------- */
-  .watermark {
-    position: fixed; top: -12%; left: -12%;
-    width: 124%; height: 124%;
-    z-index: 90; overflow: hidden;
-    transform: rotate(-24deg) scale(1.35);
-    pointer-events: none; user-select: none; -webkit-user-select: none;
-  }
-  .watermark span {
-    display: inline-block; white-space: nowrap;
-    margin: 16px 20px; font-size: 13px; letter-spacing: 0.02em;
-    color: rgba(255, 255, 255, 0.12);
-  }
-
   @media print {
-    .watermark { display: none; }
     :root {
       --bg: #fff; --card: #fff; --card-open: #fff;
       --ink: #111; --ink-2: #333; --ink-3: #555; --ink-4: #666;
@@ -652,15 +637,12 @@
 </head>
 <body>
 
-<div class="watermark" aria-hidden="true"></div>
-
 <header class="head shell">
   <h1>静安的阿朝爱找房</h1>
   <div class="divider"></div>
   <p class="subtitle"><span class="dot"></span>实话实说房［新房（新房不收中介费）、二手房、租赁、装修、房产解抵押垫资］</p>
   <p class="tip">上海二手房买卖全流程 · 点开每一步看知识点</p>
   <p class="tip-extra">本站属于静态站点，信息具有时效性；如发现有落后最新事实的地方，可随时联系本站底部所贴名片作者，提醒作者更新。</p>
-  <p class="tip-link">👉 <a href="https://mp.weixin.qq.com/s/-PeeSWJy-YDNiF06sIpEYA" target="_blank" rel="noopener">查看《上海链家安心服务承诺》（微信内打开体验更佳；中介服务选择链家的根本原因；尊贵的链家客户必读、应知的权益）</a></p>
 </header>
 
 <main class="shell">
@@ -1807,38 +1789,6 @@
     });
 
     calc();
-  })();
-</script>
-
-<script>
-  (function () {
-    var WM = [
-      '不吃差价 吃一赔十', '税费精算 补偿差额', '交易不成 佣金全退',
-      '真实房源 假一赔百', '签前查封 先行垫付', '房屋筛查 原价回购',
-      '物业交割 损失垫付', '房屋漏水 保固补偿', '过户枉跑 补偿一千',
-      '换房解约 补偿损失', '不利设施 签前披露', '90天退房 换租退费',
-      '租金押金 损失垫付', '租客无忧 超期赔百', '租住省心 不满即赔',
-      '租住安全 补偿损失', '底价购房 补偿差额', '退意向金 先行垫付',
-      '延期交房 法律援助', '带看爽约 补偿一千'
-    ];
-    var layer = document.querySelector('.watermark');
-    if (!layer) return;
-    function build() {
-      var vw = window.innerWidth, vh = window.innerHeight;
-      var perRow = Math.max(2, Math.ceil((vw * 1.24) / 230));
-      var rows = Math.max(4, Math.ceil((vh * 1.24) / 46));
-      var total = perRow * rows;
-      var frag = document.createDocumentFragment();
-      for (var i = 0; i < total; i++) {
-        var s = document.createElement('span');
-        s.textContent = WM[i % WM.length];
-        frag.appendChild(s);
-      }
-      layer.innerHTML = '';
-      layer.appendChild(frag);
-    }
-    build();
-    window.addEventListener('resize', build);
   })();
 </script>
 
