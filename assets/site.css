@@ -252,6 +252,9 @@ body {
 .toggle:hover { background: #BEE6CF; box-shadow: var(--toggle-hover-shadow); }
 .toggle:active { background: #A9DCBF; }
 
+/* ---------- 顶层置顶卡之间的垂直间距（安心承诺 ↔ AI观） ---------- */
+main > details.card + details.card { margin-top: 20px; }
+
 /* ---------- 独立模块：上海房产AI观（红色语义） ---------- */
 .ai-card { margin-bottom: 30px; }
 .ai-card:hover, .ai-card[open] { border-color: var(--ai-red-line); }
