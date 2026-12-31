@@ -389,7 +389,7 @@ summary:hover .arrow {
   background: #BEE6CF;
   box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.10);
 }
-details[open] summary .arrow {
+details[open] > summary .arrow {
   transform: rotate(180deg);
   background: var(--md-primary-container);
 }
@@ -822,3 +822,252 @@ footer { padding: 30px 0 40px; text-align: center; font-size: 12px; color: var(-
   summary, .toggle, .dl, .tip-link a { color: #111 !important; }
   .dl { background: #fff; border-color: #999; }
 }
+
+/* ---------- 找房地图：按地铁沿线找房 / 按学校找房 ---------- */
+.finder { margin: 2px 20px 12px; }
+.finder-controls { display: grid; gap: 9px; padding: 12px 13px 13px; border: 1px solid var(--tool-line); background: var(--tool-bg); border-radius: 16px; }
+.f-row { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 10px; align-items: start; }
+.f-label { padding-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em; }
+.f-input { width: 100%; font: inherit; font-size: 13px; line-height: 1.4; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); appearance: none; }
+.f-input::placeholder { color: var(--ink-3); }
+.f-input:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { appearance: none; font: inherit; font-size: 12.5px; line-height: 1.35; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink-2); cursor: pointer; transition: background 0.18s, border-color 0.18s, color 0.18s; }
+.chip:hover { border-color: var(--md-primary); color: var(--md-primary); }
+.chip[aria-pressed="true"] { background: var(--md-primary); border-color: var(--md-primary); color: var(--md-on-primary); font-weight: 600; }
+.chip--wip { border-style: dashed; }
+.f-meta { margin: 11px 2px 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+.f-meta b { color: var(--md-primary); font-weight: 700; }
+.f-hint { margin: 9px 2px 0; font-size: 12.5px; color: var(--ink-3); line-height: 1.85; }
+.f-hint strong { color: var(--ink-2); }
+.f-more { margin: 4px 2px 0; font-size: 12.5px; color: var(--warn-ink); }
+.f-res { display: flex; flex-direction: column; gap: 10px; margin-top: 9px; }
+.f-group { display: flex; flex-direction: column; gap: 7px; }
+.f-group-h { margin: 5px 0 1px; font-size: 12.5px; font-weight: 700; color: var(--md-primary); letter-spacing: 0.02em; }
+.f-group-h small { font-weight: 400; color: var(--ink-3); }
+.f-station { padding: 9px 12px 8px; border: 1px solid var(--tool-line); border-radius: 14px; background: var(--card); }
+.f-station-h { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 8px; flex-wrap: wrap; }
+.f-station-h b { font-size: 13px; color: var(--ink); }
+.f-station-h small { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.f-items { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 0 16px; margin-top: 4px; }
+.f-item { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px dashed rgba(var(--primary-rgb), 0.28); font-size: 12.5px; }
+.f-item-name { color: var(--ink); word-break: break-all; }
+.f-age { display: inline-block; margin-left: 5px; padding: 0 6px; border-radius: 6px; font-size: 11px; line-height: 1.65; font-style: normal; white-space: nowrap; }
+.f-age--0 { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.f-age--1 { background: var(--md-surface-container-high); color: var(--ink-2); }
+.f-age--2 { background: var(--warn-bg); color: var(--warn-ink); }
+.f-price { color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.f-price b { color: var(--ink); font-weight: 600; }
+.f-price.f-rent em { margin-left: 4px; font-style: normal; font-size: 11px; color: var(--ink-3); }
+.sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(224px, 1fr)); gap: 8px; margin-top: 2px; }
+.sc { padding: 9px 11px 10px; border: 1px solid var(--tool-line); border-radius: 14px; background: var(--card); }
+.sc-h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sc-n { font-size: 13px; font-weight: 700; color: var(--ink); }
+.badge { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 11px; line-height: 1.7; white-space: nowrap; }
+.badge--t1 { background: var(--md-primary-container); color: var(--md-on-primary-container); font-weight: 600; }
+.badge--t2 { background: var(--md-surface-container-high); color: var(--ink-2); }
+.badge--t3 { border: 1px solid var(--line); color: var(--ink-3); }
+.badge--pri { background: var(--md-amber-container); color: var(--md-amber); }
+.sc-area { margin-top: 5px; font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+.sc-note { margin-top: 2px; font-size: 12px; color: var(--ink-2); line-height: 1.7; }
+.sc-ex { margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(var(--primary-rgb), 0.28); font-size: 12px; color: var(--ink-2); line-height: 1.75; }
+.sc-ex b { color: var(--ink); font-weight: 600; }
+.linkbtn { appearance: none; border: 0; background: none; padding: 0 2px; font: inherit; font-size: 12px; color: var(--md-primary); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.linkbtn:hover { color: var(--btn-2); }
+
+@media (max-width: 560px) {
+  .finder { margin: 2px 15px 10px; }
+  .f-station-h small { white-space: normal; }
+  .f-row { grid-template-columns: 1fr; gap: 5px; }
+  .f-label { padding-top: 0; }
+  .f-items { grid-template-columns: 1fr; }
+  .sc-grid { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .finder-controls, .f-more, .linkbtn { display: none !important; }
+}
+
+/* ---------- 选房内的子卡（找房地图 · 两条线） ---------- */
+details.subcard {
+  margin: 4px 20px 14px;
+  border: 1px solid var(--tool-line);
+  border-radius: 16px;
+  background: var(--card);
+  overflow: hidden;
+  transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
+}
+details.subcard:hover { border-color: rgba(var(--primary-rgb), 0.35); }
+details.subcard[open] { border-color: rgba(122, 89, 0, 0.40); box-shadow: var(--shadow-card); }
+details.subcard > summary { padding: 12px 15px; font-size: 14px; border-radius: 14px; }
+details.subcard > summary h3 { margin: 0; font: inherit; letter-spacing: inherit; color: var(--ink); }
+details.subcard > summary .arrow { width: 26px; height: 26px; }
+details.subcard > summary .arrow::before { width: 7px; height: 7px; }
+details.subcard > summary:hover .arrow { background: #F6D57A; box-shadow: 0 0 0 3px rgba(122, 89, 0, 0.10); }
+details.subcard > .lead { margin: 0 15px 12px; }
+details.subcard .finder,
+details.subcard > .warn,
+details.subcard > .notes,
+details.subcard > .tbl-wrap,
+details.subcard > .ref-title,
+details.subcard > .src,
+details.subcard > .tool-note,
+details.subcard > .tip-link,
+details.subcard > .line-list { margin-left: 15px; margin-right: 15px; }
+details.subcard > .warn { margin-top: 0; margin-bottom: 14px; }
+details.subcard > .notes { padding-top: 10px; }
+details.subcard > .ref-title { margin-top: 14px; }
+details.subcard > .src { margin-bottom: 14px; }
+details.subcard > .tool-note { margin-bottom: 4px; }
+details.card > .tip-link { margin-left: 20px; margin-right: 20px; }
+
+@media (max-width: 560px) {
+  details.subcard { margin: 4px 15px 12px; }
+  details.subcard > summary { padding: 11px 13px; font-size: 13.5px; }
+  details.subcard .finder,
+  details.subcard > .lead,
+  details.subcard > .warn,
+  details.subcard > .notes,
+  details.subcard > .tbl-wrap,
+  details.subcard > .ref-title,
+  details.subcard > .src,
+  details.subcard > .tool-note,
+  details.subcard > .tip-link,
+  details.subcard > .line-list { margin-left: 12px; margin-right: 12px; }
+  details.card > .tip-link { margin-left: 15px; margin-right: 15px; }
+}
+
+/* ---------- 地铁找房 · 新数据字段 ---------- */
+.f-station-h { flex-wrap: wrap; row-gap: 2px; }
+.f-station-h b { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.f-hub {
+  font-style: normal; font-weight: 500; font-size: 11px; line-height: 1.7;
+  padding: 0 6px; border-radius: 6px;
+  background: var(--md-primary-container); color: var(--md-on-primary-container);
+  white-space: nowrap;
+}
+.f-station-h small { flex: 1 1 auto; text-align: right; white-space: normal; line-height: 1.6; }
+.f-wip {
+  display: inline-block; margin-left: 2px; padding: 0 6px; border-radius: 6px;
+  font-size: 11px; font-weight: 500; line-height: 1.7; vertical-align: 2px;
+  background: var(--warn-bg); color: var(--warn-ink); border: 1px dashed var(--warn-line);
+}
+.f-plan {
+  margin: 0 0 2px; padding: 6px 10px; border-radius: 10px;
+  border-left: 3px solid var(--warn-line); background: var(--warn-bg);
+  font-size: 12px; color: var(--warn-ink); line-height: 1.7;
+}
+.f-empty { margin: 4px 0 0; font-size: 12px; color: var(--ink-3); line-height: 1.7; }
+
+@media (max-width: 560px) {
+  .f-station-h small { flex: 1 1 100%; text-align: left; }
+}
+.f-station--mini { padding: 8px 12px 9px; }
+.f-mini-names { margin: 4px 0 0; font-size: 12px; color: var(--ink-2); line-height: 1.8; word-break: break-word; }
+.f-group-h .linkbtn { margin-left: 4px; }
+.f-sup {
+  display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 5px;
+  font-size: 10.5px; font-style: normal; line-height: 1.7; vertical-align: 1px;
+  background: var(--md-surface-container-high); color: var(--ink-3);
+}
+.f-items .f-hide { display: none; }
+.f-items.is-open .f-hide { display: flex; }
+.f-morebtn { display: inline-block; margin-top: 6px; font-size: 12px; }
+
+/* ---------- 学区找房：区 × 梯队矩阵 / 跨区对比 ---------- */
+.fs-mx { margin: 10px 0 2px; }
+.fs-mx > .f-label { padding-top: 0; margin-bottom: 6px; }
+.fs-mx .tbl-wrap { margin: 0; }
+.fs-mx-tbl { font-size: 12px; }
+.fs-mx-tbl thead th { padding: 6px 8px; font-size: 11.5px; }
+.fs-mx-tbl td, .fs-mx-tbl tbody th { padding: 5px 8px; }
+.fs-mx-tbl tbody th { min-width: 0; }
+.fs-mx-n { font-weight: 600; }
+.fs-mx-n.is-on, .fs-mx-c.is-on { font-weight: 700; text-decoration-thickness: 2px; }
+.fs-cmp { margin: 12px 0 0; padding: 10px 12px 11px; border: 1px solid rgba(122, 89, 0, 0.38); border-radius: 14px; background: var(--md-amber-container); }
+.fs-cmp-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 12.5px; }
+.fs-cmp-h b { color: var(--ink); }
+.fs-cmp .tbl-wrap { margin: 0; overflow-x: auto; }
+.fs-cmp-tbl { min-width: 520px; }
+.fs-cmp .tbl thead th { font-size: 12px; }
+.fs-cmp-tbl thead th i { font-size: 11px; }
+.fs-cmp-tbl td, .fs-cmp-tbl tbody th { padding: 6px 8px; font-size: 12px; }
+.fs-cmp-tbl tbody th { min-width: 88px; white-space: nowrap; }
+.fs-cmp .guide-note { margin: 8px 2px 0; }
+.sc-f { margin-top: 8px; }
+.sc-cmp { font-size: 12px; }
+.sc--on { border-color: var(--md-primary); box-shadow: 0 0 0 1px var(--md-primary) inset; }
+/* 矩阵与对比表在手机上保持表格形态（横向滚动），不套用 .tbl 的堆叠卡片 */
+.fs-cmp .tbl, .fs-mx .tbl { display: table; }
+.fs-cmp .tbl thead, .fs-mx .tbl thead { display: table-header-group; }
+.fs-cmp .tbl tbody, .fs-mx .tbl tbody { display: table-row-group; }
+.fs-cmp .tbl tr, .fs-mx .tbl tr { display: table-row; background: none; border: 0; box-shadow: none; }
+.fs-cmp .tbl th, .fs-cmp .tbl td, .fs-mx .tbl th, .fs-mx .tbl td { display: table-cell; }
+.fs-cmp .tbl td::before, .fs-mx .tbl td::before { content: none; display: none; }
+.fs-cmp .tbl tbody th, .fs-mx .tbl tbody th { position: static; border-right: 1px solid var(--line); }
+@media (max-width: 560px) {
+  .fs-mx-tbl thead th { padding: 5px 6px; font-size: 11px; }
+  .fs-mx-tbl td, .fs-mx-tbl tbody th { padding: 4px 6px; font-size: 11.5px; }
+  .fs-cmp { padding: 9px 10px 10px; }
+}
+
+/* 跨区对比：结论先行 + 占优标记 + 卡片入学路径 */
+.fs-vd { margin: 0 0 8px; padding: 9px 11px 10px; border: 1px solid rgba(122, 89, 0, 0.28); border-radius: 12px; background: var(--card); }
+.fs-vd-t { margin: 0 0 3px; font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em; }
+.fs-vd ul { margin: 0; padding-left: 16px; }
+.fs-vd li { margin-top: 4px; font-size: 12.5px; line-height: 1.75; color: var(--ink-2); }
+.fs-vd li b, .fs-vd li strong { color: var(--ink); font-weight: 600; }
+.fs-adv { display: inline-block; margin-left: 5px; padding: 0 5px; border-radius: 6px; font-size: 10.5px; font-weight: 600; line-height: 1.65; background: var(--md-primary); color: var(--md-on-primary); white-space: nowrap; vertical-align: 1px; }
+.fs-cmp-tbl td small { display: block; margin-top: 2px; font-size: 11px; color: var(--ink-3); }
+.sc-path { margin: 2px 0 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
+
+/* ---------- R1 租房与 P2 选房：按钮统一金色（与 P2 金色强调一致） ---------- */
+#rent-1 summary .arrow { color: var(--md-amber); background: var(--md-amber-container); }
+#rent-1 summary:hover .arrow { background: #F6D57A; box-shadow: 0 0 0 4px rgba(122, 89, 0, 0.10); }
+#rent-1 details.subcard > summary .arrow { color: var(--md-amber); background: var(--md-amber-container); }
+#buy-2 .chip:hover, #rent-1 .chip:hover { border-color: var(--md-amber); color: var(--md-amber); }
+#buy-2 .chip[aria-pressed="true"], #rent-1 .chip[aria-pressed="true"] {
+  background: var(--md-amber-container);
+  border-color: var(--md-amber);
+  color: var(--md-amber);
+  font-weight: 600;
+}
+#buy-2 .linkbtn, #rent-1 .linkbtn { color: var(--md-amber); }
+#buy-2 .linkbtn:hover, #rent-1 .linkbtn:hover { color: var(--btn-2); }
+#buy-2 .f-input:focus-visible, #rent-1 .f-input:focus-visible { outline-color: var(--md-amber); }
+#buy-2 .fs-cmp-h b, #rent-1 .fs-cmp-h b { color: var(--ink); }
+#buy-2 .fs-adv { background: var(--md-amber); color: #fff; }
+:root[data-theme="dark"] #buy-2 .fs-adv { color: #2A1F00; }
+
+/* ---------- 全站可点击按钮：悬浮高亮光晕（绿按钮 → 绿光，金按钮 → 金光，红按钮 → 红光） ---------- */
+:root { --glow-gold-soft: rgba(255, 193, 7, 0.26); --glow-gold: rgba(240, 170, 0, 0.55); --glow-red: rgba(179, 38, 30, 0.38); }
+:root[data-theme="dark"] { --glow-gold-soft: rgba(232, 199, 102, 0.22); --glow-gold: rgba(232, 199, 102, 0.50); --glow-red: rgba(242, 184, 181, 0.40); }
+
+/* 绿色系按钮：展开/收起、下载、外观切换、回到顶部 */
+.toggle:hover, .dl:hover, .theme-toggle:hover, #toTop:hover {
+  box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.16), 0 0 16px 2px rgba(var(--primary-rgb), 0.38);
+}
+.theme-toggle:hover { border-color: var(--md-primary); color: var(--md-primary); }
+#toTop:hover { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18), 0 0 0 4px rgba(var(--primary-rgb), 0.18), 0 0 20px 4px rgba(var(--primary-rgb), 0.45); }
+.calc-reset:hover { box-shadow: 0 0 0 4px rgba(179, 38, 30, 0.12), 0 0 14px 2px var(--glow-red); }
+
+/* 筛选胶囊按钮：默认绿光；P2 / R1 内的金色胶囊用金光 */
+.chip { transition: background 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.18s; }
+.chip:hover { box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.14), 0 0 12px rgba(var(--primary-rgb), 0.32); }
+.chip[aria-pressed="true"]:hover { box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.20), 0 0 16px 2px rgba(var(--primary-rgb), 0.42); }
+#buy-2 .chip:hover, #rent-1 .chip:hover { box-shadow: 0 0 0 3px var(--glow-gold-soft), 0 0 14px 2px var(--glow-gold); }
+#buy-2 .chip[aria-pressed="true"]:hover, #rent-1 .chip[aria-pressed="true"]:hover { box-shadow: 0 0 0 4px var(--glow-gold-soft), 0 0 18px 3px var(--glow-gold); }
+
+/* 折叠箭头圆钮：绿卡绿光、金卡 / P2、R1 子卡金光、AI 卡红光 */
+summary:hover .arrow { box-shadow: 0 0 0 4px rgba(var(--primary-rgb), 0.18), 0 0 14px 2px rgba(var(--primary-rgb), 0.35); }
+.card--gold summary:hover .arrow, #rent-1 summary:hover .arrow, details.subcard > summary:hover .arrow {
+  box-shadow: 0 0 0 4px var(--glow-gold-soft), 0 0 16px 2px var(--glow-gold);
+}
+.ai-card summary:hover .arrow { box-shadow: 0 0 0 4px rgba(179, 38, 30, 0.12), 0 0 14px 2px var(--glow-red); }
+
+/* 统一：折叠箭头圆钮 hover 只加同色光晕，底色不跳亮（与 P2 / R1 子卡、其他按钮的悬浮方式一致） */
+summary:hover .arrow { background: var(--md-primary-container); }
+.card--gold summary:hover .arrow,
+#rent-1 summary:hover .arrow,
+details.subcard > summary:hover .arrow { background: var(--md-amber-container); }
+.ai-card summary:hover .arrow { background: var(--ai-red-soft); }

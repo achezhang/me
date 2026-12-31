@@ -326,4 +326,701 @@
 
     calc();
   })();
+
+  /* ---------- 找房地图：按地铁沿线找房 / 按学校找房 ---------- */
+  (function () {
+    var S = window.FIND_SCHOOL;
+    var AGE_TXT = ['10年内', '10–20年', '20年+'];
+    var AGE_CLS = ['f-age--0', 'f-age--1', 'f-age--2'];
+    var ITEM_CAP = 800;
+
+    var BANDS = [
+      ['all', '不限'], ['b2', '2 万以下'], ['b23', '2–3 万'], ['b34', '3–4 万'], ['b45', '4–5 万'],
+      ['b56', '5–6 万'], ['b68', '6–8 万'], ['b810', '8–10 万'], ['b10', '10 万以上']
+    ];
+    var AGES = [['all', '不限'], ['0', '10 年以内'], ['1', '10–20 年'], ['2', '20 年以上']];
+
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+    function wan(n) { return (n / 10000).toFixed(1).replace(/\.0$/, '') + ' 万'; }
+    function bandHit(band, price) {
+      switch (band) {
+        case 'b2': return price < 20000;
+        case 'b23': return price >= 20000 && price < 30000;
+        case 'b34': return price >= 30000 && price < 40000;
+        case 'b45': return price >= 40000 && price < 50000;
+        case 'b56': return price >= 50000 && price < 60000;
+        case 'b68': return price >= 60000 && price < 80000;
+        case 'b810': return price >= 80000 && price < 100000;
+        case 'b10': return price >= 100000;
+        default: return true;
+      }
+    }
+    var nameIndex = null;
+    function hasMetro(kw) {
+      var M = window.FIND_METRO;
+      if (!M) return false;
+      if (!nameIndex) {
+        var arr = [];
+        M.lines.forEach(function (l) {
+          arr.push(l.n);
+          l.st.forEach(function (st) { arr.push(st[0]); });
+        });
+        for (var i = 0; i < M.pois.length; i++) arr.push(M.pois[i].split('\u0001')[0]);
+        nameIndex = arr.join('\n');
+      }
+      return nameIndex.indexOf(kw) !== -1;
+    }
+    function chip(label, val, on, extra, title) {
+      return '<button class="chip' + (extra || '') + '" type="button" data-v="' + esc(val) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+        (title ? ' title="' + esc(title) + '"' : '') + '>' + esc(label) + '</button>';
+    }
+
+    /* ===== 按地铁沿线：买房看参考挂牌单价 / 租房看估算租金，共用一套站点与小区数据 ===== */
+    var metroLoading = false, metroWaits = [], metroWanted = false;
+    var setCache = {}, metaCache = null;
+    var ST_CAP = 600;
+
+    function metroData() { return window.FIND_METRO || null; }
+
+    /* 数据按需载入：打开子卡 / 点「看地铁房」时再拉数据文件（约 123KB gzip） */
+    function ensureMetro(cb) {
+      if (metroData()) { if (cb) cb(); return; }
+      if (cb && metroWaits.indexOf(cb) === -1) metroWaits.push(cb);
+      if (metroLoading) return;
+      metroLoading = true;
+      var s = document.createElement('script');
+      s.src = 'assets/find-metro.js';
+      s.async = true;
+      s.onload = function () {
+        metroLoading = false;
+        var ws = metroWaits; metroWaits = [];
+        ws.forEach(function (f) { f(); });
+      };
+      s.onerror = function () {
+        metroLoading = false; metroWaits = [];
+        ['fmMeta', 'rmMeta'].forEach(function (id) {
+          var m = document.getElementById(id);
+          if (m) m.textContent = '线路数据加载失败，请检查网络连接后刷新重试。';
+        });
+      };
+      document.head.appendChild(s);
+    }
+
+    function shortLine(n) { var m = /^(\d+)号线$/.exec(n); return m ? m[1] : n.replace(/（.*?）/g, ''); }
+
+    function metroMeta() {
+      if (metaCache) return metaCache;
+      var M = metroData(), run = 0, wip = 0, stEnt = 0, stMap = {}, priced = 0;
+      M.lines.forEach(function (l) {
+        if (l.s === 0) run++; else wip++;
+        stEnt += l.st.length;
+        l.st.forEach(function (st) {
+          var rec = stMap[st[0]] || (stMap[st[0]] = { op: [], wip: [] });
+          var bucket = l.s === 0 ? rec.op : rec.wip;
+          if (bucket.indexOf(l.n) === -1) bucket.push(l.n);
+        });
+      });
+      for (var i = 0; i < M.pois.length; i++) if (M.pois[i].split('\u0001')[1] !== '') priced++;
+      metaCache = { run: run, wip: wip, stEnt: stEnt, stMap: stMap, priced: priced };
+      return metaCache;
+    }
+    function hubText(name, selfLine) {
+      var rec = metroMeta().stMap[name];
+      if (!rec) return '';
+      var others = rec.op.filter(function (x) { return x !== selfLine; });
+      if (!others.length) return '';
+      var allNum = others.every(function (x) { return /^\d+号线$/.test(x); });
+      if (allNum) return '换乘 ' + others.map(shortLine).join(' / ') + ' 号线';
+      return '换乘 ' + others.map(function (x) { return /^\d+号线$/.test(x) ? shortLine(x) + '号线' : x; }).join(' / ');
+    }
+    function statOf(name) { var M = metroData(); return (M.ps && M.ps[name]) || null; }
+    function itemsOf(setId) {
+      if (setCache[setId]) return setCache[setId];
+      var arr = metroData().sets[setId].map(function (i) {
+        var p = metroData().pois[i].split('\u0001');
+        return { n: p[0], p: p[1] === '' ? 0 : +p[1], a: p[2] === '' ? -1 : +p[2], s: p[3] === '1' };
+      });
+      setCache[setId] = arr;
+      return arr;
+    }
+
+    var RENT_BANDS = [
+      ['all', '不限'], ['60', '60 以下'], ['80', '60–80'], ['100', '80–100'],
+      ['120', '100–120'], ['150', '120–150'], ['200', '150 以上']
+    ];
+    function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+    function rentHit(band, v) {
+      switch (band) {
+        case '60': return v < 60;
+        case '80': return v >= 60 && v < 80;
+        case '100': return v >= 80 && v < 100;
+        case '120': return v >= 100 && v < 120;
+        case '150': return v >= 120 && v < 150;
+        case '200': return v >= 150;
+        default: return true;
+      }
+    }
+    function rentOf(name) {
+      var M = metroData();
+      return (M && M.rent && M.rent.st && M.rent.st[name]) || null;
+    }
+    /* 小区估算租金（元/㎡/月）= 站级中位 × (小区售价 / 站级中位售价)^k，缺价则退回站级中位 */
+    function itemRent(it, rs, ps) {
+      var mid = rs[1], k = (window.FIND_METRO && window.FIND_METRO.rent && window.FIND_METRO.rent.k) || 0.35;
+      if (it.p && ps && ps[1]) {
+        var f = Math.pow(it.p / ps[1], k);
+        if (f < 0.5) f = 0.5;
+        if (f > 2.2) f = 2.2;
+        return mid * f;
+      }
+      return mid;
+    }
+
+    function makeMetroFinder(cfg) {
+      var box = document.getElementById(cfg.box);
+      var pre = cfg.pre;
+      var rent = cfg.mode === 'rent';
+      var state = { line: 'all', band: 'all', age: 'all', q: '' };
+      var dom = null;
+
+      function chips() {
+        var M = metroData();
+        if (!dom || !M) return;
+        dom.price.innerHTML = (rent ? RENT_BANDS : BANDS).map(function (b) { return chip(b[1], b[0], state.band === b[0]); }).join('');
+        dom.age.innerHTML = AGES.map(function (a) { return chip(a[1], a[0], state.age === a[0]); }).join('');
+        var html = chip('全部线路', 'all', state.line === 'all'), wip = chip('不限', 'all', state.line === 'all');
+        M.lines.forEach(function (l) {
+          if (l.s === 0) html += chip(l.n, l.n, state.line === l.n);
+          else wip += chip(l.n, l.n, state.line === l.n, ' chip--wip', l.o ? l.n + '：' + l.o : l.n);
+        });
+        dom.line.innerHTML = html;
+        if (dom.wip) dom.wip.innerHTML = wip;
+      }
+
+      function pickLine(name) {
+        state.line = name;
+        chips();
+        render();
+      }
+
+      function render() {
+        if (!box) return;
+        if (!dom) {
+          dom = {
+            q: document.getElementById(pre + 'Q'),
+            price: document.getElementById(pre + 'Price'),
+            age: document.getElementById(pre + 'Age'),
+            line: document.getElementById(pre + 'Line'),
+            wip: document.getElementById(pre + 'LineWip'),
+            meta: document.getElementById(pre + 'Meta'),
+            res: document.getElementById(pre + 'Res')
+          };
+          dom.q.addEventListener('input', function () {
+            state.q = dom.q.value;
+            // 搜索是「全站找」，自动回到全部线路，避免选了 1 号线后搜不到 6 号线的小区
+            if (state.q.trim() && state.line !== 'all') state.line = 'all';
+            render();
+          });
+          [['price', 'band'], ['age', 'age'], ['line', 'line'], ['wip', 'line']].forEach(function (pair) {
+            var boxEl = dom[pair[0]];
+            if (!boxEl) return;
+            boxEl.addEventListener('click', function (e) {
+              var b = e.target.closest('.chip');
+              if (!b) return;
+              state[pair[1]] = b.getAttribute('data-v');
+              chips();
+              render();
+            });
+          });
+          dom.res.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-pickline]');
+            if (b) { pickLine(b.getAttribute('data-pickline')); return; }
+            var mb = e.target.closest('[data-morebtn]');
+            if (mb) {
+              var stn = mb.closest('.f-station');
+              var ul = stn && stn.querySelector('.f-items');
+              if (!ul) return;
+              var opened = ul.classList.toggle('is-open');
+              mb.textContent = opened ? '收起' : '展开全部 ' + mb.getAttribute('data-n') + ' 个小区 ›';
+            }
+          });
+        }
+        var M = metroData();
+        if (!M) {
+          dom.meta.textContent = '正在载入线路数据…';
+          if (metroWanted) ensureMetro(refreshFinders);
+          return;
+        }
+        chips();
+
+        var mm = metroMeta();
+        var q = state.q.trim().toLowerCase();
+        var bandOn = state.band !== 'all', ageOn = state.age !== 'all';
+        var ageWant = ageOn ? +state.age : -1;
+        var cross = state.line === 'all';
+        if (cross && !bandOn && !ageOn && !q) {
+          if (rent) {
+            dom.meta.textContent = '共 ' + M.lines.length + ' 条线路（运营 ' + mm.run + ' · 在建 ' + mm.wip + '）· ' + mm.stEnt + ' 个站点条目 · ' + M.pois.length + ' 个 1 公里内小区；租金为估算参考（区级挂牌基准 × 售价比值），非实时挂牌。';
+            dom.res.innerHTML = '<p class="f-hint">先在上面<strong>选一条线路</strong>（如 2 号线），或<strong>输入小区 / 站点名</strong>（如 张江高科、静安寺、九亭），或点一个<strong>租金段</strong>跨线路筛站点。站点头部给<strong>参考租金区间（元/㎡/月）</strong>与 50㎡ 整租折合月租，站内小区直接列估算月租；不选线路时只列站点摘要，点「看全部站点」再展开。<br>例：点「80–100」→ 看租金中位落在这个区间的站点；选「9 号线」→ 看松江九亭 → 徐家汇 → 浦东曹路一路各站周边的租金梯度。</p>';
+            return;
+          }
+          dom.meta.textContent = '共 ' + M.lines.length + ' 条线路（运营 ' + mm.run + ' · 在建 ' + mm.wip + '）· ' + mm.stEnt + ' 个站点条目 · ' + M.pois.length + ' 个 1 公里内小区；其中 ' + mm.priced + ' 个带参考挂牌单价。';
+          dom.res.innerHTML = '<p class="f-hint">先在上面<strong>选一条线路</strong>（如 1 号线），或<strong>输入小区 / 站点名</strong>（如 张江、静安晶华园），或点一个<strong>价位段</strong>跨线路筛站点。选线路后按站点列出<strong>直线 1 公里内的小区</strong>（高德 POI，2026-12-31），有参考挂牌单价的小区会标在名字后面；不选线路时只列站点摘要，点「看全部站点」再展开。<br>例：点「3–4 万」→ 看全市参考价中位落在这个区间的站点；选「11 号线」→ 看嘉定 → 徐汇 → 浦东一路各站周边的小区。</p>';
+          return;
+        }
+
+        var total = 0, priced = 0, stCount = 0, lineCount = 0, truncated = false, html = '';
+        for (var i = 0; i < M.lines.length && !truncated; i++) {
+          var l = M.lines[i];
+          if (!cross && l.n !== state.line) continue;
+          var lineHit = !!q && l.n.toLowerCase().indexOf(q) !== -1;
+          var lineHtml = '', lineItems = 0, lineStations = 0, lineLo = Infinity, lineHi = -1, rLo = Infinity, rHi = -1;
+          for (var j = 0; j < l.st.length; j++) {
+            var st = l.st[j], sName = st[0], items = itemsOf(st[1]), ps = statOf(sName), rs = rent ? rentOf(sName) : null;
+            var sNameHit = !!q && sName.toLowerCase().indexOf(q) !== -1;
+            if (bandOn) {
+              var ok = false;
+              if (rent) ok = !!rs && rentHit(state.band, rs[1]);
+              else if (ps) ok = bandHit(state.band, ps[1]);
+              else {
+                for (var t = 0; t < items.length; t++) if (items[t].p && bandHit(state.band, items[t].p)) { ok = true; break; }
+              }
+              if (!ok) continue;
+            }
+            var matched = [];
+            for (var k = 0; k < items.length; k++) {
+              var it = items[k];
+              if (ageOn && it.a !== ageWant) continue;
+              if (q && !lineHit && !sNameHit && it.n.toLowerCase().indexOf(q) === -1) continue;
+              matched.push(it);
+            }
+            if (ageOn && !matched.length) continue;
+            if (q && !lineHit && !sNameHit && !matched.length) continue;
+            if (stCount >= ST_CAP) { truncated = true; break; }
+
+            stCount++; lineStations++;
+            total += matched.length;
+            if (!rent) for (var t2 = 0; t2 < matched.length; t2++) if (matched[t2].p) priced++;
+            if (ps) {
+              if (ps[0] < lineLo) lineLo = ps[0];
+              if (ps[2] > lineHi) lineHi = ps[2];
+            }
+            if (rs) {
+              if (rs[0] < rLo) rLo = rs[0];
+              if (rs[2] > rHi) rHi = rs[2];
+            }
+            var sub;
+            if (rent) {
+              sub = items.length + ' 个小区 · ' + (rs
+                ? '租金 ' + rs[0] + '–' + rs[2] + ' 元/㎡/月（中位 ' + rs[1] + ' · 50㎡≈' + money(rs[1] * 50) + ' 元/月）'
+                : '暂无租金估算');
+            } else {
+              sub = (items.length ? items.length + ' 个小区' : '暂无 1 公里小区数据') +
+                (ps ? ' · 参考价 ' + wan(ps[0]) + '–' + wan(ps[2]) + '（中位 ' + wan(ps[1]) + ' · n=' + ps[3] + '）' : ' · 无参考价样本');
+            }
+            var head = '<div class="f-station-h"><b>' + esc(sName) +
+              (hubText(sName, l.n) ? '<em class="f-hub">' + esc(hubText(sName, l.n)) + '</em>' : '') +
+              '</b><small>' + sub + '</small></div>';
+
+            if (cross) {
+              // 跨线路：只列站点摘要（关键词 / 房龄命中时把命中的小区名列出来）
+              var names = '';
+              if (q || ageOn) {
+                var show = matched.slice(0, 8).map(function (x) {
+                  return esc(x.n) + (!rent && x.p ? '（' + wan(x.p) + '）' : '');
+                });
+                names = '<p class="f-mini-names">命中 ' + matched.length + ' 个：' + show.join('、') + (matched.length > 8 ? ' 等' : '') + '</p>';
+              }
+              lineHtml += '<div class="f-station f-station--mini">' + head + names + '</div>';
+              continue;
+            }
+
+            // 线路视图：展开站点下的 1 公里小区
+            var li = '', cut = false;
+            var remaining = ITEM_CAP - (total - matched.length);
+            var list = matched;
+            if (list.length > remaining) {
+              truncated = true; cut = true;
+              list = list.slice(0, Math.max(0, remaining));
+              total = total - matched.length + list.length;
+            }
+            var showAll = !!(q || ageOn);
+            for (var x = 0; x < list.length; x++) {
+              var c = list[x], priceHtml;
+              if (rent) {
+                var rv = rs ? itemRent(c, rs, ps) : 0;
+                priceHtml = rs ? '<span class="f-price f-rent" title="估算 ' + Math.round(rv) + ' 元/㎡/月"><b>约 ' + money(rv * 50) + ' 元/月</b><em>50㎡</em></span>' : '';
+              } else {
+                priceHtml = c.p ? '<span class="f-price"><b>' + wan(c.p) + '</b>/㎡</span>' : '';
+              }
+              li += '<li class="f-item' + (!showAll && x >= 6 ? ' f-hide' : '') + '"><span class="f-item-name">' + esc(c.n) +
+                (c.s ? '<i class="f-sup" title="高德 1 公里 POI 未列出，来自 2026-11 挂牌样本">补充</i>' : '') +
+                (c.a >= 0 ? '<i class="f-age ' + AGE_CLS[c.a] + '">' + AGE_TXT[c.a] + '</i>' : '') + '</span>' +
+                priceHtml + '</li>';
+            }
+            lineItems += list.length;
+            lineHtml += '<div class="f-station">' + head +
+              (li ? '<ul class="f-items">' + li + '</ul>' : '<p class="f-empty">该站 1 公里内暂无小区数据（高德 POI 未收录），站名与坐标仍可参考。</p>') +
+              (li && list.length > 6 && !showAll ? '<button class="linkbtn f-morebtn" type="button" data-morebtn="1" data-n="' + list.length + '">展开全部 ' + list.length + ' 个小区 ›</button>' : '') +
+              '</div>';
+            if (cut) break;
+          }
+          if (lineStations) {
+            lineCount++;
+            var lineMeta = lineStations + ' 站' + (cross ? '' : ' · ' + lineItems + ' 个小区');
+            if (!cross) {
+              if (rent) { if (rHi >= 0) lineMeta += ' · 租金 ' + rLo + '–' + rHi + ' 元/㎡/月'; }
+              else if (lineHi >= 0) lineMeta += ' · 参考价 ' + wan(lineLo) + '–' + wan(lineHi);
+            }
+            html += '<section class="f-group"><h3 class="f-group-h">' + esc(l.n) + (l.s === 1 ? ' <span class="f-wip">在建</span>' : '') +
+              '　<small>' + lineMeta + '</small>' +
+              (cross ? ' <button class="linkbtn" type="button" data-pickline="' + esc(l.n) + '">看全部站点 ›</button>' : '') + '</h3>' +
+              (l.s === 1 && l.o ? '<p class="f-plan">在建线路 · ' + esc(l.o) + '；站名为暂用名，以官方公示为准。</p>' : '') +
+              lineHtml + '</section>';
+          }
+          if (truncated && !cross) break;
+        }
+
+        if (!stCount) {
+          dom.meta.textContent = '没有匹配的站点 / 小区。';
+          dom.res.innerHTML = '<p class="f-hint">' + (bandOn || ageOn ? (rent ? '租金段 / 房龄只筛<strong>有估算样本</strong>的站点与小区；' : '价位段 / 房龄只筛<strong>有参考价样本</strong>的站点与小区；') : '') + '换个关键词，或把' + (rent ? '租金段' : '价位段') + '、房龄改回「不限」，也可以只选一条线路浏览。</p>';
+          return;
+        }
+        var bandTxt = rent ? ' · 租金按站点估算中位（元/㎡/月）筛' : ' · 价位按站点参考价中位筛';
+        var ageTxt = ageOn ? ' · 房龄只筛有样本的小区' : '';
+        if (cross) {
+          dom.meta.innerHTML = '匹配 <b>' + stCount + '</b> 个站点 · ' + total + ' 个小区' + (rent ? '' : '（带参考价 ' + priced + ' 个）') + ' · ' + lineCount + ' 条线路' +
+            (bandOn ? bandTxt : '') + ageTxt + ' · 点线路右侧「看全部站点」展开该线各站小区';
+          dom.res.innerHTML = html + (truncated ? '<p class="f-more">站点过多，只显示了前 ' + ST_CAP + ' 个；收窄筛选条件或选一条线路可以看全。</p>' : '');
+          return;
+        }
+        dom.meta.innerHTML = rent
+          ? '匹配 <b>' + total + '</b> 个 1 公里小区 · ' + stCount + ' 个站点' + (bandOn ? bandTxt : '') + ageTxt +
+            (truncated ? ' · 已显示前 ' + ITEM_CAP + ' 条' : '') + ' · 月租按 50㎡ 估算'
+          : '匹配 <b>' + total + '</b> 个 1 公里小区（其中带参考价 ' + priced + ' 个）· ' + stCount + ' 个站点' +
+            (bandOn ? bandTxt : '') + ageTxt + (truncated ? ' · 已显示前 ' + ITEM_CAP + ' 条' : '');
+        dom.res.innerHTML = html + (truncated ? '<p class="f-more">结果较多，只显示了前 ' + ITEM_CAP + ' 条；收窄' + (rent ? '租金段' : '价位 / 房龄') + '或换个关键词可以看全。</p>' : '');
+      }
+
+      return {
+        state: state,
+        render: render,
+        dom: function () { return dom; }
+      };
+    }
+
+    var buyFinder = makeMetroFinder({ box: 'findMetro', pre: 'fm', mode: 'sale' });
+    var rentFinder = makeMetroFinder({ box: 'rentMetro', pre: 'rm', mode: 'rent' });
+    function refreshFinders() {
+      buyFinder.render();
+      rentFinder.render();
+      if (sDom) renderSchool();
+    }
+
+    /* ===== 按学校（多选区 · 区 × 梯队矩阵 · 跨区对比） ===== */
+    var schoolBox = document.getElementById('findSchool');
+    var sState = { dist: [], tier: 'all', type: 'all', q: '', cmp: [] };
+    var sDom = null;
+    var TIER_TXT = { '1': '一梯队', '2': '二梯队', '3': '三梯队' };
+    var CMP_MAX = 4;
+
+    function findSchool(key) {
+      var parts = key.split('\u0001');
+      for (var i = 0; i < S.districts.length; i++) {
+        var d = S.districts[i];
+        if (d.n !== parts[0]) continue;
+        for (var j = 0; j < d.s.length; j++) if (d.s[j][0] === parts[1]) return { d: d, sc: d.s[j] };
+      }
+      return null;
+    }
+
+    function renderSchoolChips() {
+      if (!sDom) return;
+      var dh = chip('全部区', 'all', !sState.dist.length);
+      S.districts.forEach(function (d) { dh += chip(d.n, d.n, sState.dist.indexOf(d.n) !== -1); });
+      sDom.dist.innerHTML = dh;
+      sDom.tier.innerHTML = [['all', '不限'], ['1', '一梯队'], ['2', '二梯队'], ['3', '三梯队']].map(function (t) { return chip(t[1], t[0], sState.tier === t[0]); }).join('');
+      sDom.type.innerHTML = [['all', '不限'], ['0', '公办'], ['1', '民办']].map(function (t) { return chip(t[1], t[0], sState.type === t[0]); }).join('');
+    }
+
+    /* 区 × 梯队 分布矩阵：点区名多选、点数字直接筛「该区 × 该梯队」 */
+    function renderSchoolMatrix() {
+      if (!sDom || !sDom.mx) return;
+      var rows = '';
+      S.districts.forEach(function (d) {
+        var c = [0, 0, 0, 0];
+        d.s.forEach(function (sc) { c[sc[1] - 1]++; if (sc[2]) c[3]++; });
+        var sel = sState.dist.indexOf(d.n) !== -1;
+        rows += '<tr><th scope="row"><button class="linkbtn fs-mx-n' + (sel ? ' is-on' : '') + '" type="button" data-mxd="' + esc(d.n) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + esc(d.n) + '</button></th>' +
+          [1, 2, 3].map(function (t) {
+            var act = sel && sState.tier === String(t) && sState.type === 'all';
+            return '<td data-l="' + TIER_TXT[t] + '">' + (c[t - 1]
+              ? '<button class="linkbtn fs-mx-c' + (act ? ' is-on' : '') + '" type="button" data-mxd="' + esc(d.n) + '" data-mxt="' + t + '">' + c[t - 1] + '</button>'
+              : '—') + '</td>';
+          }).join('') +
+          '<td data-l="民办">' + (c[3] ? c[3] : '—') + '</td></tr>';
+      });
+      sDom.mx.innerHTML = '<table class="tbl fs-mx-tbl"><thead><tr><th scope="col">行政区</th><th scope="col">一梯队</th><th scope="col">二梯队</th><th scope="col">三梯队</th><th scope="col">民办</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+
+    /* 跨区对比：结论先行 + 并排表（最多 CMP_MAX 所） */
+    function schoolFacts(it) {
+      var sc = it.sc, ex = sc[5] || null;
+      var note = sc[4] || '';
+      var pub = !sc[2];
+      var jiu = /九年一贯|直升/.test(note + ' ' + (ex && ex[2] || ''));
+      var score = ({ 1: 3, 2: 2, 3: 1 })[sc[1]] + (pub ? 2 : 0) + (jiu ? 1 : 0) + (ex ? 0.5 : 0);
+      return { it: it, d: it.d, sc: sc, ex: ex, pub: pub, jiu: !!jiu, score: score };
+    }
+    function fmtScore(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+    function describeScore(x) {
+      var parts = ['区内' + TIER_TXT[String(x.sc[1])] + '（+' + ({ 1: 3, 2: 2, 3: 1 })[x.sc[1]] + '）'];
+      parts.push(x.pub ? '公办可对口（+2）' : '民办摇号不对口（+0）');
+      if (x.jiu) parts.push('九年一贯 / 直升（+1）');
+      if (x.ex) parts.push('有公开对口样本（+0.5）');
+      return parts.join('、');
+    }
+
+    function renderSchoolCmp() {
+      if (!sDom || !sDom.cmp) return;
+      var items = sState.cmp.map(findSchool).filter(Boolean);
+      if (!items.length) { sDom.cmp.hidden = true; sDom.cmp.innerHTML = ''; return; }
+      sDom.cmp.hidden = false;
+      var info = items.map(schoolFacts);
+      var nm = function (x) { return '<b>' + esc(x.sc[0]) + '</b>（' + esc(x.d.n) + '区）'; };
+      var namesOf = function (arr) { return arr.map(nm).join('、'); };
+
+      /* ---- 结论先行 ---- */
+      var vd = [];
+      var pubs = info.filter(function (x) { return x.pub; }), priv = info.filter(function (x) { return !x.pub; });
+      if (pubs.length && priv.length) {
+        vd.push('<strong>买房对口只认公办</strong>：' + namesOf(pubs) + ' 按当年对口居委入学，买房才能锁定学位；' + namesOf(priv) + ' 是民办，全市招生、摇号录取，<strong>买房不对口</strong>。');
+      } else if (priv.length) {
+        vd.push('<strong>都是民办</strong>：全市招生、摇号录取，买房不绑定对口，比的是学费、通勤与摇中概率，不是学区房。');
+      } else {
+        vd.push('<strong>都是公办</strong>：按当年对口居委入学；热门校还要比人户一致、入户年限与「五年一户」。');
+      }
+      var minT = Math.min.apply(null, info.map(function (x) { return x.sc[1]; }));
+      var top = info.filter(function (x) { return x.sc[1] === minT; });
+      if (top.length === info.length) {
+        vd.push('梯队：' + info.map(function (x) { return x.sc[0]; }).join('、') + ' 同为' + TIER_TXT[String(minT)] + '（区内口径）→ <strong>打平</strong>；一梯队 ≠ 全市同档，含金量看下面几项。');
+      } else {
+        vd.push('梯队：' + namesOf(top) + ' 为' + TIER_TXT[String(minT)] + '，高于另外几所（注意梯队只是区内排序）。');
+      }
+      var jiu = info.filter(function (x) { return x.jiu; });
+      if (jiu.length) vd.push('确定性加分：' + namesOf(jiu) + ' 有九年一贯 / 直升，小升初少一次择校折腾。');
+      var exs = info.filter(function (x) { return x.ex; });
+      if (exs.length) {
+        vd.push('有公开对口样本：' + exs.map(function (x) { return esc(x.sc[0]) + ' → <b>' + esc(x.ex[0]) + '</b>（' + esc(x.ex[1]) + '）'; }).join('；') + '。');
+      } else {
+        vd.push('这批学校暂无公开对口小区 / 价位样本：买房前先查<strong>当年对口居委</strong>，再按居委在链家 / 贝壳找在售房源。');
+      }
+      var dm = (window.FIND_METRO && window.FIND_METRO.dm) || null;
+      if (dm) {
+        var seenD = {}, dmTxt = [];
+        info.forEach(function (x) { var d = x.d.n; if (!seenD[d] && dm[d]) { seenD[d] = 1; dmTxt.push(d + ' ' + wan(dm[d])); } });
+        if (dmTxt.length > 1) vd.push('所在区地铁路段挂牌参考中位（2026-11 样本）：' + dmTxt.join(' · ') + ' —— 同等预算，房价低的区通常能买更大或更近的房子。');
+      }
+      var best = info.slice().sort(function (a, b) { return b.score - a.score; });
+      if (best.length > 1 && best[0].score > best[1].score) {
+        vd.push('<strong>按「买房对口」参考分：' + esc(best[0].sc[0]) + ' 占优（' + fmtScore(best[0].score) + ' vs ' + fmtScore(best[1].score) + '）</strong>——得分项：' + describeScore(best[0]) + '。');
+      } else {
+        vd.push('<strong>参考分打平（' + fmtScore(best[0].score) + '）</strong>：现有公开数据分不出高下，决定项在线下——对口初中、入户年限、对口小区实际挂牌价与通勤，查完这三项再定。');
+      }
+
+      /* ---- 并排表 ---- */
+      var head = '<tr><th scope="col">对比项</th>' + info.map(function (x) {
+        return '<th scope="col">' + esc(x.sc[0]) + '<i>' + esc(x.d.n) + '区 · ' + TIER_TXT[String(x.sc[1])] + ' · ' + (x.pub ? '公办' : '民办') + '</i></th>';
+      }).join('') + '</tr>';
+      var adv = '<span class="fs-adv">占优</span>';
+      var onlyTopTier = top.length === 1;
+      var scoreWin = best.length > 1 && best[0].score > best[1].score;
+      var rowsDef = [
+        ['所属区 / 参考价', function (x) { return esc(x.d.n) + '区' + (x.d.sub ? '（' + esc(x.d.sub) + '）' : '') + (dm && dm[x.d.n] ? '<small>区内地铁路段中位 ' + wan(dm[x.d.n]) + '</small>' : ''); }],
+        ['梯队（区内）', function (x) { return TIER_TXT[String(x.sc[1])] + (onlyTopTier && x.sc[1] === minT ? adv : ''); }],
+        ['办学性质', function (x) { return (x.pub ? '公办 · 按当年对口居委' : '民办 · 全市招生 / 摇号') + (x.pub && priv.length ? adv : ''); }],
+        ['大致板块', function (x) { return x.sc[3] ? esc(x.sc[3]) : '—'; }],
+        ['九年一贯 / 直升', function (x) { return x.jiu ? '有' + (jiu.length < info.length ? adv : '') : '—'; }],
+        ['特色 / 备注', function (x) { var n = x.sc[4] || ''; return (!n || n === '民办') ? '—' : esc(n); }],
+        ['代表小区', function (x) {
+          if (!x.ex) return '—';
+          var cell = x.ex[0];
+          var toks = cell.split(/[、,，\/]/), hit = '';
+          for (var i = 0; i < toks.length; i++) if (hasMetro(toks[i].trim())) { hit = toks[i].trim(); break; }
+          return esc(cell) + (hit ? ' <button class="linkbtn" type="button" data-jump="' + esc(hit) + '">看地铁房</button>' : '');
+        }],
+        ['参考单价', function (x) { return x.ex ? esc(x.ex[1]) : '—'; }],
+        ['升学 / 对口参考', function (x) { return x.ex && x.ex[2] ? esc(x.ex[2]) : '—'; }],
+        ['参考分（买房口径）', function (x) { return '<b>' + fmtScore(x.score) + '</b>' + (scoreWin && x === best[0] ? adv : ''); }]
+      ];
+      var body = rowsDef.map(function (r) {
+        return '<tr><th scope="row">' + r[0] + '</th>' + info.map(function (x) { return '<td data-l="' + r[0] + '">' + r[1](x) + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      sDom.cmp.innerHTML = '<div class="fs-cmp-h"><b>跨区对比（' + info.length + ' / ' + CMP_MAX + '）</b><button class="linkbtn" type="button" data-cmpclear="1">清空对比</button></div>' +
+        '<div class="fs-vd"><p class="fs-vd-t">结论先行 · 买房对口怎么看</p><ul>' + vd.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="tbl-wrap"><table class="tbl fs-cmp-tbl"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+        '<p class="guide-note">参考分口径（只用于本次对比排序，非官方）：区内梯队 一 / 二 / 三 = 3 / 2 / 1 分 + 公办可对口 +2 + 九年一贯 / 直升 +1 + 有公开对口样本 +0.5；<strong>不含</strong>区级资源、师资与升学率。梯队是各区区内相对排序，不是全市榜单；民办不绑定对口；「—」= 暂无公开样本，需查当年对口公告。</p>';
+    }
+
+    function renderSchool() {
+      if (!schoolBox || !S) return;
+      if (!sDom) {
+        sDom = {
+          q: document.getElementById('fsQ'),
+          dist: document.getElementById('fsDist'),
+          tier: document.getElementById('fsTier'),
+          type: document.getElementById('fsType'),
+          mx: document.getElementById('fsMx'),
+          cmp: document.getElementById('fsCmp'),
+          cmpMsg: document.getElementById('fsCmpMsg'),
+          meta: document.getElementById('fsMeta'),
+          res: document.getElementById('fsRes')
+        };
+        sDom.q.addEventListener('input', function () { sState.q = sDom.q.value; renderSchool(); });
+        sDom.dist.addEventListener('click', function (e) {
+          var b = e.target.closest('.chip');
+          if (!b) return;
+          var v = b.getAttribute('data-v');
+          if (v === 'all') sState.dist = [];
+          else {
+            var i = sState.dist.indexOf(v);
+            if (i !== -1) sState.dist.splice(i, 1); else sState.dist.push(v);
+          }
+          renderSchoolChips();
+          renderSchool();
+        });
+        [['tier', 'tier'], ['type', 'type']].forEach(function (pair) {
+          sDom[pair[0]].addEventListener('click', function (e) {
+            var b = e.target.closest('.chip');
+            if (!b) return;
+            sState[pair[1]] = b.getAttribute('data-v');
+            renderSchoolChips();
+            renderSchool();
+          });
+        });
+        if (sDom.mx) sDom.mx.addEventListener('click', function (e) {
+          var cell = e.target.closest('[data-mxt]');
+          if (cell) {
+            sState.dist = [cell.getAttribute('data-mxd')];
+            sState.tier = cell.getAttribute('data-mxt');
+            sState.type = 'all';
+            sState.q = '';
+            sDom.q.value = '';
+            renderSchoolChips();
+            renderSchool();
+            return;
+          }
+          var nm = e.target.closest('[data-mxd]');
+          if (nm) {
+            var dn = nm.getAttribute('data-mxd'), k = sState.dist.indexOf(dn);
+            if (k !== -1) sState.dist.splice(k, 1); else sState.dist.push(dn);
+            renderSchoolChips();
+            renderSchool();
+          }
+        });
+        if (sDom.cmp) sDom.cmp.addEventListener('click', function (e) {
+          if (e.target.closest('[data-cmpclear]')) { sState.cmp = []; renderSchool(); }
+        });
+        sDom.res.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-cmp]');
+          if (!b) return;
+          var key = b.getAttribute('data-cmp'), idx = sState.cmp.indexOf(key);
+          if (idx !== -1) sState.cmp.splice(idx, 1);
+          else if (sState.cmp.length >= CMP_MAX) {
+            if (sDom.cmpMsg) sDom.cmpMsg.textContent = '最多同时对比 ' + CMP_MAX + ' 所，先移除一所再加。';
+            return;
+          } else sState.cmp.push(key);
+          if (sDom.cmpMsg) sDom.cmpMsg.textContent = '';
+          renderSchool();
+        });
+        renderSchoolChips();
+        renderSchoolMatrix();
+      }
+
+      var q = sState.q.trim().toLowerCase();
+      var total = 0, n1 = 0, n2 = 0, n3 = 0, html = '';
+      S.districts.forEach(function (d) {
+        if (sState.dist.length && sState.dist.indexOf(d.n) === -1) return;
+        var cards = '';
+        d.s.forEach(function (sc) {
+          if (sState.tier !== 'all' && String(sc[1]) !== sState.tier) return;
+          if (sState.type !== 'all' && String(sc[2]) !== sState.type) return;
+          if (q && sc[0].toLowerCase().indexOf(q) === -1 && String(sc[3]).toLowerCase().indexOf(q) === -1) return;
+          total++;
+          if (sc[1] === 1) n1++; else if (sc[1] === 2) n2++; else n3++;
+          var ck = d.n + '\u0001' + sc[0], on = sState.cmp.indexOf(ck) !== -1;
+          var h = '<div class="sc' + (on ? ' sc--on' : '') + '"><div class="sc-h"><span class="sc-n">' + esc(sc[0]) + '</span><span class="badge badge--t' + sc[1] + '">' + TIER_TXT[String(sc[1])] + '</span>' + (sc[2] ? '<span class="badge badge--pri">民办</span>' : '') + '</div>';
+          if (sc[3]) {
+            h += '<p class="sc-area">' + esc(d.n) + '区 · 大致板块：' + esc(sc[3]);
+            if (hasMetro(sc[3])) h += ' <button class="linkbtn" type="button" data-jump="' + esc(sc[3]) + '">看地铁房</button>';
+            h += '</p>';
+          } else {
+            h += '<p class="sc-area">' + esc(d.n) + '区</p>';
+          }
+          h += '<p class="sc-path">' + (sc[2] ? '入学路径：民办 · 全市招生摇号，买房不绑定对口' : '入学路径：公办 · 按当年对口居委（买房可对口）') + '</p>';
+          if (sc[4]) h += '<p class="sc-note">' + esc(sc[4]) + '</p>';
+          if (sc[5]) h += '<div class="sc-ex">代表小区：<b>' + esc(sc[5][0]) + '</b> · ' + esc(sc[5][1]) + (sc[5][2] ? '<br>升学参考：' + esc(sc[5][2]) : '') + '</div>';
+          h += '<div class="sc-f"><button class="linkbtn sc-cmp' + (on ? ' is-on' : '') + '" type="button" data-cmp="' + esc(ck) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '✓ 已加入对比 · 点击移除' : '＋ 加入对比') + '</button></div>';
+          h += '</div>';
+          cards += h;
+        });
+        if (cards) {
+          html += '<section class="f-group"><h3 class="f-group-h">' + esc(d.n) + '区' + (d.sub ? '　<small>' + esc(d.sub) + '</small>' : '') + '</h3><div class="sc-grid">' + cards + '</div></section>';
+        }
+      });
+
+      renderSchoolMatrix();
+      renderSchoolCmp();
+
+      if (!total) {
+        sDom.meta.textContent = '没有匹配的学校。';
+        sDom.res.innerHTML = '<p class="f-hint">换个关键词，或把区 / 梯队 / 性质改回「不限」（已选 ' + sState.dist.length + ' 个区时可点「全部区」清空）。</p>';
+        return;
+      }
+      var distTxt = sState.dist.length ? '已选 ' + sState.dist.map(esc).join(' + ') + ' 区 · ' : '';
+      sDom.meta.innerHTML = distTxt + '共 <b>' + total + '</b> 所：一梯队 ' + n1 + ' · 二梯队 ' + n2 + ' · 三梯队 ' + n3 + '。梯队为区内相对口碑，非官方排名；点卡片底部「加入对比」可跨区并排看（最多 ' + CMP_MAX + ' 所）。';
+      sDom.res.innerHTML = html;
+    }
+
+    /* 学校卡片上的「看地铁房」：把板块名带进地铁搜索并滚动到位 */
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-jump]');
+      if (!btn) return;
+      var kw = btn.getAttribute('data-jump');
+      var card = document.getElementById('find-metro');
+      if (card) {
+        var up = card;
+        while (up && up !== document.body) {
+          if (up.tagName === 'DETAILS' && !up.open) up.open = true;
+          up = up.parentElement;
+        }
+      }
+      buyFinder.state.line = 'all'; buyFinder.state.band = 'all'; buyFinder.state.age = 'all'; buyFinder.state.q = kw;
+      metroWanted = true;
+      var bd = buyFinder.dom();
+      if (bd && bd.q) bd.q.value = kw;
+      buyFinder.render();
+      ensureMetro(refreshFinders);
+      if (card) card.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    function onFinderOpen() {
+      metroWanted = true;
+      ensureMetro(refreshFinders);
+    }
+    ['find-metro', 'find-school', 'rent-metro'].forEach(function (id) {
+      var c = document.getElementById(id);
+      if (!c) return;
+      c.addEventListener('toggle', function () { if (c.open) onFinderOpen(); });
+      if (c.open) onFinderOpen();
+    });
+    buyFinder.render();
+    rentFinder.render();
+    if (S && schoolBox) renderSchool();
+    else if (schoolBox) document.getElementById('fsMeta').textContent = '学校数据未加载，请刷新重试。';
+  })();
 })();
