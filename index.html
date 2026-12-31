@@ -9,9 +9,55 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
-<title>静安的阿朝爱找房 · 实话实说房</title>
-<meta name="description" content="上海二手房购房全流程：资质确认、选房、定金、买卖合同、贷款、缴税过户、迁户口、物业交割，每一步的知识点都能点开看。">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<title>静安的阿朝爱找房 · 实话实说房｜上海买房租房全流程</title>
+<meta name="description" content="上海链家经纪人张朝（阿朝）整理的上海买房、租房全流程指南：购房资质、选房、定金、买卖合同、贷款计算器、缴税过户、迁户口、物业交割、房产税，以及租房核实、签约、网签备案、交接退房；附官方办理入口与交接书、租赁合同、收据范本下载。">
+<meta name="author" content="张朝（ache）· 上海链家">
+<link rel="canonical" href="https://zhangchao.zone/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="静安的阿朝爱找房 · 实话实说房">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="静安的阿朝爱找房 · 实话实说房｜上海买房租房全流程">
+<meta property="og:description" content="上海链家经纪人张朝整理的上海买房、租房全流程指南，含税费表、贷款计算器、官方入口与合同/交接书范本下载。">
+<meta property="og:url" content="https://zhangchao.zone/">
+<meta property="og:image" content="https://zhangchao.zone/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="上海链家经纪人张朝（ache）的名片：手机 18301820831，微信二维码">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="静安的阿朝爱找房 · 实话实说房｜上海买房租房全流程">
+<meta name="twitter:description" content="上海买房、租房全流程指南，含税费表、贷款计算器、官方入口与范本下载。">
+<meta name="twitter:image" content="https://zhangchao.zone/assets/og-cover.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://zhangchao.zone/#website",
+      "url": "https://zhangchao.zone/",
+      "name": "静安的阿朝爱找房 · 实话实说房",
+      "description": "上海买房、租房全流程指南：交易步骤、税费、贷款计算器、官方入口与范本下载。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "RealEstateAgent",
+      "@id": "https://zhangchao.zone/#agent",
+      "name": "张朝",
+      "alternateName": "ache",
+      "jobTitle": "房地产经纪人",
+      "telephone": "+86-18301820831",
+      "url": "https://zhangchao.zone/",
+      "image": "https://zhangchao.zone/assets/card.webp",
+      "worksFor": { "@type": "Organization", "name": "上海链家" },
+      "areaServed": { "@type": "City", "name": "上海" },
+      "knowsAbout": ["上海二手房买卖", "上海租房", "购房资质", "房产交易税费", "住房贷款", "物业交割"],
+      "mainEntityOfPage": "https://zhangchao.zone/"
+    }
+  ]
+}
+</script>
 <script>
   (function () {
     var KEY = 'theme';
@@ -22,816 +68,23 @@
       return saved;
     }
     var root = document.documentElement;
+    var themeMeta = document.getElementById('metaThemeColor');
+    function syncMeta() {
+      if (themeMeta) themeMeta.content = root.dataset.theme === 'dark' ? '#121815' : '#167951';
+    }
     root.dataset.theme = resolve();
+    syncMeta();
     // 系统切换时，仅在「跟随系统」模式下自动跟随
     mq.addEventListener('change', function () {
       var saved = localStorage.getItem(KEY);
-      if (saved !== 'light' && saved !== 'dark') root.dataset.theme = mq.matches ? 'dark' : 'light';
+      if (saved !== 'light' && saved !== 'dark') {
+        root.dataset.theme = mq.matches ? 'dark' : 'light';
+        syncMeta();
+      }
     });
   })();
 </script>
-<style>
-  :root {
-    color-scheme: light;
-
-    /* ---- Material You (MD3) 亮色 · 链家绿 tonal 色板 ---- */
-    --md-primary: #167951;
-    --md-on-primary: #FFFFFF;
-    --md-primary-container: #C9F0D8;
-    --md-on-primary-container: #053926;
-    --md-tertiary: #146C57;
-    --md-tertiary-container: #BFE8DA;
-    --md-on-tertiary-container: #051F17;
-    --md-bg: #F5F8F5;
-    --md-surface: #FFFFFF;
-    --md-surface-variant: #DDE8E0;
-    --md-surface-container: #F1F7F2;
-    --md-surface-container-high: #E8F0EA;
-    --md-outline: #6E7A71;
-    --md-outline-variant: #C9D6CC;
-    --md-on-surface: #1A1C1A;
-    --md-on-surface-variant: #444845;
-    --md-on-surface-2: #5F6360;
-    --md-error: #B3261E;
-    --md-error-container: #F9DEDC;
-    --md-on-error-container: #410E0B;
-    --md-amber: #7A5900;
-    --md-amber-container: #FFE082;
-
-    /* 兼容旧变量名映射 */
-    --bg: var(--md-bg);
-    --card: var(--md-surface);
-    --card-open: var(--md-surface-container);
-    --line: var(--md-outline-variant);
-    --ink: var(--md-on-surface);
-    --ink-2: var(--md-on-surface-variant);
-    --ink-3: var(--md-on-surface-2);
-    --ink-4: var(--md-outline);
-    --muted: var(--md-on-surface-variant);
-    --dim: var(--md-on-surface-2);
-
-    --green: var(--md-primary);
-    --green-deep: var(--md-primary);
-    --accent: var(--md-primary);
-    --soft: var(--md-primary-container);
-    --subtitle: var(--md-on-primary-container);
-
-    --chip-bg: var(--md-primary-container);
-    --chip-line: #BEE6CF;
-    --chip-line-open: rgba(22, 121, 81, 0.5);
-
-    --btn-1: var(--md-primary);
-    --btn-2: #0B5C3D;
-
-    --tool-bg: var(--md-surface-container);
-    --tool-line: var(--md-outline-variant);
-
-    --toggle-bg: var(--md-primary-container);
-    --toggle-line: var(--md-outline-variant);
-
-    --warn-bg: #FBF3DF;
-    --warn-line: #E8C063;
-    --warn-ink: #6B5310;
-
-    --ring: var(--md-surface);
-
-    --trunk: linear-gradient(180deg,
-      rgba(22, 121, 81, 0.55) 0%,
-      rgba(22, 121, 81, 0.35) 45%,
-      rgba(22, 121, 81, 0.22) 88%,
-      rgba(22, 121, 81, 0.05) 100%);
-    --branch: linear-gradient(90deg, rgba(22, 121, 81, 0.35), var(--md-outline-variant));
-    --arrow: rgba(22, 121, 81, 0.75);
-    --dot: var(--md-primary);
-
-    --num-1: var(--md-primary);
-    --num-2: #0B5C3D;
-    --num-shadow: 0 1px 2px rgba(28, 27, 31, 0.18), 0 2px 6px 2px rgba(28, 27, 31, 0.12);
-    --num-shadow-sm: 0 1px 2px rgba(28, 27, 31, 0.16);
-
-    --shadow-card: 0 2px 5px rgba(28, 27, 31, 0.10), 0 8px 20px 4px rgba(28, 27, 31, 0.09);
-    --shadow-card-hover: 0 3px 6px rgba(28, 27, 31, 0.12), 0 12px 26px 6px rgba(28, 27, 31, 0.12);
-    --shadow-card-open: 0 2px 6px rgba(28, 27, 31, 0.12), 0 16px 32px 8px rgba(28, 27, 31, 0.14);
-
-    --shadow-frame: 0 1px 2px rgba(28, 27, 31, 0.14), 0 8px 22px -6px rgba(28, 27, 31, 0.22);
-    --shadow-frame-hover: 0 2px 4px rgba(28, 27, 31, 0.16), 0 14px 30px -8px rgba(28, 27, 31, 0.28);
-
-    --btn-shadow: 0 1px 3px rgba(28, 27, 31, 0.2), 0 4px 10px 2px rgba(28, 27, 31, 0.12);
-    --btn-shadow-hover: 0 2px 5px rgba(28, 27, 31, 0.22), 0 8px 16px 4px rgba(28, 27, 31, 0.14);
-    --toggle-hover-shadow: 0 1px 2px rgba(28, 27, 31, 0.16);
-
-    --ai-red: #B3261E;
-    --ai-red-deep: #93000A;
-    --ai-red-line: rgba(179, 38, 30, 0.32);
-    --ai-red-soft: #F9DEDC;
-  }
-
-  /* ============ 暗色模式（MD3 · 链家绿 tonal 暗色板） ============ */
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-
-    --md-primary: #7DD8AE;
-    --md-on-primary: #003823;
-    --md-primary-container: #0E4E34;
-    --md-on-primary-container: #BEEBD2;
-    --md-tertiary: #8AD3BE;
-    --md-tertiary-container: #124F41;
-    --md-on-tertiary-container: #C8EDE1;
-    --md-bg: #121815;
-    --md-surface: #1B221E;
-    --md-surface-variant: #3D453F;
-    --md-surface-container: #212924;
-    --md-surface-container-high: #2A332D;
-    --md-outline: #8A948D;
-    --md-outline-variant: #3A453E;
-    --md-on-surface: #E2E8E3;
-    --md-on-surface-variant: #BFC8C1;
-    --md-on-surface-2: #9AA59E;
-    --md-error: #F2B8B5;
-    --md-error-container: #8C1D18;
-    --md-on-error-container: #F9DEDC;
-    --md-amber: #E8C766;
-    --md-amber-container: #4C3A00;
-
-    --bg: var(--md-bg);
-    --card: var(--md-surface);
-    --card-open: var(--md-surface-container);
-    --line: var(--md-outline-variant);
-    --ink: var(--md-on-surface);
-    --ink-2: var(--md-on-surface-variant);
-    --ink-3: var(--md-on-surface-2);
-    --ink-4: var(--md-outline);
-    --muted: var(--md-on-surface-variant);
-    --dim: var(--md-on-surface-2);
-
-    --green: var(--md-primary);
-    --green-deep: var(--md-primary);
-    --accent: var(--md-primary);
-    --soft: var(--md-primary-container);
-    --subtitle: var(--md-on-primary-container);
-
-    --chip-bg: var(--md-primary-container);
-    --chip-line: rgba(125, 216, 174, 0.35);
-    --chip-line-open: rgba(125, 216, 174, 0.55);
-
-    --btn-1: var(--md-primary);
-    --btn-2: #A9EBCB;
-
-    --tool-bg: var(--md-surface-container);
-    --tool-line: var(--md-outline-variant);
-
-    --toggle-bg: var(--md-primary-container);
-    --toggle-line: var(--md-outline-variant);
-
-    --warn-bg: #332A12;
-    --warn-line: #8A6E2A;
-    --warn-ink: #F0DCA6;
-
-    --ring: var(--md-surface);
-
-    --trunk: linear-gradient(180deg,
-      rgba(125, 216, 174, 0.50) 0%,
-      rgba(125, 216, 174, 0.30) 45%,
-      rgba(125, 216, 174, 0.18) 88%,
-      rgba(125, 216, 174, 0.04) 100%);
-    --branch: linear-gradient(90deg, rgba(125, 216, 174, 0.30), var(--md-outline-variant));
-    --arrow: rgba(125, 216, 174, 0.75);
-    --dot: var(--md-primary);
-
-    --num-1: var(--md-primary);
-    --num-2: #A9EBCB;
-    --num-shadow: 0 1px 2px rgba(0, 0, 0, 0.40), 0 2px 6px 2px rgba(0, 0, 0, 0.30);
-    --num-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.36);
-
-    --shadow-card: 0 2px 5px rgba(0, 0, 0, 0.30), 0 8px 20px 4px rgba(0, 0, 0, 0.26);
-    --shadow-card-hover: 0 3px 6px rgba(0, 0, 0, 0.34), 0 12px 26px 6px rgba(0, 0, 0, 0.30);
-    --shadow-card-open: 0 2px 6px rgba(0, 0, 0, 0.36), 0 16px 32px 8px rgba(0, 0, 0, 0.34);
-
-    --shadow-frame: 0 1px 2px rgba(0, 0, 0, 0.36), 0 8px 22px -6px rgba(0, 0, 0, 0.42);
-    --shadow-frame-hover: 0 2px 4px rgba(0, 0, 0, 0.40), 0 14px 30px -8px rgba(0, 0, 0, 0.48);
-
-    --btn-shadow: 0 1px 3px rgba(0, 0, 0, 0.40), 0 4px 10px 2px rgba(0, 0, 0, 0.30);
-    --btn-shadow-hover: 0 2px 5px rgba(0, 0, 0, 0.42), 0 8px 16px 4px rgba(0, 0, 0, 0.32);
-    --toggle-hover-shadow: 0 1px 2px rgba(0, 0, 0, 0.30);
-
-    --ai-red: #F2B8B5;
-    --ai-red-deep: #FFB4AB;
-    --ai-red-line: rgba(242, 184, 181, 0.32);
-    --ai-red-soft: #3A1E1C;
-  }
-
-  /* 暗色下硬编码亮色 / 边框的适配 */
-  :root[data-theme="dark"] body {
-    background:
-      radial-gradient(circle at 20% -6%, rgba(125, 216, 174, 0.10), transparent 46%),
-      radial-gradient(circle at 84% 2%, rgba(138, 211, 190, 0.08), transparent 40%),
-      var(--bg);
-  }
-  :root[data-theme="dark"] details.card { border-color: var(--line); }
-  :root[data-theme="dark"] details.card:hover { border-color: rgba(125, 216, 174, 0.35); }
-  :root[data-theme="dark"] details.card[open] { border-color: rgba(125, 216, 174, 0.40); }
-  :root[data-theme="dark"] .toggle:hover { background: var(--md-surface-container-high); }
-  :root[data-theme="dark"] .toggle:active { background: var(--md-surface-container-high); }
-  :root[data-theme="dark"] summary:hover .arrow { background: var(--md-primary-container); }
-  :root[data-theme="dark"] .card--gold summary:hover .arrow { background: var(--md-amber-container); }
-  :root[data-theme="dark"] .frame { background: var(--md-surface); border-color: var(--line); }
-  :root[data-theme="dark"] .ai-card .arrow,
-  :root[data-theme="dark"] .ai-card summary:hover .arrow { background: var(--ai-red-soft); }
-  :root[data-theme="dark"] .calc-field input,
-  :root[data-theme="dark"] .calc-field select { background: var(--md-surface-container); color: var(--ink); }
-  :root[data-theme="dark"] .tbl-wrap,
-  :root[data-theme="dark"] .tbl tbody th { background: var(--md-surface); }
-  :root[data-theme="dark"] .ai-badge--grok { background: #3A453F; }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { background: var(--bg); }
-  body {
-    min-height: 100vh;
-    font-family: "Roboto", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background:
-      radial-gradient(circle at 20% -6%, rgba(22, 121, 81, 0.08), transparent 46%),
-      radial-gradient(circle at 84% 2%, rgba(20, 108, 87, 0.06), transparent 40%),
-      var(--bg);
-    color: var(--ink);
-    line-height: 1.75;
-    -webkit-font-smoothing: antialiased;
-  }
-  .shell { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 22px; }
-
-  /* ---------- 头部 ---------- */
-  .head { position: relative; padding: 62px 0 40px; text-align: center; }
-  .theme-toggle {
-    position: absolute; top: 22px; right: 22px;
-    width: 42px; height: 42px; border-radius: 14px;
-    border: 1px solid var(--line);
-    background: var(--md-surface-container);
-    color: var(--ink);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 18px; line-height: 1;
-    transition: background 0.2s, color 0.2s, transform 0.2s, border-color 0.2s;
-  }
-  .theme-toggle:hover { background: var(--md-surface-container-high); }
-  .theme-toggle:active { transform: scale(0.94); }
-  .head h1 {
-    font-size: clamp(24px, 5.4vw, 38px);
-    letter-spacing: 0.02em;
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--ink);
-  }
-  .divider {
-    width: 52px; height: 3px; border-radius: 2px;
-    margin: 22px auto 18px;
-    background: linear-gradient(90deg, var(--md-primary), var(--md-tertiary));
-  }
-  .subtitle {
-    font-size: clamp(13px, 2.2vw, 17px);
-    letter-spacing: 0.12em; text-indent: 0.12em;
-    color: var(--md-on-primary-container); font-weight: 600;
-  }
-  .subtitle .dot {
-    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--md-primary); margin-right: 12px; vertical-align: middle;
-    text-indent: 0;
-  }
-  .tip { margin-top: 18px; font-size: 14.5px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.04em; }
-  .tip-extra { margin-top: 10px; font-size: 13.5px; font-weight: 400; color: var(--ink-3); line-height: 1.8; letter-spacing: 0.02em; }
-  .tip-link { margin-top: 10px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; }
-  .tip-link a { color: var(--md-primary); text-decoration: underline; text-underline-offset: 3px; }
-  .tip-link a:hover { color: var(--btn-2); }
-
-  /* ---------- 展开/收起（MD tonal 按钮） ---------- */
-  .toggle {
-    appearance: none; border: 1px solid transparent; background: var(--md-primary-container);
-    color: var(--md-on-primary-container); font: inherit; font-size: 14px; font-weight: 500; letter-spacing: 0.02em;
-    padding: 10px 18px; border-radius: 20px; cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s, color 0.2s;
-  }
-  .toggle:hover { background: #BEE6CF; box-shadow: var(--toggle-hover-shadow); }
-  .toggle:active { background: #A9DCBF; }
-
-  /* ---------- 独立模块：上海房产AI观（红色语义） ---------- */
-  .ai-card { margin-bottom: 30px; }
-  .ai-card:hover, .ai-card[open] { border-color: var(--ai-red-line); }
-  .ai-card summary { gap: 12px; flex-wrap: wrap; }
-  .ai-card .ai-title { font-size: 16px; font-weight: 700; letter-spacing: 0.02em; color: var(--ai-red-deep); }
-  .ai-card .ai-sub { font-size: 12px; color: var(--ink-3); letter-spacing: 0.04em; }
-  .ai-card summary .arrow { color: var(--ai-red-deep); border-color: transparent; background: var(--ai-red-soft); }
-  .ai-card summary:hover .arrow { border-color: transparent; background: #F6CFCC; box-shadow: 0 0 0 4px rgba(179, 38, 30, 0.10); }
-  .ai-card[open] summary .arrow { background: var(--ai-red-soft); border-color: transparent; }
-  .ai-card .ai-inner { padding: 0 20px 18px; }
-  .ai-card .ai-desc { margin: 0 0 16px; font-size: 12.5px; color: var(--ink-2); line-height: 1.8; }
-  .ai-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .ai-slot {
-    border: 1px solid var(--ai-red-line);
-    background: var(--md-surface-container);
-    border-radius: 16px;
-    padding: 13px 14px;
-  }
-  .ai-slot .ai-name {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 13px; font-weight: 700; color: var(--ai-red-deep);
-  }
-  .ai-slot .ai-name .ai-badge {
-    width: 18px; height: 18px; border-radius: 6px;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 800; color: #fff; flex: none; line-height: 1;
-  }
-  .ai-badge--doubao { background: #F04438; }
-  .ai-badge--deepseek { background: #3B5BFD; }
-  .ai-badge--hunyuan { background: #0052D9; }
-  .ai-badge--gemini { background: #4796E3; }
-  .ai-badge--chatgpt { background: #10A37F; }
-  .ai-badge--grok { background: #1F2328; }
-  .ai-slot .ai-body { margin-top: 9px; font-size: 12.5px; color: var(--ink-2); line-height: 1.8; }
-  .ai-slot .ai-meta { margin-top: 9px; font-size: 11px; color: var(--ink-4); letter-spacing: 0.02em; }
-
-  /* ---------- 竖向流程轴 ---------- */
-  .flow { position: relative; padding-left: 68px; padding-bottom: 10px; }
-  .flow::before {
-    content: "";
-    position: absolute;
-    left: 22px; top: 8px; bottom: 20px;
-    width: 2px; border-radius: 2px;
-    background: var(--trunk);
-  }
-
-  .step { position: relative; padding-bottom: 26px; }
-  .step:last-child { padding-bottom: 0; }
-
-  .step .num {
-    position: absolute;
-    left: -68px; top: 6px;
-    width: 46px; height: 46px;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 700;
-    color: var(--md-on-primary);
-    background: linear-gradient(140deg, var(--num-1), var(--num-2));
-    box-shadow: 0 0 0 5px var(--ring), var(--num-shadow);
-    z-index: 2;
-  }
-  .step:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: -50px; top: 62px;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 8px solid var(--arrow);
-  }
-
-  .step .body { position: relative; }
-  .step .body::before {
-    content: "";
-    position: absolute;
-    left: -22px; top: 28px;
-    width: 22px; height: 1px;
-    background: var(--branch);
-  }
-
-  /* ---------- 可点开的卡片（MD3 surface card） ---------- */
-  details.card {
-    background: var(--card);
-    border: 1.25px solid rgba(26, 28, 26, 0.16);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: var(--shadow-card);
-    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s;
-  }
-  details.card:hover {
-    border-color: rgba(22, 121, 81, 0.35);
-    box-shadow: var(--shadow-card-hover);
-    transform: translateY(-2px);
-  }
-  details.card[open] {
-    border-color: rgba(22, 121, 81, 0.4);
-    background: var(--card-open);
-    box-shadow: var(--shadow-card-open);
-  }
-  summary {
-    list-style: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 17px 20px;
-    font-size: 15.5px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    color: var(--ink);
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary .arrow {
-    margin-left: auto;
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    border: 1px solid transparent;
-    color: var(--md-primary);
-    background: var(--md-primary-container);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0; line-height: 1;
-    flex: 0 0 auto;
-    transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
-  }
-  summary .arrow::before {
-    content: "";
-    width: 9px; height: 9px;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg) translateY(-2px);
-    margin-top: -2px;
-  }
-  summary:hover .arrow {
-    background: #BEE6CF;
-    box-shadow: 0 0 0 4px rgba(22, 121, 81, 0.10);
-  }
-  details[open] summary .arrow {
-    transform: rotate(180deg);
-    background: var(--md-primary-container);
-  }
-
-  /* ---------- 第 02 步「选房」琥珀强调（MD tonal） ---------- */
-  .step--gold .num {
-    color: var(--md-amber);
-    background: linear-gradient(140deg, var(--md-amber-container), #F2CE62);
-    box-shadow: 0 0 0 5px var(--ring), 0 1px 2px rgba(28, 27, 31, 0.18), 0 2px 6px 2px rgba(28, 27, 31, 0.10);
-  }
-  .step--gold .body::before { background: rgba(122, 89, 0, 0.4); }
-  .step--gold:not(:last-child)::after { border-top-color: rgba(122, 89, 0, 0.7); }
-
-  .card--gold {
-    border-color: rgba(122, 89, 0, 0.36);
-    box-shadow: var(--shadow-card);
-  }
-  .card--gold:hover {
-    border-color: rgba(122, 89, 0, 0.45);
-    box-shadow: var(--shadow-card-hover);
-  }
-  .card--gold[open] {
-    border-color: rgba(122, 89, 0, 0.4);
-    box-shadow: var(--shadow-card-open);
-  }
-  .card--gold summary { color: var(--ink); }
-  .card--gold summary .arrow {
-    color: var(--md-amber);
-    background: var(--md-amber-container);
-  }
-  .card--gold summary:hover .arrow {
-    background: #F6D57A;
-    box-shadow: 0 0 0 4px rgba(122, 89, 0, 0.10);
-  }
-  .card--gold[open] summary .arrow {
-    background: var(--md-amber-container);
-  }
-
-  .kps { padding: 2px 20px 18px 20px; }
-  .kps li {
-    list-style: none;
-    position: relative;
-    padding-left: 15px;
-    font-size: 13.5px;
-    color: var(--ink-2);
-    line-height: 1.9;
-  }
-  .kps li + li { margin-top: 2px; }
-  .kps li::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 12px;
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--dot);
-  }
-  .kps li b, .kps li strong { color: var(--ink); font-weight: 600; }
-  .kps .warn, .warn {
-    margin: 12px 20px 18px;
-    padding: 12px 14px;
-    border-left: 3px solid var(--warn-line);
-    background: var(--warn-bg);
-    border-radius: 0 12px 12px 0;
-    font-size: 12.5px; color: var(--warn-ink); line-height: 1.8;
-  }
-
-  /* ---------- 限购速查表 ---------- */
-  .lead { margin: 0 20px 14px; font-size: 13px; color: var(--ink-2); line-height: 1.9; }
-  .lead strong { color: var(--ink); }
-  .tbl-wrap {
-    margin: 0 20px 14px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--md-surface);
-  }
-  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .tbl thead th {
-    text-align: left;
-    padding: 9px 10px;
-    background: var(--md-primary-container);
-    color: var(--md-on-primary-container);
-    font-weight: 600; letter-spacing: 0.02em;
-    border-bottom: 1px solid var(--line);
-  }
-  .tbl thead th i {
-    display: block; font-style: normal;
-    font-size: 10.5px; font-weight: 400;
-    color: var(--ink-3); margin-top: 2px; letter-spacing: 0; line-height: 1.5;
-  }
-  .tbl td, .tbl tbody th {
-    padding: 9px 10px;
-    border-top: 1px solid var(--line);
-    color: var(--ink-2);
-    vertical-align: top;
-    line-height: 1.65;
-    font-weight: 400;
-    text-align: left;
-  }
-  .tbl tbody th {
-    position: sticky; left: 0; z-index: 1;
-    background: var(--md-surface);
-    border-right: 1px solid var(--line);
-    color: var(--ink);
-    font-weight: 600;
-    white-space: normal;
-    min-width: 118px;
-  }
-  .tbl td b { color: var(--md-primary); font-weight: 700; font-size: 13px; white-space: nowrap; }
-  .tbl td i, .tbl tbody th i {
-    display: block; font-style: normal;
-    font-size: 11px; color: var(--ink-3);
-    margin-top: 2px; font-weight: 400;
-    white-space: normal;
-  }
-  .tbl td.mute { color: var(--ink-3); }
-  .notes { margin: 0 20px 4px; padding-top: 12px; border-top: 1px dashed var(--line); }
-  .notes li {
-    list-style: none; position: relative;
-    padding-left: 15px;
-    font-size: 12.5px; color: var(--ink-2); line-height: 1.85;
-  }
-  .notes li + li { margin-top: 4px; }
-  .notes li::before {
-    content: ""; position: absolute; left: 0; top: 11px;
-    width: 5px; height: 5px; border-radius: 50%;
-    background: var(--dot);
-  }
-  .notes li b, .notes li strong { color: var(--ink); font-weight: 600; }
-  .src { margin: 12px 20px 18px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
-
-  /* ---------- 选房 · 沿线参考 ---------- */
-  .ref-block { margin: 2px 20px 16px; }
-  .ref-title { font-size: 13px; font-weight: 700; color: var(--md-primary); margin: 16px 0 9px; letter-spacing: 0.02em; }
-  .ref-title:first-child { margin-top: 0; }
-  .line-list { display: flex; flex-direction: column; gap: 10px; }
-  .line-item { border: 1px solid var(--tool-line); background: var(--tool-bg); border-radius: 16px; padding: 11px 13px; }
-  .line-name { font-size: 13px; font-weight: 700; color: var(--ink); }
-  .line-name .line-no {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 32px; height: 20px; padding: 0 8px; border-radius: 7px;
-    background: var(--soft); color: var(--md-on-primary-container); font-size: 12px; margin-right: 7px;
-  }
-  .line-desc { margin-top: 4px; font-size: 12px; color: var(--ink-2); line-height: 1.8; }
-  .tag {
-    display: inline-block; padding: 2px 10px; border-radius: 999px;
-    background: var(--chip-bg); border: 1px solid transparent;
-    color: var(--md-on-primary-container); font-size: 11px; margin: 2px 4px 2px 0;
-  }
-  .tag b { color: var(--md-primary); font-weight: 600; }
-  .area-sub { margin: 12px 0 6px; font-size: 12px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em; }
-
-  /* ---------- 特别注意事项 ---------- */
-  .notebox {
-    margin: 14px 20px 18px;
-    padding: 13px 15px 14px;
-    border: 1px solid var(--tool-line);
-    background: var(--tool-bg);
-    border-radius: 16px;
-  }
-  .notebox-title {
-    margin: 0 0 8px;
-    font-size: 12.5px; font-weight: 700;
-    color: var(--md-primary); letter-spacing: 0.02em;
-  }
-  .notebox .notes { margin: 0; padding-top: 0; border-top: 0; }
-  .guide-steps { margin: 0; padding: 0; list-style: none; counter-reset: g; }
-  .guide-steps li {
-    position: relative; padding-left: 26px; margin-top: 8px;
-    font-size: 12.5px; color: var(--ink-2); line-height: 1.85;
-    counter-increment: g;
-  }
-  .guide-steps li::before {
-    content: counter(g);
-    position: absolute; left: 0; top: 3px;
-    width: 18px; height: 18px; border-radius: 6px;
-    background: var(--soft); color: var(--md-on-primary-container);
-    font-size: 11px; font-weight: 700;
-    display: inline-flex; align-items: center; justify-content: center;
-  }
-  .guide-steps li b, .guide-steps li strong { color: var(--ink); font-weight: 600; }
-  .guide-note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.85; }
-
-  /* ---------- 交割工具包 ---------- */
-  .tool {
-    margin: 0 20px 18px;
-    padding: 15px 15px 14px;
-    border: 1px solid var(--tool-line);
-    background: var(--tool-bg);
-    border-radius: 16px;
-  }
-  .dl {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 18px;
-    border-radius: 20px;
-    border: 1px solid var(--md-primary);
-    background: transparent;
-    color: var(--md-primary);
-    font-size: 13.5px; font-weight: 500; letter-spacing: 0.02em;
-    text-decoration: none;
-    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-  }
-  .dl:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
-  .dl + .dl { margin-left: 10px; }
-  .tool + .tool { margin-top: 12px; }
-  .tool-tips { margin-top: 11px; }
-  .tool-tips li {
-    list-style: none; position: relative;
-    padding-left: 14px;
-    font-size: 12.5px; color: var(--ink-2); line-height: 1.85;
-  }
-  .tool-tips li::before {
-    content: ""; position: absolute; left: 0; top: 11px;
-    width: 5px; height: 5px; border-radius: 50%;
-    background: var(--dot);
-  }
-  .tool-tips li b, .tool-tips li strong { color: var(--ink); font-weight: 600; }
-  .tool-note { margin-top: 8px; font-size: 11.5px; color: var(--ink-3); line-height: 1.7; }
-
-  /* ---------- 贷款计算器（红色语义） ---------- */
-  .tool.calc { background: var(--ai-red-soft); border-color: var(--ai-red-line); }
-  .calc-title { color: var(--ai-red-deep); }
-  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
-  .calc-field { display: flex; flex-direction: column; gap: 5px; }
-  .calc-field span { font-size: 11.5px; color: var(--ink-3); letter-spacing: 0.02em; }
-  .calc-field input, .calc-field select {
-    width: 100%; padding: 9px 10px; border-radius: 12px;
-    border: 1px solid var(--md-outline-variant); background: var(--md-surface);
-    color: var(--ink); font-size: 13px; font-family: inherit;
-  }
-  .calc-field select { appearance: none; -webkit-appearance: none; }
-  .calc-field input:focus, .calc-field select:focus { outline: none; border-color: var(--md-primary); box-shadow: 0 0 0 1px var(--md-primary); }
-  .calc-out { margin-top: 13px; display: flex; flex-direction: column; gap: 9px; }
-  .calc-main {
-    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
-    padding: 12px 13px; border-radius: 12px;
-    background: var(--md-error-container); border: 1px solid var(--ai-red-line);
-  }
-  .calc-main .cm-label { font-size: 12px; color: var(--ink-2); }
-  .calc-main .cm-value { font-size: 21px; font-weight: 700; color: var(--ai-red-deep); letter-spacing: 0.01em; }
-  .calc-main .cm-value small { font-size: 12px; font-weight: 400; color: var(--ink-3); margin-left: 3px; }
-  .calc-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
-  .calc-row { display: flex; flex-direction: column; gap: 2px; }
-  .calc-row .cr-label { font-size: 11.5px; color: var(--ink-3); }
-  .calc-row .cr-value { font-size: 14px; color: var(--ink); font-weight: 600; }
-  .calc-warn {
-    padding: 9px 12px; border-radius: 0 12px 12px 0;
-    border-left: 3px solid var(--warn-line); background: var(--warn-bg);
-    color: var(--warn-ink); font-size: 12px; line-height: 1.8;
-  }
-  .calc-err { color: var(--md-error); font-size: 12px; }
-
-  /* ---------- 流程分组标题（买卖 / 租房） ---------- */
-  .group-head { margin: 36px 0 18px; padding-left: 0; }
-  .group-head .gh-title {
-    font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: 0.02em;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .group-head .gh-title::before {
-    content: ""; width: 5px; height: 18px; border-radius: 3px;
-    background: var(--md-primary); display: inline-block;
-  }
-  .group-head .gh-sub { margin: 5px 0 0 15px; font-size: 12.5px; color: var(--ink-3); line-height: 1.7; }
-  .group-head .gh-tools { display: flex; justify-content: flex-end; margin-top: 10px; }
-  .flow + .group-head { margin-top: 10px; }
-
-  /* ---------- 末尾公共资料组（跨业务工具卡，不带流程轴） ---------- */
-  .tools { display: flex; flex-direction: column; gap: 18px; }
-
-  /* ---------- 名片 ---------- */
-  .bizcard { margin-top: 52px; text-align: center; }
-  .frame {
-    display: block;
-    max-width: 420px;
-    margin-left: auto;
-    margin-right: auto;
-    border-radius: 22px;
-    overflow: hidden;
-    background: #fff;
-    border: 1px solid rgba(28, 27, 31, 0.08);
-    box-shadow:
-      0 2px 4px rgba(28, 27, 31, 0.10),
-      0 10px 20px -4px rgba(28, 27, 31, 0.16),
-      0 24px 48px -12px rgba(22, 121, 81, 0.18);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-  .frame:hover {
-    transform: translateY(-5px);
-    box-shadow:
-      0 3px 6px rgba(28, 27, 31, 0.12),
-      0 16px 28px -6px rgba(28, 27, 31, 0.20),
-      0 32px 60px -14px rgba(22, 121, 81, 0.26);
-  }
-  .frame img { display: block; width: 100%; height: auto; }
-  .hint { margin-top: 18px; font-size: 13px; color: var(--ink-3); letter-spacing: 0.04em; }
-  .hint b { color: var(--md-primary); font-weight: 600; }
-
-  footer { padding: 30px 0 40px; text-align: center; font-size: 12px; color: var(--ink-4); }
-
-  /* ---------- 回到顶部（MD FAB） ---------- */
-  #toTop {
-    position: fixed; right: 24px; bottom: 28px; z-index: 60;
-    width: 46px; height: 46px; border-radius: 16px;
-    border: none; cursor: pointer;
-    background: var(--md-primary);
-    color: var(--md-on-primary); display: flex; align-items: center; justify-content: center;
-    box-shadow: var(--btn-shadow);
-    opacity: 0; transform: translateY(12px); pointer-events: none;
-    transition: opacity .25s ease, transform .25s ease, box-shadow .25s ease;
-  }
-  #toTop.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
-  #toTop:hover { transform: translateY(-2px); box-shadow: var(--btn-shadow-hover); }
-  #toTop svg { width: 20px; height: 20px; }
-
-  /* MD 波纹状态层 */
-  .ripple-host { position: relative; overflow: hidden; }
-  .ripple {
-    position: absolute; border-radius: 50%;
-    background: currentColor; opacity: 0.12;
-    transform: scale(0); pointer-events: none;
-    animation: md-ripple 0.5s ease-out forwards;
-  }
-  @keyframes md-ripple {
-    to { transform: scale(2.6); opacity: 0; }
-  }
-
-  @media (max-width: 560px) {
-    #toTop { right: 18px; bottom: 22px; width: 42px; height: 42px; border-radius: 14px; }
-    .ai-grid { grid-template-columns: 1fr; }
-    .head { padding: 44px 0 32px; }
-    .theme-toggle { top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 12px; }
-    .flow { padding-left: 56px; }
-    .flow::before { left: 17px; }
-    .step .num { left: -56px; top: 4px; width: 36px; height: 36px; font-size: 12px; box-shadow: 0 0 0 4px var(--ring), var(--num-shadow-sm); }
-    .step--gold .num { box-shadow: 0 0 0 4px var(--ring), 0 1px 2px rgba(28, 27, 31, 0.16); }
-    .step:not(:last-child)::after { left: -42px; top: 52px; border-left-width: 4px; border-right-width: 4px; border-top-width: 7px; }
-    .step .body::before { left: -20px; width: 20px; top: 22px; }
-    summary { padding: 15px 15px; font-size: 15px; }
-    .lead { margin: 0 15px 12px; }
-    .tbl-wrap { margin: 0 15px 12px; overflow: visible; border: 0; background: none; border-radius: 0; }
-    .tbl, .tbl tbody, .tbl tr, .tbl tbody th, .tbl td { display: block; width: auto; }
-    .tbl thead { display: none; }
-    .tbl tr {
-      border: 1px solid var(--line); border-radius: 12px;
-      background: var(--md-surface);
-      padding: 10px 12px 4px; margin-bottom: 8px;
-    }
-    .tbl tbody th {
-      position: static; border: 0; border-right: 0; background: none;
-      padding: 0 0 4px; font-size: 13px;
-    }
-    .tbl td { border: 0; border-top: 1px dashed rgba(28, 27, 31, 0.12); padding: 5px 0; font-size: 12px; }
-    .tbl tr > td:first-of-type { border-top: 0; }
-    .tbl td::before {
-      content: attr(data-l); display: inline-block;
-      width: 62px; white-space: nowrap;
-      color: var(--ink-3); font-size: 11px;
-    }
-    .tbl td b { font-size: 12.5px; }
-    .tbl td i { display: inline; margin-top: 0; margin-left: 4px; font-size: 11px; }
-    .notes { margin: 0 15px 4px; }
-    .src { margin: 10px 15px 15px; }
-    .notebox { margin: 12px 15px 15px; padding: 12px 13px 13px; }
-    .kps { padding: 0 15px 15px 15px; }
-    .kps li { font-size: 13px; }
-    .tool { margin: 0 15px 15px; padding: 13px 13px 12px; }
-    .tool-tips li { font-size: 12px; }
-    .calc-grid, .calc-sub { grid-template-columns: 1fr; }
-    .step { padding-bottom: 20px; }
-  }
-
-  /* 打印时转成白底黑字，省墨也更清楚 */
-  @media print {
-    :root {
-      --bg: #fff; --card: #fff; --card-open: #fff;
-      --ink: #111; --ink-2: #333; --ink-3: #555; --ink-4: #666;
-      --line: #ddd;
-    }
-    html, body { background: #fff; color: #111; }
-    details.card { border-color: #ddd; background: #fff; box-shadow: none; }
-    .kps li { color: #333; }
-    .head h1 { color: #111; }
-    summary, .toggle, .dl, .tip-link a { color: #111 !important; }
-    .dl { background: #fff; border-color: #999; }
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -841,18 +94,19 @@
   </button>
   <h1>静安的阿朝爱找房</h1>
   <div class="divider"></div>
-  <p class="subtitle"><span class="dot"></span>实话实说房［新房（新房不收中介费）、二手房、租赁、装修、房产解抵押垫资］</p>
+  <p class="subtitle"><span class="dot" aria-hidden="true"></span>实话实说房［新房（新房不收中介费）、二手房、租赁、装修、房产解抵押垫资］</p>
   <p class="tip">新房 / 二手房买卖 · 租房全流程 · 点开每一步看知识点</p>
   <p class="tip-extra">本站属于静态站点，信息具有时效性；如发现有落后最新事实的地方，可随时联系本站底部所贴名片作者，提醒作者更新。</p>
+  <p class="updated">最后更新：2026-12-31 · 政策与价格有时效性，以官方最新口径为准</p>
 </header>
 
 <main class="shell">
 
-  <details class="card ai-card">
+  <details class="card ai-card" id="ai">
     <summary>
-      <span class="ai-title">上海房产AI观</span>
+      <h2 class="ai-title">上海房产AI观</h2>
       <span class="ai-sub">各大 AI · 本月楼市走势观点</span>
-      <span class="arrow"></span>
+      <span class="arrow" aria-hidden="true"></span>
     </summary>
     <div class="ai-inner">
       <p class="ai-desc">汇总主流 AI 对上海二手房与楼市本月走势的预测和判断，每月更新；AI 观点仅供参考，不构成买卖建议。</p>
@@ -891,12 +145,14 @@
     </div>
   </details>
 
+  <section class="flow-group" id="buy-flow" aria-labelledby="buy-title">
   <div class="group-head">
-    <div class="gh-title">买卖流程</div>
+    <h2 class="gh-title" id="buy-title">买卖流程</h2>
     <p class="gh-sub">购房资格 → 选房 → 签定金合同 → 签正式买卖合同 → 办贷款 → 缴税过户 → 迁户口 → 物业交割 → 房产税缴纳。新房、二手房买卖适用，先核资格、再定房，款项与条款落纸面。</p>
-    <div class="gh-tools">
-      <button class="toggle" id="toggleAll" type="button">全部展开</button>
-    </div>
+  </div>
+
+  <div class="flow-toolbar">
+    <button class="toggle" id="toggleAll" type="button" aria-controls="flow">全部展开</button>
   </div>
 
   <div class="flow" id="flow">
@@ -904,8 +160,8 @@
     <div class="step">
       <div class="num">P1</div>
       <div class="body">
-        <details class="card">
-          <summary>购房资质确认<span class="arrow">▾</span></summary>
+        <details class="card" id="buy-1">
+          <summary><h2>购房资质确认</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <div class="notebox">
             <p class="notebox-title">线上先验资格 · 购房条件码（俗称「购房绿码」）</p>
             <p class="guide-note">下定、签合同之前，可先在「随申办」或「一网通办」上自助核验购房资格。这套「购房条件码」由市房管部门依托政务数据自动比对身份、户籍、婚姻、子女、社保、房产等信息，线上与线下交易窗口执行同一套限购政策；提交后一般 30 分钟内出结果，不用先跑交易中心。</p>
@@ -920,7 +176,7 @@
               <li><strong>黄码</strong>：待核验，数据或材料不全；按提示在核验界面上传材料原件照片即可线上复核，不必再跑交易中心。</li>
               <li><strong>结果判定不符合</strong>：即不具备当前限购条件，可先对照下方限购口径，核对户籍、社保、名下房产等情况。</li>
             </ul>
-            <p class="tip-link">👉 <a href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/408a8ae0-76c1-47ec-8b90-c9b5c6d8b977" target="_blank" rel="noopener">一网通办 · 购房条件自助查验（官方事项页）</a></p>
+            <p class="tip-link">👉 <a href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/408a8ae0-76c1-47ec-8b90-c9b5c6d8b977" target="_blank" rel="noopener">一网通办 · 购房条件自助查验（官方事项页）<span class="sr-only">（新窗口打开）</span></a></p>
             <p class="guide-note">业务咨询：<strong>962269</strong>；也可前往拟购房屋所在区房地产交易中心窗口咨询。本教程依据一网通办事项页及 2026 年 11 月各区房管部门公开指南整理，具体以系统当时核验结果与窗口审核为准。</p>
           </div>
 
@@ -930,100 +186,100 @@
             <table class="tbl">
               <thead>
                 <tr>
-                  <th>购房群体</th>
-                  <th>住宅 · 外环内</th>
-                  <th>住宅 · 外环外</th>
-                  <th>商住<i>公寓式办公 / 公寓式酒店</i></th>
-                  <th>使用权房<i>公有住房承租权</i></th>
+                  <th scope="col">购房群体</th>
+                  <th scope="col">住宅 · 外环内</th>
+                  <th scope="col">住宅 · 外环外</th>
+                  <th scope="col">商住<i>公寓式办公 / 公寓式酒店</i></th>
+                  <th scope="col">使用权房<i>公有住房承租权</i></th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th>本市户籍家庭 / 沪籍成年单身</th>
+                  <th scope="row">本市户籍家庭 / 沪籍成年单身</th>
                   <td data-l="外环内"><b>2 套</b></td>
                   <td data-l="外环外"><b>不限</b></td>
                   <td data-l="商住">不限购<i>不占住宅套数</i></td>
                   <td data-l="使用权房">可买<i>家庭已有 2 户（套）及以上不行</i></td>
                 </tr>
                 <tr>
-                  <th>沪籍·多子女家庭<i>二孩及以上，至少 1 名未成年</i></th>
+                  <th scope="row">沪籍·多子女家庭<i>二孩及以上，至少 1 名未成年</i></th>
                   <td data-l="外环内"><b>3 套</b></td>
                   <td data-l="外环外"><b>不限</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房">可买</td>
                 </tr>
                 <tr>
-                  <th>非沪籍·社保或个税满 1 年</th>
+                  <th scope="row">非沪籍·社保或个税满 1 年</th>
                   <td data-l="外环内"><b>1 套</b></td>
                   <td data-l="外环外"><b>不限</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房" class="mute">不可<i>只限本市户籍</i></td>
                 </tr>
                 <tr>
-                  <th>非沪籍·满 3 年</th>
+                  <th scope="row">非沪籍·满 3 年</th>
                   <td data-l="外环内"><b>2 套</b></td>
                   <td data-l="外环外"><b>不限</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
-                  <th>非沪籍·持居住证满 5 年<i>无需社保</i></th>
+                  <th scope="row">非沪籍·持居住证满 5 年<i>无需社保</i></th>
                   <td data-l="外环内"><b>1 套</b></td>
                   <td data-l="外环外"><b>1 套</b><i>外环外也计入</i></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
-                  <th>非沪籍·居住证积分达标 + 满 3 年</th>
+                  <th scope="row">非沪籍·居住证积分达标 + 满 3 年</th>
                   <td data-l="外环内"><b>2 套</b><i>按沪籍执行</i></td>
                   <td data-l="外环外"><b>不限</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
-                  <th>非沪籍·多子女家庭<i>满 1 年 / 满 3 年</i></th>
+                  <th scope="row">非沪籍·多子女家庭<i>满 1 年 / 满 3 年</i></th>
                   <td data-l="外环内"><b>2 套 / 3 套</b></td>
                   <td data-l="外环外"><b>不限</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
-                  <th>境外个人<i>外国人、港澳台、华侨</i></th>
+                  <th scope="row">境外个人<i>外国人、港澳台、华侨</i></th>
                   <td data-l="外环内"><b>1 套</b><i>全市，外环外也计入</i></td>
                   <td data-l="外环外"><b>计入</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
-                  <th>境内企业<i>含一手、二手住宅</i></th>
+                  <th scope="row">境内企业<i>含一手、二手住宅</i></th>
                   <td data-l="外环内"><b>原则 1 套</b><i>设立满 5 年 + 本市累计纳税 100 万 + 10 名职工</i></td>
                   <td data-l="外环外"><b>同左</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房" class="mute">不可<i>政府指定企业除外</i></td>
                 </tr>
                 <tr>
-                  <th>原籍上海的现役军人</th>
+                  <th scope="row">原籍上海的现役军人</th>
                   <td data-l="外环内"><b>2 套</b><i>按沪籍家庭执行</i></td>
                   <td data-l="外环外"><b>不限</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房">视户籍情况</td>
                 </tr>
                 <tr>
-                  <th>驻沪部队·外省市籍现役军人<i>军官 / 士官</i></th>
+                  <th scope="row">驻沪部队·外省市籍现役军人<i>军官 / 士官</i></th>
                   <td data-l="外环内"><b>1 套</b><i>免社保、个税证明</i></td>
                   <td data-l="外环外"><b>不限</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
-                  <th>在站博士后 / 学生集体户博士生<i>户口段“100”的博士后、本市学生集体户口博士研究生</i></th>
+                  <th scope="row">在站博士后 / 学生集体户博士生<i>户口段“100”的博士后、本市学生集体户口博士研究生</i></th>
                   <td data-l="外环内"><b>1 套</b><i>免社保、个税证明</i></td>
                   <td data-l="外环外"><b>不限</b></td>
                   <td data-l="商住">不限购</td>
                   <td data-l="使用权房" class="mute">不可</td>
                 </tr>
                 <tr>
-                  <th>外地户籍本科 / 硕士在读<i>学生集体户口</i></th>
+                  <th scope="row">外地户籍本科 / 硕士在读<i>学生集体户口</i></th>
                   <td data-l="外环内" class="mute">不可买</td>
                   <td data-l="外环外" class="mute">不可买</td>
                   <td data-l="商住">不限购</td>
@@ -1071,8 +327,8 @@
     <div class="step step--gold">
       <div class="num">P2</div>
       <div class="body">
-        <details class="card card--gold">
-          <summary>选房<span class="arrow">▾</span></summary>
+        <details class="card card--gold" id="buy-2">
+          <summary><h2>选房</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <ul class="kps">
             <li><strong>先核验产权人是否在世、产权是否清晰</strong>：看房第一步就核对不动产权证上的产权人，确认现产权人均在世。若原产权人已去世、还没办完继承手续（继承公证或不动产登记中心非公证继承）、办不出新的不动产权证，那么在继承更名完成之前，这套房<strong>无法过户交易</strong>，不能签约、也不能网签。<strong>这条买方、卖方（房东）都要看</strong>：房东卖房前要先把继承更名等手续办完再挂牌；买方遇到产权人已故、产证未换新的房源，先不要付定金。</li>
             <li>预算要拆成<strong>首付 + 税费 + 中介费 + 装修</strong>，别把钱全压在首付上。</li>
@@ -1096,65 +352,65 @@
             <div class="tbl-wrap">
               <table class="tbl">
                 <thead>
-                  <tr><th>行政区</th><th>一梯队（民间）</th><th>二梯队（民间）</th><th>三梯队（民间）</th></tr>
+                  <tr><th scope="col">行政区</th><th scope="col">一梯队（民间）</th><th scope="col">二梯队（民间）</th><th scope="col">三梯队（民间）</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th>静安<br><i>含原闸北</i></th>
+                    <th scope="row">静安<br><i>含原闸北</i></th>
                     <td data-l="一梯队"><span class="tag">静教院附校</span><span class="tag">一师附小</span><span class="tag">静安一中心</span><span class="tag">闸北实验小学</span></td>
                     <td data-l="二梯队"><span class="tag">万航渡路小学</span><span class="tag">静安三中心</span><span class="tag">上外静小</span><span class="tag">大宁国际小学</span><span class="tag">闸北一中心</span><span class="tag">闸北二中心</span><span class="tag">闸北三中心</span><span class="tag">威海路三小</span><span class="tag">扬波外国语</span></td>
                     <td data-l="三梯队"><span class="tag">静安实验</span><span class="tag">彭浦新村一小</span><span class="tag">陈鹤琴小学</span><span class="tag">市西小学</span><span class="tag">西康路三小</span><span class="tag">静安二中心</span><span class="tag">中山北路小学</span><span class="tag">田家炳小学</span></td>
                   </tr>
                   <tr>
-                    <th>徐汇</th>
+                    <th scope="row">徐汇</th>
                     <td data-l="一梯队"><span class="tag">汇师小学</span><span class="tag">建襄小学</span><span class="tag">高安路一小</span><span class="tag">向阳小学</span><span class="tag">世外(民)</span><span class="tag">盛大花园(民)</span></td>
                     <td data-l="二梯队"><span class="tag">徐汇一中心</span><span class="tag">交大附小</span><span class="tag">上师大一附小</span><span class="tag">东安路二小</span><span class="tag">园南小学</span><span class="tag">田林三小</span><span class="tag">田林四小</span><span class="tag">求知小学</span><span class="tag">上海小学</span><span class="tag">师三实验</span></td>
                     <td data-l="三梯队"><span class="tag">徐汇实验小学</span><span class="tag">康宁科技实小</span><span class="tag">上实附小</span><span class="tag">华理附小</span><span class="tag">徐教院附小</span><span class="tag">启新小学</span></td>
                   </tr>
                   <tr>
-                    <th>黄浦</th>
+                    <th scope="row">黄浦</th>
                     <td data-l="一梯队"><span class="tag">上海市实验小学</span><span class="tag">上外黄浦外国语</span><span class="tag">蓬莱路二小</span><span class="tag">卢湾二中心</span><span class="tag">曹光彪小学</span></td>
                     <td data-l="二梯队"><span class="tag">黄浦一中心</span><span class="tag">卢湾一中心</span><span class="tag">北京东路小学</span><span class="tag">复兴东路三小</span><span class="tag">徽宁路三小</span><span class="tag">师专附小</span><span class="tag">永昌(民)</span></td>
                     <td data-l="三梯队"><span class="tag">七色花小学</span><span class="tag">巨鹿路一小</span><span class="tag">海华小学</span><span class="tag">新凌小学</span><span class="tag">裘锦秋实验</span></td>
                   </tr>
                   <tr>
-                    <th>长宁</th>
+                    <th scope="row">长宁</th>
                     <td data-l="一梯队"><span class="tag">江苏路五小</span><span class="tag">愚园路一小</span><span class="tag">长宁实验小学</span></td>
                     <td data-l="二梯队"><span class="tag">天山一小</span><span class="tag">建青实验</span><span class="tag">绿苑小学</span><span class="tag">幸福小学</span><span class="tag">适存小学</span><span class="tag">包玉刚(民)</span></td>
                     <td data-l="三梯队"><span class="tag">法华镇路三小</span><span class="tag">复旦小学</span><span class="tag">开元小学</span><span class="tag">玉屏南路小学</span><span class="tag">新虹桥小学</span></td>
                   </tr>
                   <tr>
-                    <th>虹口</th>
+                    <th scope="row">虹口</th>
                     <td data-l="一梯队"><span class="tag">上外附小</span><span class="tag">虹口三中心</span></td>
                     <td data-l="二梯队"><span class="tag">广灵路小学</span><span class="tag">虹口四中心</span><span class="tag">虹口二中心</span><span class="tag">上音虹口实小</span></td>
                     <td data-l="三梯队"><span class="tag">四川北路一小</span><span class="tag">中州路一小</span><span class="tag">多伦同心小学</span><span class="tag">广中路小学</span></td>
                   </tr>
                   <tr>
-                    <th>杨浦</th>
+                    <th scope="row">杨浦</th>
                     <td data-l="一梯队"><span class="tag">打虎山路一小</span><span class="tag">二师附小</span><span class="tag">控江二小</span><span class="tag">民办打一外语</span><span class="tag">杨浦双语(民)</span><span class="tag">阳浦小学(民)</span></td>
                     <td data-l="二梯队"><span class="tag">上音实验小学部</span><span class="tag">复旦附小</span><span class="tag">齐齐哈尔路一小</span><span class="tag">水丰路小学</span><span class="tag">复旦科技园实验</span><span class="tag">长阳实验</span></td>
                     <td data-l="三梯队"><span class="tag">平凉路三小</span><span class="tag">许昌路五小</span><span class="tag">中原路小学</span><span class="tag">五角场小学</span><span class="tag">杨教院实小</span></td>
                   </tr>
                   <tr>
-                    <th>普陀</th>
+                    <th scope="row">普陀</th>
                     <td data-l="一梯队"><span class="tag">华师大附小</span><span class="tag">金洲小学(民)</span><span class="tag">培佳双语(民)</span></td>
                     <td data-l="二梯队"><span class="tag">新普陀小学</span><span class="tag">江宁学校</span><span class="tag">中山北路一小</span><span class="tag">洵阳路小学</span></td>
                     <td data-l="三梯队">区内其余普通公办，以当年对口为准</td>
                   </tr>
                   <tr>
-                    <th>浦东</th>
+                    <th scope="row">浦东</th>
                     <td data-l="一梯队"><span class="tag">上实</span><span class="tag">明珠小学</span><span class="tag">福山外国语</span><span class="tag">六师附小</span><span class="tag">平和双语(民)</span><span class="tag">福山正达(民)</span></td>
                     <td data-l="二梯队"><span class="tag">建平实验</span><span class="tag">洋泾-菊园</span><span class="tag">浦东二中心</span><span class="tag">竹园小学</span><span class="tag">海桐小学</span><span class="tag">浦明师范附小</span><span class="tag">进才实验</span><span class="tag">昌邑小学</span><span class="tag">澧溪小学</span></td>
                     <td data-l="三梯队"><span class="tag">张江高科实小</span><span class="tag">浦东南路小学</span><span class="tag">上南二村</span><span class="tag">龚路中心</span><span class="tag">北蔡中心</span><span class="tag">御桥小学</span><span class="tag">莲溪小学</span><span class="tag">惠南小学</span></td>
                   </tr>
                   <tr>
-                    <th>闵行</th>
+                    <th scope="row">闵行</th>
                     <td data-l="一梯队"><span class="tag">七宝明强</span><span class="tag">闵行区实验小学</span><span class="tag">七宝外国语(民)</span></td>
                     <td data-l="二梯队"><span class="tag">莘庄镇小</span><span class="tag">文来实验</span><span class="tag">七宝实验小学</span><span class="tag">协和双语(民)</span><span class="tag">田园外语</span><span class="tag">江川路小学</span><span class="tag">平南小学</span><span class="tag">康城实验</span></td>
                     <td data-l="三梯队"><span class="tag">莘松小学</span><span class="tag">新梅小学</span><span class="tag">龙柏一小</span><span class="tag">华师大紫竹</span><span class="tag">日新实验</span></td>
                   </tr>
                   <tr>
-                    <th>宝山</th>
+                    <th scope="row">宝山</th>
                     <td data-l="一梯队"><span class="tag">宝山实验小学</span><span class="tag">宝山一中心</span></td>
                     <td data-l="二梯队"><span class="tag">华曜宝山实验(民)</span><span class="tag">同洲模范(民)</span><span class="tag">宝山世外(民)</span></td>
                     <td data-l="三梯队">区内其余普通公办，以当年对口为准</td>
@@ -1168,11 +424,11 @@
             <div class="tbl-wrap">
               <table class="tbl">
                 <thead>
-                  <tr><th>常见对口学校</th><th>板块</th><th>代表小区</th><th>类型 / 电梯</th><th>参考单价</th><th>典型总价</th></tr>
+                  <tr><th scope="col">常见对口学校</th><th scope="col">板块</th><th scope="col">代表小区</th><th scope="col">类型 / 电梯</th><th scope="col">参考单价</th><th scope="col">典型总价</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th>静教院附校</th>
+                    <th scope="row">静教院附校</th>
                     <td data-l="板块">静安曹家渡</td>
                     <td data-l="小区">静安晶华园</td>
                     <td data-l="电梯">商品房 · 有电梯</td>
@@ -1180,7 +436,7 @@
                     <td data-l="总价">1 房约 848 万起</td>
                   </tr>
                   <tr>
-                    <th>明珠 A</th>
+                    <th scope="row">明珠 A</th>
                     <td data-l="板块">浦东潍坊</td>
                     <td data-l="小区">潍坊十村</td>
                     <td data-l="电梯">老公房 · 多无电梯</td>
@@ -1188,7 +444,7 @@
                     <td data-l="总价">1 房约 245 万</td>
                   </tr>
                   <tr>
-                    <th>七宝明强</th>
+                    <th scope="row">七宝明强</th>
                     <td data-l="板块">闵行七宝</td>
                     <td data-l="小区">万科城市花园</td>
                     <td data-l="电梯">商品房 · 有电梯</td>
@@ -1196,7 +452,7 @@
                     <td data-l="总价">两房约 458 万</td>
                   </tr>
                   <tr>
-                    <th>上外黄浦 + 大同</th>
+                    <th scope="row">上外黄浦 + 大同</th>
                     <td data-l="板块">黄浦世博滨江</td>
                     <td data-l="小区">金中苑</td>
                     <td data-l="电梯">1997 商品房 · 有电梯</td>
@@ -1204,7 +460,7 @@
                     <td data-l="总价">两房 635–670 万</td>
                   </tr>
                   <tr>
-                    <th>交大附小 + 南模</th>
+                    <th scope="row">交大附小 + 南模</th>
                     <td data-l="板块">徐汇徐家汇</td>
                     <td data-l="小区">凯旋一村、南丹小区</td>
                     <td data-l="电梯">1980s 老公房 · 多无电梯</td>
@@ -1212,7 +468,7 @@
                     <td data-l="总价">一房 333–373 万，两房 468–640 万</td>
                   </tr>
                   <tr>
-                    <th>园南小学 + 园南中学</th>
+                    <th scope="row">园南小学 + 园南中学</th>
                     <td data-l="板块">徐汇长桥</td>
                     <td data-l="小区">园南新村</td>
                     <td data-l="电梯">老公房 · 多无电梯</td>
@@ -1220,7 +476,7 @@
                     <td data-l="总价">两房约 353 万</td>
                   </tr>
                   <tr>
-                    <th>徐教院附小</th>
+                    <th scope="row">徐教院附小</th>
                     <td data-l="板块">徐汇长桥</td>
                     <td data-l="小区">长桥四村</td>
                     <td data-l="电梯">老公房 · 多无电梯</td>
@@ -1228,7 +484,7 @@
                     <td data-l="总价">一房 153–206 万</td>
                   </tr>
                   <tr>
-                    <th>曹杨二中附属(九年一贯)</th>
+                    <th scope="row">曹杨二中附属(九年一贯)</th>
                     <td data-l="板块">普陀曹杨</td>
                     <td data-l="小区">曹杨三村</td>
                     <td data-l="电梯">老公房 · 无电梯</td>
@@ -1236,7 +492,7 @@
                     <td data-l="总价">一房 176–200 万</td>
                   </tr>
                   <tr>
-                    <th>新普陀小学 + 梅陇中学</th>
+                    <th scope="row">新普陀小学 + 梅陇中学</th>
                     <td data-l="板块">普陀曹杨</td>
                     <td data-l="小区">曹杨金杨园</td>
                     <td data-l="电梯">商品房 · 有电梯</td>
@@ -1244,7 +500,7 @@
                     <td data-l="总价">两房 399–420 万</td>
                   </tr>
                   <tr>
-                    <th>华师大四附中(九年一贯)</th>
+                    <th scope="row">华师大四附中(九年一贯)</th>
                     <td data-l="板块">普陀长风</td>
                     <td data-l="小区">中海紫御豪庭</td>
                     <td data-l="电梯">商品房 · 有电梯</td>
@@ -1293,51 +549,51 @@
               <table class="tbl">
                 <thead>
                   <tr>
-                    <th>预算段<i>典型两房 / 三房总价</i></th>
-                    <th>典型板块</th>
-                    <th>参考单价</th>
-                    <th>通勤与环线</th>
+                    <th scope="col">预算段<i>典型两房 / 三房总价</i></th>
+                    <th scope="col">典型板块</th>
+                    <th scope="col">参考单价</th>
+                    <th scope="col">通勤与环线</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th>100–200 万</th>
+                    <th scope="row">100–200 万</th>
                     <td data-l="板块">宝山通河/泗塘、顾村，静安彭浦新村，普陀甘泉宜川小户型</td>
                     <td data-l="单价"><b>2.6–4.0 万</b><i>元/㎡</i></td>
                     <td data-l="通勤">1号线北段、7号线北段、18号线；中环外</td>
                   </tr>
                   <tr>
-                    <th>200–300 万</th>
+                    <th scope="row">200–300 万</th>
                     <td data-l="板块">通河/共康老公房两房、普陀甘泉宜川/真如老公房、1号线南段梅陇/田林/康健老公房</td>
                     <td data-l="单价"><b>3.5–5.0 万</b><i>元/㎡</i></td>
                     <td data-l="通勤">1/7/13号线；中外环</td>
                   </tr>
                   <tr>
-                    <th>300–400 万</th>
+                    <th scope="row">300–400 万</th>
                     <td data-l="板块">普陀真如/真光两房、1号线南段康健/田林/梅陇商品房、宝山共康次新两房</td>
                     <td data-l="单价"><b>4.5–5.5 万</b><i>元/㎡</i></td>
                     <td data-l="通勤">1/11/13/14号线；中外环</td>
                   </tr>
                   <tr>
-                    <th>400–600 万</th>
+                    <th scope="row">400–600 万</th>
                     <td data-l="板块">普陀长征/长风/武宁两房三房、1号线南段龙华/古美两房、大宁边缘</td>
                     <td data-l="单价"><b>5.5–7.0 万</b><i>元/㎡</i></td>
                     <td data-l="通勤">1/13/14/15号线；内环至中环</td>
                   </tr>
                   <tr>
-                    <th>600–1000 万</th>
+                    <th scope="row">600–1000 万</th>
                     <td data-l="板块">静安曹家渡/江宁路/大宁改善两房三房、普陀长寿路/中远两湾城、苏河湾边缘</td>
                     <td data-l="单价"><b>7.0–10 万</b><i>元/㎡</i></td>
                     <td data-l="通勤">2/7/13/14号线；内环内 / 中环</td>
                   </tr>
                   <tr>
-                    <th>1000–1500 万</th>
+                    <th scope="row">1000–1500 万</th>
                     <td data-l="板块">静安南京西路/苏河湾/大宁次新三房、静安寺周边改善</td>
                     <td data-l="单价"><b>10–13 万</b><i>元/㎡</i></td>
                     <td data-l="通勤">2/7/12/13号线；内环核心</td>
                   </tr>
                   <tr>
-                    <th>1500 万以上</th>
+                    <th scope="row">1500 万以上</th>
                     <td data-l="板块">静安寺/南京西路/苏河湾顶豪大平层、稀缺学区房</td>
                     <td data-l="单价"><b>13 万以上</b><i>元/㎡</i></td>
                     <td data-l="通勤">内环核心</td>
@@ -1350,29 +606,29 @@
             <div class="tbl-wrap">
               <table class="tbl">
                 <thead>
-                  <tr><th>线路</th><th>起讫站</th><th>途经行政区</th></tr>
+                  <tr><th scope="col">线路</th><th scope="col">起讫站</th><th scope="col">途经行政区</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th>1号线</th><td data-l="起讫">富锦路 — 莘庄</td><td data-l="途经">宝山 · 静安 · 黄浦 · 徐汇 · 闵行</td></tr>
-                  <tr><th>2号线</th><td data-l="起讫">蟠祥路(国家会计学院) — 浦东1号2号航站楼</td><td data-l="途经">青浦 · 闵行 · 长宁 · 静安 · 黄浦 · 浦东</td></tr>
-                  <tr><th>3号线</th><td data-l="起讫">江杨北路 — 上海南站</td><td data-l="途经">宝山 · 静安 · 虹口 · 普陀 · 长宁 · 徐汇</td></tr>
-                  <tr><th>4号线</th><td data-l="起讫">宜山路（环线）</td><td data-l="途经">徐汇 · 黄浦 · 浦东 · 静安 · 普陀 · 长宁 · 杨浦 · 虹口</td></tr>
-                  <tr><th>5号线</th><td data-l="起讫">莘庄 — 奉贤新城；支线 东川路 — 闵行开发区</td><td data-l="途经">闵行 · 奉贤</td></tr>
-                  <tr><th>6号线</th><td data-l="起讫">港城路 — 东方体育中心</td><td data-l="途经">浦东（东北—西南）</td></tr>
-                  <tr><th>7号线</th><td data-l="起讫">美兰湖 — 花木路</td><td data-l="途经">宝山 · 普陀 · 静安 · 徐汇 · 浦东</td></tr>
-                  <tr><th>8号线</th><td data-l="起讫">市光路 — 沈杜公路</td><td data-l="途经">杨浦 · 虹口 · 静安 · 黄浦 · 浦东 · 闵行</td></tr>
-                  <tr><th>9号线</th><td data-l="起讫">上海松江站 — 曹路</td><td data-l="途经">松江 · 闵行 · 徐汇 · 黄浦 · 浦东</td></tr>
-                  <tr><th>10号线</th><td data-l="起讫">虹桥火车站 — 基隆路；支线 航中路 — 龙溪路</td><td data-l="途经">闵行 · 长宁 · 徐汇 · 黄浦 · 静安 · 虹口 · 杨浦 · 浦东</td></tr>
-                  <tr><th>11号线</th><td data-l="起讫">嘉定北 — 迪士尼；支线 花桥 — 嘉定新城</td><td data-l="途经">嘉定 · 普陀 · 长宁 · 徐汇 · 浦东</td></tr>
-                  <tr><th>12号线</th><td data-l="起讫">七莘路 — 金海路；西延伸 洞泾 — 七莘路</td><td data-l="途经">闵行 · 徐汇 · 黄浦 · 静安 · 虹口 · 杨浦 · 浦东 · 松江</td></tr>
-                  <tr><th>13号线</th><td data-l="起讫">金运路 — 张江路</td><td data-l="途经">嘉定 · 普陀 · 静安 · 黄浦 · 浦东</td></tr>
-                  <tr><th>14号线</th><td data-l="起讫">封浜 — 桂桥路</td><td data-l="途经">嘉定 · 普陀 · 静安 · 黄浦 · 浦东</td></tr>
-                  <tr><th>15号线</th><td data-l="起讫">顾村公园 — 紫竹高新区</td><td data-l="途经">宝山 · 普陀 · 长宁 · 徐汇 · 闵行</td></tr>
-                  <tr><th>16号线</th><td data-l="起讫">龙阳路 — 滴水湖</td><td data-l="途经">浦东（临港方向）</td></tr>
-                  <tr><th>17号线</th><td data-l="起讫">虹桥火车站 — 西岑</td><td data-l="途经">闵行 · 青浦</td></tr>
-                  <tr><th>18号线</th><td data-l="起讫">航头 — 康文路</td><td data-l="途经">浦东 · 杨浦 · 宝山</td></tr>
-                  <tr><th>浦江线</th><td data-l="起讫">沈杜公路 — 汇臻路</td><td data-l="途经">闵行（浦江镇，胶轮接驳）</td></tr>
-                  <tr><th>市域机场线</th><td data-l="起讫">虹桥2号航站楼 — 浦东1号2号航站楼</td><td data-l="途经">闵行 · 长宁 · 浦东</td></tr>
+                  <tr><th scope="row">1号线</th><td data-l="起讫">富锦路 — 莘庄</td><td data-l="途经">宝山 · 静安 · 黄浦 · 徐汇 · 闵行</td></tr>
+                  <tr><th scope="row">2号线</th><td data-l="起讫">蟠祥路(国家会计学院) — 浦东1号2号航站楼</td><td data-l="途经">青浦 · 闵行 · 长宁 · 静安 · 黄浦 · 浦东</td></tr>
+                  <tr><th scope="row">3号线</th><td data-l="起讫">江杨北路 — 上海南站</td><td data-l="途经">宝山 · 静安 · 虹口 · 普陀 · 长宁 · 徐汇</td></tr>
+                  <tr><th scope="row">4号线</th><td data-l="起讫">宜山路（环线）</td><td data-l="途经">徐汇 · 黄浦 · 浦东 · 静安 · 普陀 · 长宁 · 杨浦 · 虹口</td></tr>
+                  <tr><th scope="row">5号线</th><td data-l="起讫">莘庄 — 奉贤新城；支线 东川路 — 闵行开发区</td><td data-l="途经">闵行 · 奉贤</td></tr>
+                  <tr><th scope="row">6号线</th><td data-l="起讫">港城路 — 东方体育中心</td><td data-l="途经">浦东（东北—西南）</td></tr>
+                  <tr><th scope="row">7号线</th><td data-l="起讫">美兰湖 — 花木路</td><td data-l="途经">宝山 · 普陀 · 静安 · 徐汇 · 浦东</td></tr>
+                  <tr><th scope="row">8号线</th><td data-l="起讫">市光路 — 沈杜公路</td><td data-l="途经">杨浦 · 虹口 · 静安 · 黄浦 · 浦东 · 闵行</td></tr>
+                  <tr><th scope="row">9号线</th><td data-l="起讫">上海松江站 — 曹路</td><td data-l="途经">松江 · 闵行 · 徐汇 · 黄浦 · 浦东</td></tr>
+                  <tr><th scope="row">10号线</th><td data-l="起讫">虹桥火车站 — 基隆路；支线 航中路 — 龙溪路</td><td data-l="途经">闵行 · 长宁 · 徐汇 · 黄浦 · 静安 · 虹口 · 杨浦 · 浦东</td></tr>
+                  <tr><th scope="row">11号线</th><td data-l="起讫">嘉定北 — 迪士尼；支线 花桥 — 嘉定新城</td><td data-l="途经">嘉定 · 普陀 · 长宁 · 徐汇 · 浦东</td></tr>
+                  <tr><th scope="row">12号线</th><td data-l="起讫">七莘路 — 金海路；西延伸 洞泾 — 七莘路</td><td data-l="途经">闵行 · 徐汇 · 黄浦 · 静安 · 虹口 · 杨浦 · 浦东 · 松江</td></tr>
+                  <tr><th scope="row">13号线</th><td data-l="起讫">金运路 — 张江路</td><td data-l="途经">嘉定 · 普陀 · 静安 · 黄浦 · 浦东</td></tr>
+                  <tr><th scope="row">14号线</th><td data-l="起讫">封浜 — 桂桥路</td><td data-l="途经">嘉定 · 普陀 · 静安 · 黄浦 · 浦东</td></tr>
+                  <tr><th scope="row">15号线</th><td data-l="起讫">顾村公园 — 紫竹高新区</td><td data-l="途经">宝山 · 普陀 · 长宁 · 徐汇 · 闵行</td></tr>
+                  <tr><th scope="row">16号线</th><td data-l="起讫">龙阳路 — 滴水湖</td><td data-l="途经">浦东（临港方向）</td></tr>
+                  <tr><th scope="row">17号线</th><td data-l="起讫">虹桥火车站 — 西岑</td><td data-l="途经">闵行 · 青浦</td></tr>
+                  <tr><th scope="row">18号线</th><td data-l="起讫">航头 — 康文路</td><td data-l="途经">浦东 · 杨浦 · 宝山</td></tr>
+                  <tr><th scope="row">浦江线</th><td data-l="起讫">沈杜公路 — 汇臻路</td><td data-l="途经">闵行（浦江镇，胶轮接驳）</td></tr>
+                  <tr><th scope="row">市域机场线</th><td data-l="起讫">虹桥2号航站楼 — 浦东1号2号航站楼</td><td data-l="途经">闵行 · 长宁 · 浦东</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1382,41 +638,41 @@
             <div class="tbl-wrap">
               <table class="tbl">
                 <thead>
-                  <tr><th>板块</th><th>参考单价</th><th>公开挂牌代表小区</th><th>典型总价段</th></tr>
+                  <tr><th scope="col">板块</th><th scope="col">参考单价</th><th scope="col">公开挂牌代表小区</th><th scope="col">典型总价段</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th>南京西路 / 静安寺</th>
+                    <th scope="row">南京西路 / 静安寺</th>
                     <td data-l="单价"><b>10 万+</b></td>
                     <td data-l="代表小区"><span class="tag">国际丽都城</span><span class="tag">嘉天汇公寓</span><span class="tag">中粮天悦壹号</span><span class="tag">中凯城市之光</span></td>
                     <td data-l="总价">1000 万以上，顶豪/学区另议</td>
                   </tr>
                   <tr>
-                    <th>苏河湾</th>
+                    <th scope="row">苏河湾</th>
                     <td data-l="单价"><b>11–14 万</b></td>
                     <td data-l="代表小区"><span class="tag">华侨城苏河湾</span><span class="tag">苏河融景</span></td>
                     <td data-l="总价">千万级起</td>
                   </tr>
                   <tr>
-                    <th>曹家渡 / 江宁路</th>
+                    <th scope="row">曹家渡 / 江宁路</th>
                     <td data-l="单价"><b>7.8–10 万</b></td>
                     <td data-l="代表小区"><span class="tag">静安河滨花园</span><span class="tag">三和花园</span><span class="tag">君御豪庭</span><span class="tag">静安晶华园</span></td>
                     <td data-l="总价">600–1000 万</td>
                   </tr>
                   <tr>
-                    <th>大宁</th>
+                    <th scope="row">大宁</th>
                     <td data-l="单价"><b>6.4–9 万</b></td>
                     <td data-l="代表小区"><span class="tag">达安花园</span><span class="tag">新梅共和城</span><span class="tag">静安府东区</span><span class="tag">万科翡翠雅宾利</span></td>
                     <td data-l="总价">600–1200 万</td>
                   </tr>
                   <tr>
-                    <th>不夜城 / 西藏北路</th>
+                    <th scope="row">不夜城 / 西藏北路</th>
                     <td data-l="单价"><b>6.4–9 万</b></td>
                     <td data-l="代表小区"><span class="tag">上海壹街区</span><span class="tag">新湖青蓝国际</span></td>
                     <td data-l="总价">500–900 万</td>
                   </tr>
                   <tr>
-                    <th>彭浦新村 / 永和阳城</th>
+                    <th scope="row">彭浦新村 / 永和阳城</th>
                     <td data-l="单价"><b>&lt;6 万</b></td>
                     <td data-l="代表小区">老公房 / 动迁房集中，以实地楼栋为准</td>
                     <td data-l="总价">200–400 万刚需上车</td>
@@ -1429,41 +685,41 @@
             <div class="tbl-wrap">
               <table class="tbl">
                 <thead>
-                  <tr><th>板块</th><th>参考单价</th><th>公开挂牌代表小区</th><th>典型总价段</th></tr>
+                  <tr><th scope="col">板块</th><th scope="col">参考单价</th><th scope="col">公开挂牌代表小区</th><th scope="col">典型总价段</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th>长寿路 / 武宁 / 中远两湾城</th>
+                    <th scope="row">长寿路 / 武宁 / 中远两湾城</th>
                     <td data-l="单价"><b>5.7–6.6 万</b></td>
                     <td data-l="代表小区"><span class="tag">苏堤春晓名苑</span><span class="tag">秋水云庐</span><span class="tag">绿地世纪城</span></td>
                     <td data-l="总价">400–800 万</td>
                   </tr>
                   <tr>
-                    <th>长风 / 环球港</th>
+                    <th scope="row">长风 / 环球港</th>
                     <td data-l="单价"><b>5.7–6.1 万</b></td>
                     <td data-l="代表小区">以实地楼栋为准</td>
                     <td data-l="总价">400–700 万</td>
                   </tr>
                   <tr>
-                    <th>真如</th>
+                    <th scope="row">真如</th>
                     <td data-l="单价"><b>4.5–7.5 万</b></td>
                     <td data-l="代表小区"><span class="tag">申兴华庭</span><span class="tag">阳光西班牙</span><span class="tag">真如西村</span><span class="tag">上海星港</span></td>
                     <td data-l="总价">250–700 万</td>
                   </tr>
                   <tr>
-                    <th>甘泉宜川</th>
+                    <th scope="row">甘泉宜川</th>
                     <td data-l="单价"><b>4.7–5.0 万</b></td>
                     <td data-l="代表小区"><span class="tag">甘泉一村</span><span class="tag">甘泉二村</span><span class="tag">南泉苑</span><span class="tag">长新小区</span></td>
                     <td data-l="总价">150–300 万</td>
                   </tr>
                   <tr>
-                    <th>长征</th>
+                    <th scope="row">长征</th>
                     <td data-l="单价"><b>6.0–7.3 万</b></td>
                     <td data-l="代表小区"><span class="tag">象源丽都</span><span class="tag">金沙雅苑</span><span class="tag">金沙嘉年华</span><span class="tag">真源小区</span></td>
                     <td data-l="总价">600–900 万</td>
                   </tr>
                   <tr>
-                    <th>真光</th>
+                    <th scope="row">真光</th>
                     <td data-l="单价"><b>4.1–5.2 万</b></td>
                     <td data-l="代表小区"><span class="tag">上海家园</span><span class="tag">清涧六小区</span><span class="tag">普陀香樟苑</span></td>
                     <td data-l="总价">220–400 万</td>
@@ -1476,29 +732,29 @@
             <div class="tbl-wrap">
               <table class="tbl">
                 <thead>
-                  <tr><th>板块</th><th>参考单价</th><th>公开挂牌代表小区</th><th>典型总价段</th></tr>
+                  <tr><th scope="col">板块</th><th scope="col">参考单价</th><th scope="col">公开挂牌代表小区</th><th scope="col">典型总价段</th></tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <th>共康</th>
+                    <th scope="row">共康</th>
                     <td data-l="单价"><b>3.9–6.5 万</b></td>
                     <td data-l="代表小区"><span class="tag">宝宸怡景园</span><span class="tag">九英里</span><span class="tag">共康四村</span></td>
                     <td data-l="总价">200–560 万</td>
                   </tr>
                   <tr>
-                    <th>通河 / 泗塘</th>
+                    <th scope="row">通河 / 泗塘</th>
                     <td data-l="单价"><b>2.6–5.4 万</b></td>
                     <td data-l="代表小区"><span class="tag">通河六村</span><span class="tag">通河八村</span><span class="tag">呼玛二村</span><span class="tag">民主敦发小区</span><span class="tag">好家园</span></td>
                     <td data-l="总价">120–500 万</td>
                   </tr>
                   <tr>
-                    <th>大华</th>
+                    <th scope="row">大华</th>
                     <td data-l="单价"><b>约 4.4 万</b></td>
                     <td data-l="代表小区"><span class="tag">宝山文华苑</span></td>
                     <td data-l="总价">300–500 万</td>
                   </tr>
                   <tr>
-                    <th>顾村</th>
+                    <th scope="row">顾村</th>
                     <td data-l="单价"><b>2.5–2.7 万</b></td>
                     <td data-l="代表小区"><span class="tag">馨佳园</span><span class="tag">新天地荻泾花园</span></td>
                     <td data-l="总价">150–300 万</td>
@@ -1511,21 +767,21 @@
             <div class="tbl-wrap">
               <table class="tbl">
                 <thead>
-                  <tr><th>区域</th><th>挂牌均价参考</th><th>典型板块与价位</th></tr>
+                  <tr><th scope="col">区域</th><th scope="col">挂牌均价参考</th><th scope="col">典型板块与价位</th></tr>
                 </thead>
                 <tbody>
-                  <tr><th>黄浦</th><td data-l="均价"><b>约 8.3 万</b></td><td data-l="板块">南京东路、老西门、世博滨江，核心区总价门槛高</td></tr>
-                  <tr><th>徐汇</th><td data-l="均价"><b>约 6.8 万</b></td><td data-l="板块">徐汇滨江/湖南路 11–14 万，徐家汇/田林/康健 5–7 万</td></tr>
-                  <tr><th>虹口</th><td data-l="均价"><b>约 6.4 万</b></td><td data-l="板块">北外滩、四川北路、曲阳，约 5.5–8 万</td></tr>
-                  <tr><th>长宁</th><td data-l="均价"><b>约 5.4 万</b></td><td data-l="板块">古北约 9 万、新华路约 7.1 万、中山公园约 5.2 万</td></tr>
-                  <tr><th>杨浦</th><td data-l="均价"><b>约 5.4 万</b></td><td data-l="板块">新江湾城约 7.9 万、鞍山/周家嘴路 5.8–5.9 万、中原约 3.8 万</td></tr>
-                  <tr><th>闵行</th><td data-l="均价"><b>约 4.2 万</b></td><td data-l="板块">金虹桥/古美罗阳 5.4–5.6 万、静安新城约 4.9 万、浦江镇 2.5–4.5 万</td></tr>
-                  <tr><th>嘉定</th><td data-l="均价"><b>约 3.2 万</b></td><td data-l="板块">南翔 3.9 万、马陆 3.7 万、嘉定新城 3.7 万</td></tr>
-                  <tr><th>浦东</th><td data-l="均价"><b>跨度较大</b></td><td data-l="板块">内环陆家嘴/源深 7–9 万，金桥/金杨 3.2–5.9 万，张江 4.4–8.9 万，唐镇 3.9–6 万，周浦康桥 3.3–5.4 万，川沙 3.3–4 万，曹路 3.3–3.7 万，航头 2.6–3.3 万</td></tr>
-                  <tr><th>青浦</th><td data-l="均价"><b>2.6–7.1 万</b></td><td data-l="板块">徐泾大虹桥 4.2–7.1 万，赵巷 2.5–4.7 万，青浦新城 2.6–3.4 万</td></tr>
-                  <tr><th>松江</th><td data-l="均价"><b>1.9–4 万</b></td><td data-l="板块">佘山 1.9–2.9 万，泗泾/九亭 3–4 万，松江大学城约 3 万</td></tr>
-                  <tr><th>奉贤</th><td data-l="均价"><b>1.6–2.5 万</b></td><td data-l="板块">南桥 / 奉贤新城</td></tr>
-                  <tr><th>临港</th><td data-l="均价"><b>2–3.1 万</b></td><td data-l="板块">滴水湖 2–3.1 万，惠南 1.8–2.9 万</td></tr>
+                  <tr><th scope="row">黄浦</th><td data-l="均价"><b>约 8.3 万</b></td><td data-l="板块">南京东路、老西门、世博滨江，核心区总价门槛高</td></tr>
+                  <tr><th scope="row">徐汇</th><td data-l="均价"><b>约 6.8 万</b></td><td data-l="板块">徐汇滨江/湖南路 11–14 万，徐家汇/田林/康健 5–7 万</td></tr>
+                  <tr><th scope="row">虹口</th><td data-l="均价"><b>约 6.4 万</b></td><td data-l="板块">北外滩、四川北路、曲阳，约 5.5–8 万</td></tr>
+                  <tr><th scope="row">长宁</th><td data-l="均价"><b>约 5.4 万</b></td><td data-l="板块">古北约 9 万、新华路约 7.1 万、中山公园约 5.2 万</td></tr>
+                  <tr><th scope="row">杨浦</th><td data-l="均价"><b>约 5.4 万</b></td><td data-l="板块">新江湾城约 7.9 万、鞍山/周家嘴路 5.8–5.9 万、中原约 3.8 万</td></tr>
+                  <tr><th scope="row">闵行</th><td data-l="均价"><b>约 4.2 万</b></td><td data-l="板块">金虹桥/古美罗阳 5.4–5.6 万、静安新城约 4.9 万、浦江镇 2.5–4.5 万</td></tr>
+                  <tr><th scope="row">嘉定</th><td data-l="均价"><b>约 3.2 万</b></td><td data-l="板块">南翔 3.9 万、马陆 3.7 万、嘉定新城 3.7 万</td></tr>
+                  <tr><th scope="row">浦东</th><td data-l="均价"><b>跨度较大</b></td><td data-l="板块">内环陆家嘴/源深 7–9 万，金桥/金杨 3.2–5.9 万，张江 4.4–8.9 万，唐镇 3.9–6 万，周浦康桥 3.3–5.4 万，川沙 3.3–4 万，曹路 3.3–3.7 万，航头 2.6–3.3 万</td></tr>
+                  <tr><th scope="row">青浦</th><td data-l="均价"><b>2.6–7.1 万</b></td><td data-l="板块">徐泾大虹桥 4.2–7.1 万，赵巷 2.5–4.7 万，青浦新城 2.6–3.4 万</td></tr>
+                  <tr><th scope="row">松江</th><td data-l="均价"><b>1.9–4 万</b></td><td data-l="板块">佘山 1.9–2.9 万，泗泾/九亭 3–4 万，松江大学城约 3 万</td></tr>
+                  <tr><th scope="row">奉贤</th><td data-l="均价"><b>1.6–2.5 万</b></td><td data-l="板块">南桥 / 奉贤新城</td></tr>
+                  <tr><th scope="row">临港</th><td data-l="均价"><b>2–3.1 万</b></td><td data-l="板块">滴水湖 2–3.1 万，惠南 1.8–2.9 万</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1573,8 +829,8 @@
     <div class="step">
       <div class="num">P3</div>
       <div class="body">
-        <details class="card">
-          <summary>签定金合同<span class="arrow">▾</span></summary>
+        <details class="card" id="buy-3">
+          <summary><h2>签定金合同</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <ul class="kps">
             <li><strong>定金和订金不是一回事</strong>，定金的违约后果更重，交之前想清楚。</li>
             <li>写清总价、付款节点、过户与交房时间、违约条款。</li>
@@ -1594,11 +850,11 @@
           </div>
 
           <div class="tool">
-            <a class="dl" href="https://www.gov.cn/zhengce/2022-01/25/content_5711966.htm" target="_blank" rel="noopener">→ 房地产经纪管理办法（住建部）</a>
+            <a class="dl" href="https://www.gov.cn/zhengce/2022-01/25/content_5711966.htm" target="_blank" rel="noopener">→ 房地产经纪管理办法（住建部）<span class="sr-only">（新窗口打开）</span></a>
             <p class="tool-note">本提示为交易风险防范参考，具体条款效力以合同约定和司法认定为准。</p>
           </div>
 
-          <div class="warn"><strong>签约资格：必须具备完全民事行为能力</strong>。年满 18 周岁、精神智力正常、能辨认自己行为的成年人才能独立签约；16 周岁以上以自己劳动收入为主要生活来源的，视为完全民事行为能力人。未满 8 周岁，或神志不清、不能辨认自己行为的，属无民事行为能力人，本人所签合同<strong>无效</strong>；8 周岁以上未成年人、不能完全辨认行为的成年人，合同须由法定代理人代理或追认。签约时核对身份证与本人状态，由本人当面签署，无资格者不能单独签字。</div>
+          <div class="warn"><strong>签约资格</strong>：定金合同与后面的正式买卖合同一样，签约人须具备完全民事行为能力（详细说明见「签正式买卖合同」一节）；无民事行为能力人本人所签合同无效。</div>
           <div class="warn">这一步最容易吃亏：口头承诺一律不认，全部写进合同。</div>
         </details>
       </div>
@@ -1607,8 +863,8 @@
     <div class="step">
       <div class="num">P4</div>
       <div class="body">
-        <details class="card">
-          <summary>签正式买卖合同<span class="arrow">▾</span></summary>
+        <details class="card" id="buy-4">
+          <summary><h2>签正式买卖合同</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <ul class="kps">
             <li>走<strong>网签备案</strong>，合同信息要和网签一致，避免一房二卖。</li>
             <li>明确<strong>户口迁出期限和违约金</strong>，迁不走的扯皮最耗时间。</li>
@@ -1644,8 +900,8 @@
           </div>
 
           <div class="tool">
-            <a class="dl" href="https://fgj.sh.gov.cn/sfht1/index.html" target="_blank" rel="noopener">→ 上海市房屋管理局 · 示范合同文本</a>
-            <a class="dl" href="https://fgj.sh.gov.cn/sfht1/20250919/25526700e86f4dcbaccbff221c09133a.html" target="_blank" rel="noopener">→ 上海市房地产买卖合同（二手房 .doc）</a>
+            <a class="dl" href="https://fgj.sh.gov.cn/sfht1/index.html" target="_blank" rel="noopener">→ 上海市房屋管理局 · 示范合同文本<span class="sr-only">（新窗口打开）</span></a>
+            <a class="dl" href="https://fgj.sh.gov.cn/sfht1/20250919/25526700e86f4dcbaccbff221c09133a.html" target="_blank" rel="noopener">→ 上海市房地产买卖合同（二手房 .doc）<span class="sr-only">（新窗口打开）</span></a>
             <p class="tool-note">示范文本为官方参考，正式网签以交易中心与网签系统为准；要点依据《民法典》合同编、《商品房销售管理办法》及上海房管部门公开指南整理，标的额较大或条款复杂时建议咨询专业律师。</p>
           </div>
 
@@ -1657,8 +913,8 @@
     <div class="step">
       <div class="num">P5</div>
       <div class="body">
-        <details class="card">
-          <summary>办贷款<span class="arrow">▾</span></summary>
+        <details class="card" id="buy-5">
+          <summary><h2>办贷款</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <ul class="kps">
             <li>贷款材料：身份证、户口本、婚姻证明、收入证明、银行流水、征信报告。</li>
             <li>银行<strong>评估价可能低于成交价</strong>，差额部分要自己补进首付。</li>
@@ -1744,7 +1000,7 @@
               </label>
               <label class="calc-field">
                 <span>贷款年限（年）</span>
-                <input id="lcYears" type="number" inputmode="numeric" min="1" max="30" step="1" value="30">
+                <input id="lcYears" type="number" inputmode="numeric" min="1" max="40" step="1" value="30">
               </label>
               <label class="calc-field">
                 <span>借款人年龄（岁）</span>
@@ -1755,7 +1011,8 @@
                 <input id="lcHouseAge" type="number" inputmode="numeric" min="0" step="1" value="10">
               </label>
             </div>
-            <div class="calc-out" id="lcOut"></div>
+            <div class="calc-out" id="lcOut" aria-live="polite"></div>
+            <div class="calc-actions"><button type="button" class="calc-reset" id="lcReset">重置为默认值</button></div>
             <p class="tool-note">计算器只按填写的本金、利率、年限做本息估算，未含首付、税费、维修基金等；组合贷为公积金与商贷分段计息，这里按所填利率整体估算，仅供参考。年龄、房龄对应的可贷年限以银行与公积金中心核定为准。</p>
           </div>
         </details>
@@ -1765,8 +1022,8 @@
     <div class="step">
       <div class="num">P6</div>
       <div class="body">
-        <details class="card">
-          <summary>缴税过户<span class="arrow">▾</span></summary>
+        <details class="card" id="buy-6">
+          <summary><h2>缴税过户</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <ul class="kps">
             <li>税费看持有年限、是否满五唯一、面积和买方套数，差别很大，<strong>先核税、再缴税、后过户</strong>。</li>
             <li>房屋被查封的，须先<strong>解除查封</strong>才能交易；有抵押的房子可走「先解押再过户」或「带押过户」，见下方说明。</li>
@@ -1779,31 +1036,31 @@
             <table class="tbl">
               <thead>
                 <tr>
-                  <th>税种</th>
-                  <th>卖方（个人卖住房）</th>
-                  <th>买方（个人买住房）</th>
+                  <th scope="col">税种</th>
+                  <th scope="col">卖方（个人卖住房）</th>
+                  <th scope="col">买方（个人买住房）</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <th>增值税及附加</th>
-                  <td>满 2 年（含）<b>免征</b>；不满 2 年按 <b>3%</b> 全额缴纳，应纳税额＝含税销售额÷(1+3%)×3%<i>持有年限按产证或契税完税凭证时间孰先计算</i></td>
-                  <td class="mute">——</td>
+                  <th scope="row">增值税及附加</th>
+                  <td data-l="卖方">满 2 年（含）<b>免征</b>；不满 2 年按 <b>3%</b> 全额缴纳，应纳税额＝含税销售额÷(1+3%)×3%<i>持有年限按产证或契税完税凭证时间孰先计算</i></td>
+                  <td data-l="买方" class="mute">——</td>
                 </tr>
                 <tr>
-                  <th>个人所得税</th>
-                  <td><b>满五唯一</b>免征；其余按差额 <b>20%</b>，原值凭证不全的按转让收入 <b>1%</b> 核定；<b>继承、受赠取得再出售的不得核定</b>，必须按 20% 据实征收</td>
-                  <td class="mute">——</td>
+                  <th scope="row">个人所得税</th>
+                  <td data-l="卖方"><b>满五唯一</b>免征；其余按差额 <b>20%</b>，原值凭证不全的按转让收入 <b>1%</b> 核定；<b>继承、受赠取得再出售的不得核定</b>，必须按 20% 据实征收</td>
+                  <td data-l="买方" class="mute">——</td>
                 </tr>
                 <tr>
-                  <th>契税</th>
-                  <td class="mute">——</td>
-                  <td>首套 ≤140㎡ 1%、&gt;140㎡ 1.5%；二套 ≤140㎡ 1%、&gt;140㎡ 2%；三套及以上 <b>3%</b><i>计税依据为不含增值税的成交价</i></td>
+                  <th scope="row">契税</th>
+                  <td data-l="卖方" class="mute">——</td>
+                  <td data-l="买方">首套 ≤140㎡ 1%、&gt;140㎡ 1.5%；二套 ≤140㎡ 1%、&gt;140㎡ 2%；三套及以上 <b>3%</b><i>计税依据为不含增值税的成交价</i></td>
                 </tr>
                 <tr>
-                  <th>印花税</th>
-                  <td>个人住房买卖<b>免征</b></td>
-                  <td>个人住房买卖<b>免征</b></td>
+                  <th scope="row">印花税</th>
+                  <td data-l="卖方">个人住房买卖<b>免征</b></td>
+                  <td data-l="买方">个人住房买卖<b>免征</b></td>
                 </tr>
               </tbody>
             </table>
@@ -1867,7 +1124,7 @@
           </ul>
 
           <div class="tool">
-            <a class="dl" href="https://shanghai.chinatax.gov.cn/" target="_blank" rel="noopener">→ 国家税务总局上海市税务局 · 税费政策咨询</a>
+            <a class="dl" href="https://shanghai.chinatax.gov.cn/" target="_blank" rel="noopener">→ 国家税务总局上海市税务局 · 税费政策咨询<span class="sr-only">（新窗口打开）</span></a>
             <p class="tool-note">依据财政部 税务总局公告 2025 年第 17 号、2026 年第 3 号、2024 年第 16 号、国税发〔2006〕108 号及上海市税务局 2026 年公开指南整理；售后公房 / 货币动迁款契税差额抵扣为上海地方延续实操口径，税率、核定口径与材料清单以当年交易窗口和税务机关核定为准。纳税服务热线 12366，不动产交易咨询 962988。</p>
           </div>
         </details>
@@ -1877,8 +1134,8 @@
     <div class="step">
       <div class="num">P7</div>
       <div class="body">
-        <details class="card">
-          <summary>迁户口<span class="arrow">▾</span></summary>
+        <details class="card" id="buy-7">
+          <summary><h2>迁户口</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <ul class="kps">
             <li>迁出时间与违约责任，最好在买卖合同里就写死。</li>
             <li>办理前确认原户口情况，派出所一般需要预约、带齐房产与身份材料。</li>
@@ -1910,8 +1167,8 @@
           </div>
 
           <div class="tool">
-            <a class="dl" href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/b6009e1b-4bc4-4efd-8576-f92d6711f70d" target="_blank" rel="noopener">→ 一网通办 · 本市户口登记（市内迁移）</a>
-            <a class="dl" href="https://ghzyj.sh.gov.cn/cjzskbdcdj/20241125/a406da8e847846039a49bf06ad1627d6.html" target="_blank" rel="noopener">→ 我的不动产 · 开具房屋查询结果证明</a>
+            <a class="dl" href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/b6009e1b-4bc4-4efd-8576-f92d6711f70d" target="_blank" rel="noopener">→ 一网通办 · 本市户口登记（市内迁移）<span class="sr-only">（新窗口打开）</span></a>
+            <a class="dl" href="https://ghzyj.sh.gov.cn/cjzskbdcdj/20241125/a406da8e847846039a49bf06ad1627d6.html" target="_blank" rel="noopener">→ 我的不动产 · 开具房屋查询结果证明<span class="sr-only">（新窗口打开）</span></a>
             <p class="tool-note">依据《上海市常住户口管理规定》第 29–32 条及一网通办办事告知单整理；亲属投靠、非直系亲属迁入、公共户受理以拟入户地派出所当年审核为准，不动产查询咨询 962988。</p>
           </div>
 
@@ -1932,8 +1189,8 @@
     <div class="step">
       <div class="num">P8</div>
       <div class="body">
-        <details class="card">
-          <summary>物业交割<span class="arrow">▾</span></summary>
+        <details class="card" id="buy-8">
+          <summary><h2>物业交割</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <ul class="kps">
             <li>水电燃气、物业费、有线电视<strong>抄表结清</strong>，留存缴费单据。</li>
             <li>查<strong>维修资金（维修基金）</strong>账户是否足额，欠缴 / 不足额由上家过户前补缴齐（详见下方指南）。</li>
@@ -1942,7 +1199,7 @@
             <li>签物业交割单，作为尾款结算的依据。</li>
           </ul>
           <div class="tool">
-            <a class="dl" href="assets/handover.pdf" download="2025年房屋交接书.pdf" target="_blank" rel="noopener">↓ 下载《房屋交接书》</a>
+            <a class="dl" href="assets/handover.pdf" download="房屋交接书.pdf" target="_blank" rel="noopener">↓ 下载《房屋交接书》<span class="sr-only">（下载文件）</span></a>
             <ul class="tool-tips">
               <li>打印 <strong>3 份</strong>，买家、卖家、经纪人各执一份，当面签字。</li>
               <li>签好拍一张<strong>物业交割单</strong>照片存档。</li>
@@ -1952,7 +1209,7 @@
           </div>
 
           <div class="tool">
-            <a class="dl" href="https://zwdt.sh.gov.cn/smzy/shell_pc/scene_wapper/utilitiesNote?id=141704" target="_blank" rel="noopener">→ 随申办 · 水电气视联办过户入口</a>
+            <a class="dl" href="https://zwdt.sh.gov.cn/smzy/shell_pc/scene_wapper/utilitiesNote?id=141704" target="_blank" rel="noopener">→ 随申办 · 水电气视联办过户入口<span class="sr-only">（新窗口打开）</span></a>
             <ul class="tool-tips">
               <li>拿到新产证后，新房东可在<strong>随申办 APP / 微信、支付宝「随申办」小程序</strong>，或上海市「一网通办」平台，搜索「<strong>不动产登记水电气视过户一件事</strong>」，一次申请同步办理<strong>水、电、燃气、有线电视</strong>更名过户，不用逐家跑营业厅。</li>
               <li>办理前先与上家结清水、电、气、视费用，核对户号与权证地址一致，备好缴费通知单；提交申请后各单位一般 <strong>5 个工作日内</strong>完成审核。</li>
@@ -1962,7 +1219,7 @@
           </div>
 
           <div class="tool">
-            <a class="dl" href="http://www.shgjj.com/" target="_blank" rel="noopener">→ 上海公积金 · 售后公房维修资金查询</a>
+            <a class="dl" href="https://www.shgjj.com/" target="_blank" rel="noopener">→ 上海公积金 · 售后公房维修资金查询<span class="sr-only">（新窗口打开）</span></a>
             <ul class="tool-tips">
               <li><strong>先分清房子是哪一类</strong>：普通商品住宅与售后公有住房（售后公房）的维修资金归集标准、查询渠道都不同，过户前都要先查账户余额是否足额；查出需补缴的，<strong>由前房东（上家）在过户前补缴齐</strong>，买家核对足额凭证并留存，未结清的写进买卖合同 / 交割单、押尾款。</li>
               <li><strong>① 普通商品住宅（商品房）维修资金</strong>：足额标准按「建筑面积 × 每平方米成本价 1295 元 × 比例」计算，有电梯 7%、无电梯 5%；余额不足或需补足的，按系统提示金额补缴。查询 / 补缴走「<strong>上海物业</strong>」微信公众号：我的房屋 → 绑定房屋与产证 →「二手房交易补足维修资金」→ 查询及交款；也可在「上海公积金」APP、随申办查询，线下到小区物业管理处或区维修资金管理部门核实。备好产权人身份证号、房屋收件编号（产证 / 不动产权证条形码下数字），保留 14 位维修资金账号。</li>
@@ -1979,8 +1236,8 @@
     <div class="step">
       <div class="num">P9</div>
       <div class="body">
-        <details class="card">
-          <summary>房产税缴纳<span class="arrow">▾</span></summary>
+        <details class="card" id="buy-9">
+          <summary><h2>房产税缴纳</h2><span class="arrow" aria-hidden="true">▾</span></summary>
 
           <div class="warn">
             <strong>先看口径</strong>：个人住房房产税按年计征，每年 12 月 31 日前缴清当年度税款；逾期从次年 1 月 1 日起按日加收万分之五滞纳金。下面为上海试点通用口径，具体征免与金额以税务机关《房产税认定通知书》为准。
@@ -2015,7 +1272,7 @@
 
           <p class="ref-title">四、怎么交（缴纳渠道）</p>
           <div class="tool">
-            <a class="dl" href="https://etax.shanghai.chinatax.gov.cn" target="_blank" rel="noopener">→ 上海市电子税务局 · 个人住房房产税缴纳</a>
+            <a class="dl" href="https://etax.shanghai.chinatax.gov.cn" target="_blank" rel="noopener">→ 上海市电子税务局 · 个人住房房产税缴纳<span class="sr-only">（新窗口打开）</span></a>
             <ul class="tool-tips">
               <li><strong>电脑端</strong>：登录上海市电子税务局，栏目「地方特色 / 申报纳税 / 个人住房房产税缴纳」，按网上流程缴税。</li>
               <li><strong>移动端 · 电子税务局 APP</strong>：特色业务 / 个人住房房产税缴纳。</li>
@@ -2033,12 +1290,16 @@
 
   </div>
 
+  </section>
+
+  <section class="flow-group" id="rent-flow" aria-labelledby="rent-title">
   <div class="group-head">
-    <div class="gh-title">租房流程</div>
+    <h2 class="gh-title" id="rent-title">租房流程</h2>
     <p class="gh-sub">找房看房 → 核实出租方与房源 → 谈租金押金 → 签合同 → 网签备案 → 入住交接 → 租期与退房。租房不限购，但要核实出租权、签书面合同、留好交接凭证。</p>
-    <div class="gh-tools">
-      <button class="toggle" id="toggleLease" type="button">全部展开</button>
-    </div>
+  </div>
+
+  <div class="flow-toolbar">
+    <button class="toggle" id="toggleLease" type="button" aria-controls="flow-lease">全部展开</button>
   </div>
 
   <div class="flow" id="flow-lease">
@@ -2046,8 +1307,8 @@
     <div class="step">
       <div class="num">R1</div>
       <div class="body">
-        <details class="card">
-          <summary>找房看房<span class="arrow">▾</span></summary>
+        <details class="card" id="rent-1">
+          <summary><h2>找房看房</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <p class="lead">先把房源和实地情况看清楚，再谈钱；网上图片与实际可能有出入，<strong>务必实地看房</strong>。</p>
           <ul class="notes">
             <li>优先选正规品牌经纪机构或官方住房租赁平台，房源审核、合同规范和纠纷处理相对有保障。</li>
@@ -2072,8 +1333,8 @@
     <div class="step">
       <div class="num">R2</div>
       <div class="body">
-        <details class="card">
-          <summary>核实出租方与房源<span class="arrow">▾</span></summary>
+        <details class="card" id="rent-2">
+          <summary><h2>核实出租方与房源</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <p class="lead">见真房东、看到真房子、核实出租权之前，<strong>不交一分钱</strong>。</p>
           <ul class="notes">
             <li><strong>产权人本人：</strong>核对不动产权证（房产证）与身份证原件，姓名逐字一致；证件复印件可与合同一并留存。公有住房核对租赁卡，确认出租人与卡上承租人一致。</li>
@@ -2090,8 +1351,8 @@
     <div class="step">
       <div class="num">R3</div>
       <div class="body">
-        <details class="card">
-          <summary>谈租金、押金与费用<span class="arrow">▾</span></summary>
+        <details class="card" id="rent-3">
+          <summary><h2>谈租金、押金与费用</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <p class="lead">租金、押金、各项费用由谁承担，<strong>全部写进合同</strong>，不做口头约定。</p>
           <ul class="notes">
             <li><strong>租金：</strong>金额、支付周期（押几付几）、支付时间、收款账户写清；租金付给产权人本人账户，不转私人或第三方代收卡。</li>
@@ -2115,8 +1376,8 @@
     <div class="step">
       <div class="num">R4</div>
       <div class="body">
-        <details class="card">
-          <summary>签租赁合同<span class="arrow">▾</span></summary>
+        <details class="card" id="rent-4">
+          <summary><h2>签租赁合同</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <p class="lead">租期六个月以上应当签订书面合同；用官方示范文本，<strong>条款填全再签字，不签空白合同</strong>。</p>
           <ul class="notes">
             <li><strong>必备条款：</strong>房屋坐落与用途、租赁期限、租金及支付期限与方式、押金、随房家具家电清单、维修责任、解除与违约责任、退租与续租条件、争议解决。</li>
@@ -2125,8 +1386,8 @@
             <li>口头承诺不落纸面不产生效力；示范文本之外的特殊约定，用补充协议写明。</li>
           </ul>
           <div class="tool">
-            <a class="dl" href="assets/lease-contract.pdf" download="上海市居住房屋租赁合同（示范文本）.pdf" target="_blank" rel="noopener">↓ 下载《上海市居住房屋租赁合同（示范文本）》</a>
-            <a class="dl" href="https://fgj.sh.gov.cn/sfht1/20250919/b9ce0077792c49439e68ff25d0d5270a.html" target="_blank" rel="noopener">→ 市房管局 · 居住房屋租赁合同示范文本页</a>
+            <a class="dl" href="assets/lease-contract.pdf" download="上海市居住房屋租赁合同（示范文本）.pdf" target="_blank" rel="noopener">↓ 下载《上海市居住房屋租赁合同（示范文本）》<span class="sr-only">（下载文件）</span></a>
+            <a class="dl" href="https://fgj.sh.gov.cn/sfht1/20250919/b9ce0077792c49439e68ff25d0d5270a.html" target="_blank" rel="noopener">→ 市房管局 · 居住房屋租赁合同示范文本页<span class="sr-only">（新窗口打开）</span></a>
             <p class="tool-note">示范文本为官方参考；正式网签备案以租赁平台和窗口为准，条款复杂时可咨询专业人士。依据《民法典》第 704、707、715 条及上海市房屋管理局示范合同整理。</p>
           </div>
         </details>
@@ -2136,8 +1397,8 @@
     <div class="step">
       <div class="num">R5</div>
       <div class="body">
-        <details class="card">
-          <summary>租赁网签备案<span class="arrow">▾</span></summary>
+        <details class="card" id="rent-5">
+          <summary><h2>租赁网签备案</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <p class="lead">签约后可办理租赁合同网签备案；备案不影响合同效力，也是办理居住登记、居住证的居住证明之一。</p>
           <ul class="notes">
             <li><strong>办理渠道：</strong>随申办 APP / 微信 / 支付宝小程序搜索「我要租房」，或一网通办线上办；也可到区住房租赁服务中心、街镇社区事务受理中心线下办；通过经纪机构、住房租赁企业成交的，由其代办。</li>
@@ -2146,9 +1407,9 @@
             <li><strong>与居住证：</strong>租房凭租赁合同或备案证明办理居住登记；居住登记满半年（或申领前连续缴纳社保 6 个月且当月在缴）可申领居住证。</li>
           </ul>
           <div class="tool">
-            <a class="dl" href="https://zwdt.sh.gov.cn/smzy/shell_pc/personal/netsignNote" target="_blank" rel="noopener">→ 一网通办 · 住房租赁网签备案在线办理须知</a>
-            <a class="dl" href="https://zfzl.fgj.sh.gov.cn/serve/serve.html" target="_blank" rel="noopener">→ 上海市住房租赁公共服务平台</a>
-            <a class="dl" href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/5cb5c392-3e25-4fbc-86b4-74d8116775f5" target="_blank" rel="noopener">→ 一网通办 · 居住登记申请</a>
+            <a class="dl" href="https://zwdt.sh.gov.cn/smzy/shell_pc/personal/netsignNote" target="_blank" rel="noopener">→ 一网通办 · 住房租赁网签备案在线办理须知<span class="sr-only">（新窗口打开）</span></a>
+            <a class="dl" href="https://zfzl.fgj.sh.gov.cn/serve/serve.html" target="_blank" rel="noopener">→ 上海市住房租赁公共服务平台<span class="sr-only">（新窗口打开）</span></a>
+            <a class="dl" href="https://zwdt.sh.gov.cn/govPortals/bsfw/item/5cb5c392-3e25-4fbc-86b4-74d8116775f5" target="_blank" rel="noopener">→ 一网通办 · 居住登记申请<span class="sr-only">（新窗口打开）</span></a>
             <p class="tool-note">依据《上海市住房租赁合同网签备案操作规定》《上海市居住证申办实施细则》及一网通办事项页整理；材料、时限以平台当年公告为准。</p>
           </div>
         </details>
@@ -2158,8 +1419,8 @@
     <div class="step">
       <div class="num">R6</div>
       <div class="body">
-        <details class="card">
-          <summary>入住交接<span class="arrow">▾</span></summary>
+        <details class="card" id="rent-6">
+          <summary><h2>入住交接</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <p class="lead">交房当天逐项抄表、验房、清点物品，签交接书并拍照留存。</p>
           <ul class="notes">
             <li><strong>抄表：</strong>水表、电表、燃气表底数当场抄录，核对物业费、水电燃气网络等是否已结清，留存单据。</li>
@@ -2169,7 +1430,7 @@
             <li>水、电、燃气、宽带等户名更名，按各公用事业单位要求办理；具体材料与网点以对应营业厅或平台为准。</li>
           </ul>
           <div class="tool">
-            <a class="dl" href="assets/lease-handover.pdf" download="租赁房屋交接书.pdf" target="_blank" rel="noopener">↓ 下载《租赁房屋交接书》</a>
+            <a class="dl" href="assets/lease-handover.pdf" download="租赁房屋交接书.pdf" target="_blank" rel="noopener">↓ 下载《租赁房屋交接书》<span class="sr-only">（下载文件）</span></a>
             <ul class="tool-tips">
               <li>入住、退房交接都可用这份；表底数、物品清单和现状当场填好。</li>
             </ul>
@@ -2182,8 +1443,8 @@
     <div class="step">
       <div class="num">R7</div>
       <div class="body">
-        <details class="card">
-          <summary>租期与退房<span class="arrow">▾</span></summary>
+        <details class="card" id="rent-7">
+          <summary><h2>租期与退房</h2><span class="arrow" aria-hidden="true">▾</span></summary>
           <p class="lead">分清自然损耗与人为损坏，按合同约定退租、退押金。</p>
           <ul class="notes">
             <li><strong>维修责任：</strong>有约定从约定；无约定由出租方履行维修义务。需要维修时可要求出租人在合理期限内维修，出租人不修的，承租人可自行维修、费用由出租人负担；因维修影响使用的，可相应减租或延长租期；因承租人过错造成损坏的，出租人不承担维修义务。</li>
@@ -2199,16 +1460,19 @@
 
   </div>
 
+  </section>
+
+  <section class="flow-group" id="tools" aria-labelledby="tools-title">
   <div class="group-head">
-    <div class="gh-title">常用工具 · 公共资料</div>
+    <h2 class="gh-title" id="tools-title">常用工具 · 公共资料</h2>
     <p class="gh-sub">买卖、租房都能用的单据范本与服务，独立于两条流程之外；点开查看说明与下载入口。</p>
   </div>
 
   <div class="tools">
-    <details class="card">
-      <summary>收款收据<span class="arrow">▾</span></summary>
+    <details class="card" id="tool-receipt">
+      <summary><h2>收款收据</h2><span class="arrow" aria-hidden="true">▾</span></summary>
       <div class="tool">
-        <a class="dl" href="assets/receipt.pdf" download="收款收据.pdf" target="_blank" rel="noopener">↓ 下载《收款收据》</a>
+        <a class="dl" href="assets/receipt.pdf" download="收款收据.pdf" target="_blank" rel="noopener">↓ 下载《收款收据》<span class="sr-only">（下载文件）</span></a>
         <ul class="tool-tips">
           <li>收到<strong>定金、部分房价款、租赁保证金（押金）、租金</strong>等款项时，出具给付款方留存。</li>
           <li>按实际情况勾选买卖 / 租赁、买受方 / 承租方及款项性质，<strong>金额大小写写全</strong>。</li>
@@ -2219,8 +1483,8 @@
       </div>
     </details>
 
-    <details class="card">
-      <summary>圣都整装<span class="arrow">▾</span></summary>
+    <details class="card" id="tool-shengdu">
+      <summary><h2>圣都整装</h2><span class="arrow" aria-hidden="true">▾</span></summary>
       <p class="lead">买房只是第一步，装修同样要选靠谱品牌。<strong>圣都整装</strong>是贝壳旗下直营整装品牌，2002 年创始于杭州，2022 年并入贝壳集团，在上海等多个城市落地，提供从设计、施工、主材辅材、全屋定制到软装家电的一站式整装服务。</p>
 
       <ul class="kps">
@@ -2256,11 +1520,25 @@
         <p class="tool-note">品牌背景、五大透明、资金存管与售后质保信息整理自贝壳 / 圣都公开资料及 2025 年 11 月上海圣都资金存管服务升级公开报道；套餐价格、材料清单、保修年限与售后时效以正式签约合同及保修卡为准。</p>
       </div>
     </details>
+
+    <div class="tool hotlines">
+      <h3 class="notebox-title">常用电话（上海）</h3>
+      <ul class="tool-tips hotlines-list">
+        <li><strong>962269</strong>房地产交易中心 · 限购与交易咨询</li>
+        <li><strong>962988</strong>不动产登记 · 水电气视过户咨询</li>
+        <li><strong>12366</strong>纳税服务热线 · 税费与房产税</li>
+        <li><strong>12329</strong>住房公积金热线 · 含售后公房维修资金</li>
+        <li><strong>12345</strong>市民服务热线 · 物业与租赁纠纷</li>
+      </ul>
+      <p class="tool-note">号码依据各主管部门公开信息整理，拨打前请以官方最新公布为准。</p>
+    </div>
   </div>
 
-  <section class="bizcard">
-    <a class="frame" href="assets/card.webp" target="_blank" rel="noopener" title="点开看大图">
-      <img src="assets/card.webp" alt="上海链家 ache 张朝 的名片，手机 18301820831，微信二维码" width="1516" height="905">
+  </section>
+
+  <section class="bizcard" id="contact" aria-label="联系阿朝">
+    <a class="frame" href="assets/card.webp" target="_blank" rel="noopener" title="点开看大图" aria-label="查看上海链家张朝的名片大图（新窗口打开）">
+      <img src="assets/card.webp" srcset="assets/card-640.webp 640w, assets/card-960.webp 960w, assets/card.webp 1516w" sizes="(max-width: 464px) calc(100vw - 44px), 420px" alt="上海链家 ache 张朝 的名片，手机 18301820831，微信二维码" width="1516" height="905" loading="lazy" decoding="async">
     </a>
     <p class="hint">长按名片 <b>识别图中二维码</b>，微信直接加我</p>
   </section>
@@ -2275,189 +1553,7 @@
   </svg>
 </button>
 
-<script>
-  (function () {
-    var KEY = 'theme';
-    var order = ['auto', 'light', 'dark'];
-    var label = { auto: '跟随系统', light: '亮色', dark: '暗色' };
-    var icon = { auto: '🖥', light: '☀️', dark: '🌙' };
-    var mq = window.matchMedia('(prefers-color-scheme: dark)');
-    var btn = document.getElementById('themeToggle');
-    var iconEl = document.getElementById('themeIcon');
-    var metaColor = document.getElementById('metaThemeColor');
-    if (!btn) return;
-
-    function currentMode() { return localStorage.getItem(KEY) || 'auto'; }
-    function apply() {
-      var mode = currentMode();
-      var theme = (mode === 'light' || mode === 'dark') ? mode : (mq.matches ? 'dark' : 'light');
-      document.documentElement.dataset.theme = theme;
-      if (iconEl) iconEl.textContent = icon[mode];
-      btn.title = '外观主题：' + label[mode];
-      if (metaColor) metaColor.content = theme === 'dark' ? '#121815' : '#167951';
-    }
-    btn.addEventListener('click', function () {
-      var next = order[(order.indexOf(currentMode()) + 1) % order.length];
-      localStorage.setItem(KEY, next);
-      apply();
-    });
-    mq.addEventListener('change', apply);
-    apply();
-  })();
-</script>
-
-<script>
-  (function () {
-    function bindToggle(btnId, scopeSel) {
-      var btn = document.getElementById(btnId);
-      if (!btn) return;
-      var items = document.querySelectorAll(scopeSel);
-      btn.addEventListener('click', function () {
-        var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
-        Array.prototype.forEach.call(items, function (d) { d.open = !allOpen; });
-        btn.textContent = allOpen ? '全部展开' : '全部收起';
-      });
-    }
-    bindToggle('toggleAll', '#flow details');
-    bindToggle('toggleLease', '#flow-lease details');
-
-    var toTop = document.getElementById('toTop');
-    function onScroll() {
-      if (window.scrollY > 300) toTop.classList.add('show');
-      else toTop.classList.remove('show');
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    toTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Material 波纹反馈
-    function addRipple(el) {
-      if (!el || el.classList.contains('ripple-host')) return;
-      el.classList.add('ripple-host');
-      el.addEventListener('pointerdown', function (e) {
-        var rect = el.getBoundingClientRect();
-        var d = Math.max(rect.width, rect.height);
-        var r = document.createElement('span');
-        r.className = 'ripple';
-        var x = (e.clientX || rect.left + rect.width / 2) - rect.left - d / 2;
-        var y = (e.clientY || rect.top + rect.height / 2) - rect.top - d / 2;
-        r.style.width = r.style.height = d + 'px';
-        r.style.left = x + 'px';
-        r.style.top = y + 'px';
-        el.appendChild(r);
-        setTimeout(function () { r.remove(); }, 520);
-      });
-    }
-    document.querySelectorAll('.toggle, .dl, summary, #toTop').forEach(addRipple);
-  })();
-</script>
-
-<script>
-  (function () {
-    var box = document.getElementById('loanCalc');
-    if (!box) return;
-    var el = {
-      type: document.getElementById('lcType'),
-      repay: document.getElementById('lcRepay'),
-      principal: document.getElementById('lcPrincipal'),
-      rate: document.getElementById('lcRate'),
-      years: document.getElementById('lcYears'),
-      age: document.getElementById('lcAge'),
-      houseAge: document.getElementById('lcHouseAge'),
-      out: document.getElementById('lcOut')
-    };
-    var defaultRate = { commercial: 3.05, fund: 2.6, combo: 3.05 };
-
-    function num(v) { var n = parseFloat(v); return isFinite(n) ? n : NaN; }
-    function fmt(n) { return Math.round(n).toLocaleString('zh-CN'); }
-
-    function maxYears(type, age, houseAge) {
-      var cap = 30;
-      var reasons = [];
-      var ageCap = (type === 'fund') ? (65 - age) : (70 - age);
-      if (ageCap < cap) { cap = Math.max(1, ageCap); reasons.push('年龄'); }
-      var houseCap;
-      if (type === 'fund') {
-        if (houseAge < 20) houseCap = 30;
-        else if (houseAge < 35) houseCap = 50 - houseAge;
-        else houseCap = 15;
-      } else {
-        houseCap = Math.max(15, Math.min(30, 50 - houseAge));
-      }
-      if (houseCap < cap) { cap = Math.max(1, houseCap); reasons.push('房龄'); }
-      return { limit: Math.max(1, Math.min(30, Math.round(cap))), reasons: reasons };
-    }
-
-    function calc() {
-      var P = num(el.principal.value) * 10000;
-      var annual = num(el.rate.value);
-      var years = num(el.years.value);
-      var age = num(el.age.value);
-      var houseAge = num(el.houseAge.value);
-      var type = el.type.value;
-      var repay = el.repay.value;
-      var html = '';
-
-      if (!(P > 0) || !(annual >= 0) || !(years >= 1) || !(age >= 18) || !(houseAge >= 0)) {
-        el.out.innerHTML = '<div class="calc-err">请把贷款金额、利率、年限、年龄、房龄填写完整。</div>';
-        return;
-      }
-
-      var r = annual / 100 / 12;
-      var n = Math.round(years * 12);
-      var totalPay, totalInterest, monthly, firstM, lastM, decrement;
-
-      if (repay === 'annuity') {
-        if (r === 0) { monthly = P / n; }
-        else {
-          var f = Math.pow(1 + r, n);
-          monthly = P * r * f / (f - 1);
-        }
-        totalPay = monthly * n;
-        totalInterest = totalPay - P;
-        html += '<div class="calc-main"><span class="cm-label">每月月供（固定）</span><span class="cm-value">' + fmt(monthly) + '<small>元 / 月</small></span></div>';
-        html += '<div class="calc-sub">';
-        html += '<div class="calc-row"><span class="cr-label">还款总额</span><span class="cr-value">' + fmt(totalPay) + ' 元</span></div>';
-        html += '<div class="calc-row"><span class="cr-label">总利息</span><span class="cr-value">' + fmt(totalInterest) + ' 元</span></div>';
-        html += '</div>';
-      } else {
-        var per = P / n;
-        firstM = per + P * r;
-        lastM = per + per * r;
-        decrement = per * r;
-        totalInterest = (n + 1) * P * r / 2;
-        totalPay = P + totalInterest;
-        html += '<div class="calc-main"><span class="cm-label">首月月供</span><span class="cm-value">' + fmt(firstM) + '<small>元 / 月</small></span></div>';
-        html += '<div class="calc-sub">';
-        html += '<div class="calc-row"><span class="cr-label">末月月供</span><span class="cr-value">' + fmt(lastM) + ' 元</span></div>';
-        html += '<div class="calc-row"><span class="cr-label">每月递减</span><span class="cr-value">' + fmt(decrement) + ' 元</span></div>';
-        html += '<div class="calc-row"><span class="cr-label">还款总额</span><span class="cr-value">' + fmt(totalPay) + ' 元</span></div>';
-        html += '<div class="calc-row"><span class="cr-label">总利息</span><span class="cr-value">' + fmt(totalInterest) + ' 元</span></div>';
-        html += '</div>';
-      }
-
-      var lim = maxYears(type, age, houseAge);
-      if (years > lim.limit) {
-        html += '<div class="calc-warn">按当前' + (lim.reasons.join('、') || '资质') + '，这类贷款年限一般不超过 ' + lim.limit + ' 年；你填写的 ' + Math.round(years) + ' 年可能无法全额获批，最终以银行 / 公积金中心核定为准。</div>';
-      }
-
-      el.out.innerHTML = html;
-    }
-
-    [el.type, el.repay, el.principal, el.rate, el.years, el.age, el.houseAge].forEach(function (node) {
-      node.addEventListener('input', calc);
-      node.addEventListener('change', calc);
-    });
-    el.type.addEventListener('change', function () {
-      el.rate.value = defaultRate[el.type.value];
-      calc();
-    });
-
-    calc();
-  })();
-</script>
+<script src="assets/site.js"></script>
 
 </body>
 </html>
