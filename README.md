@@ -22,7 +22,8 @@
 │   ├── site.js                交互脚本（主题切换、分组展开、深链、打印展开、计算器、找房筛选）
 │   ├── find-metro.js          找房地图 · 地铁沿线数据（window.FIND_METRO）
 │   ├── find-school.js         找房地图 · 学校数据（window.FIND_SCHOOL）
-│   ├── card.webp / card-640.webp / card-960.webp   名片图及响应式尺寸
+│   ├── avatar.webp             名片证件照（压缩版，宽 320）
+│   ├── wechat-qr.webp          名片微信二维码（宽 260，近无损保证可扫）
 │   ├── og-cover.jpg           社交分享封面（1200×630）
 │   ├── handover.pdf           房屋交接书
 │   ├── lease-contract.pdf     上海市居住房屋租赁合同（示范文本）
@@ -68,7 +69,7 @@ python -m http.server 8080
      生成脚本：`work/gen_metro.py`（输入 Moma 目录下 4 个文件 + `work/metro.json` 旧快照）、`work/gen_table.py`（重出「各线路一览」36 行，粘回 index.html）。
    - `assets/find-school.js` 为 `{districts:[{n,sub,s:[[校名,梯队(1-3),民办(0/1),板块,备注,可选[小区,价位,升学参考]]}]}`，首屏同步加载。
    - 换数据时同步改 `index.html` 里「各线路一览」静态表与导语里的数字（线路数 / 站点数 / 小区数 / 带参考价数）。
-9. **图片**：更换名片图后同步生成 `card-640.webp` / `card-960.webp` / `og-cover.jpg`（1200×630），并保持 `<img>` 的 `srcset` 与宽高属性。
+9. **图片**：更换名片证件照 / 二维码后，重新压缩生成 `avatar.webp`（宽 320，quality 72）与 `wechat-qr.webp`（宽 260，近无损保证可扫）；社交分享封面 `og-cover.jpg`（1200×630）按需重出，并保持 `<img>` 宽高属性。
 
 ## 检查脚本
 
