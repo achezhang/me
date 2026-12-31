@@ -427,6 +427,9 @@ details[open] > summary .arrow {
 .card--gold[open] summary .arrow {
   background: var(--md-amber-container);
 }
+/* 首页置顶「安心服务承诺」：标题文字与折叠箭头统一金黄 */
+#tool-anxin > summary,
+#tool-anxin > summary h2 { color: var(--md-amber); }
 
 .kps { padding: 2px 20px 18px 20px; }
 .kps li {
