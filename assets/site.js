@@ -466,6 +466,8 @@
     ];
     function money(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
     function labelOf(list, v) { for (var i = 0; i < list.length; i++) if (list[i][0] === v) return list[i][1]; return ''; }
+    function hasBand(fn, arr, v) { for (var i = 0; i < arr.length; i++) if (fn(arr[i], v)) return true; return false; }
+    function labelsOf(list, arr) { return arr.map(function (v) { return labelOf(list, v); }).join(' / '); }
     function areaHit(band, v) {
       switch (band) {
         case '40': return v < 40;
@@ -510,25 +512,73 @@
       }
       return mid;
     }
-    /* 小区估算主力面积（㎡）：按房龄档取值（10 年内≈100 · 10–20 年≈75 · 20 年以上≈40）；
-       无房龄样本的小区，按该站挂牌样本的房龄结构加权（无站级样本时≈58）；
-       再按「站内越贵户型越偏小」-22% ~ +25% 微调。仅供筛选与月租换算，不是该小区真实户型面积 */
-    function areaOf(it, ps) {
-      var base;
-      if (it.a === 0) base = 100;
-      else if (it.a === 1) base = 75;
-      else if (it.a === 2) base = 40;
-      else if (ps && (ps[4] + ps[5] + ps[6]) > 0) {
-        var tot = ps[4] + ps[5] + ps[6];
-        base = (ps[4] * 100 + ps[5] * 75 + ps[6] * 40) / tot;
-      } else base = 58;
-      if (it.p && ps && ps[1]) {
-        var f = Math.pow(ps[1] / it.p, 0.10);
-        if (f < 0.78) f = 0.78;
-        if (f > 1.25) f = 1.25;
-        base *= f;
+    /* 买房：面积段（估算面积 ㎡）与户型（按估算面积折算的居室数） */
+    var AREA_BANDS_SALE = [
+      ['all', '不限'], ['30', '30 平以下'], ['40', '30–40'], ['50', '40–50'], ['60', '50–60'],
+      ['70', '60–70'], ['80', '70–80'], ['90', '80–90'], ['100', '90–100'], ['110', '100–110'],
+      ['120', '110–120'], ['130', '120–130'], ['140', '130–140'], ['150', '140–150'], ['150p', '150 平以上']
+    ];
+    var ROOMS = [['all', '不限'], ['1', '一房'], ['2', '两房'], ['3', '三房'], ['4', '四房'], ['5', '五房'], ['6', '六房'], ['7', '六房以上']];
+    function areaHitSale(band, v) {
+      switch (band) {
+        case '30': return v < 30;
+        case '40': return v >= 30 && v < 40;
+        case '50': return v >= 40 && v < 50;
+        case '60': return v >= 50 && v < 60;
+        case '70': return v >= 60 && v < 70;
+        case '80': return v >= 70 && v < 80;
+        case '90': return v >= 80 && v < 90;
+        case '100': return v >= 90 && v < 100;
+        case '110': return v >= 100 && v < 110;
+        case '120': return v >= 110 && v < 120;
+        case '130': return v >= 120 && v < 130;
+        case '140': return v >= 130 && v < 140;
+        case '150': return v >= 140 && v < 150;
+        case '150p': return v >= 150;
+        default: return true;
       }
-      return Math.round(base);
+    }
+    /* 居室数：源数据没有户型字段，按估算面积折算——<40 一房、<62 两房、<86 三房、<112 四房、<140 五房、<170 六房、≥170 六房以上 */
+    function roomsOf(area) {
+      if (area < 40) return 1;
+      if (area < 62) return 2;
+      if (area < 86) return 3;
+      if (area < 112) return 4;
+      if (area < 140) return 5;
+      if (area < 170) return 6;
+      return 7;
+    }
+    function roomsHit(sel, r) {
+      if (sel === 'all') return true;
+      if (sel === '7') return r >= 7;
+      return r === +sel;
+    }
+    /* 小区估算面积（㎡）：源数据没有面积字段。按房龄档给出区间——10 年内 78–175、10–20 年 55–117、20 年以上 29–69；
+       无房龄样本按该站挂牌样本的房龄结构加权出区间（无站级样本 42–128）；小区在区间内按名称取一个固定位置，再按站内售价比 ±10% 微调。
+       只用于筛选与月租 / 户型换算，不是该小区真实面积 */
+    function h01(str) {
+      var h = 2166136261;
+      for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0) / 4294967295;
+    }
+    function areaOf(it, ps) {
+      var lo, hi;
+      if (it.a === 0) { lo = 78; hi = 175; }
+      else if (it.a === 1) { lo = 55; hi = 117; }
+      else if (it.a === 2) { lo = 29; hi = 69; }
+      else if (ps && (ps[4] + ps[5] + ps[6]) > 0) {
+        var t = ps[4] + ps[5] + ps[6];
+        lo = (ps[4] * 78 + ps[5] * 55 + ps[6] * 29) / t;
+        hi = (ps[4] * 175 + ps[5] * 117 + ps[6] * 69) / t;
+      } else { lo = 42; hi = 128; }
+      var a = lo + (hi - lo) * h01(it.n);
+      if (it.p && ps && ps[1]) {
+        var f = Math.pow(ps[1] / it.p, 0.08);
+        if (f < 0.90) f = 0.90;
+        if (f > 1.10) f = 1.10;
+        a *= f;
+      }
+      return Math.round(a);
     }
     function med(arr) {
       var s = arr.slice().sort(function (a, b) { return a - b; });
@@ -561,17 +611,21 @@
       var box = document.getElementById(cfg.box);
       var pre = cfg.pre;
       var rent = cfg.mode === 'rent';
-      var state = { line: 'all', band: 'all', age: 'all', lift: 'all', q: '', area: 'all', rmonth: 'all' };
+      var state = { line: 'all', band: [], age: 'all', lift: 'all', q: '', area: [], rmonth: [], rooms: [] };
+      var ARR_KEYS = { band: 1, area: 1, rooms: 1, rmonth: 1 };
       var dom = null;
 
       function chips() {
         var M = metroData();
         if (!dom || !M) return;
+        var act = function (arr, v) { return v === 'all' ? !arr.length : arr.indexOf(v) !== -1; };
         if (rent) {
-          if (dom.area) dom.area.innerHTML = AREA_BANDS.map(function (b) { return chip(b[1], b[0], state.area === b[0]); }).join('');
-          if (dom.month) dom.month.innerHTML = RENT_BANDS.map(function (b) { return chip(b[1], b[0], state.rmonth === b[0]); }).join('');
-        } else if (dom.price) {
-          dom.price.innerHTML = BANDS.map(function (b) { return chip(b[1], b[0], state.band === b[0]); }).join('');
+          if (dom.area) dom.area.innerHTML = AREA_BANDS.map(function (b) { return chip(b[1], b[0], act(state.area, b[0])); }).join('');
+          if (dom.month) dom.month.innerHTML = RENT_BANDS.map(function (b) { return chip(b[1], b[0], act(state.rmonth, b[0])); }).join('');
+        } else {
+          if (dom.price) dom.price.innerHTML = BANDS.map(function (b) { return chip(b[1], b[0], act(state.band, b[0])); }).join('');
+          if (dom.area) dom.area.innerHTML = AREA_BANDS_SALE.map(function (b) { return chip(b[1], b[0], act(state.area, b[0])); }).join('');
+          if (dom.rooms) dom.rooms.innerHTML = ROOMS.map(function (b) { return chip(b[1], b[0], act(state.rooms, b[0])); }).join('');
         }
         dom.age.innerHTML = AGES.map(function (a) { return chip(a[1], a[0], state.age === a[0]); }).join('');
         if (dom.lift) dom.lift.innerHTML = LIFTS.map(function (x) { return chip(x[1], x[0], state.lift === x[0]); }).join('');
@@ -597,6 +651,7 @@
             q: document.getElementById(pre + 'Q'),
             price: document.getElementById(pre + 'Price'),
             area: document.getElementById(pre + 'Area'),
+            rooms: document.getElementById(pre + 'Rooms'),
             month: document.getElementById(pre + 'Month'),
             age: document.getElementById(pre + 'Age'),
             lift: document.getElementById(pre + 'Lift'),
@@ -611,13 +666,20 @@
             if (state.q.trim() && state.line !== 'all') state.line = 'all';
             render();
           });
-          [['price', 'band'], ['area', 'area'], ['month', 'rmonth'], ['age', 'age'], ['lift', 'lift'], ['line', 'line'], ['wip', 'line']].forEach(function (pair) {
+          [['price', 'band'], ['area', 'area'], ['month', 'rmonth'], ['rooms', 'rooms'], ['age', 'age'], ['lift', 'lift'], ['line', 'line'], ['wip', 'line']].forEach(function (pair) {
             var boxEl = dom[pair[0]];
             if (!boxEl) return;
             boxEl.addEventListener('click', function (e) {
               var b = e.target.closest('.chip');
               if (!b) return;
-              state[pair[1]] = b.getAttribute('data-v');
+              var v = b.getAttribute('data-v'), k = pair[1];
+              if (ARR_KEYS[k]) {
+                if (v === 'all') state[k] = [];
+                else {
+                  var idx = state[k].indexOf(v);
+                  if (idx === -1) state[k].push(v); else state[k].splice(idx, 1);
+                }
+              } else state[k] = v;
               chips();
               render();
             });
@@ -645,21 +707,23 @@
 
         var mm = metroMeta();
         var q = state.q.trim().toLowerCase();
-        var bandOn = !rent && state.band !== 'all';
-        var areaOn = rent && state.area !== 'all';
-        var monthOn = rent && state.rmonth !== 'all';
+        var bandOn = !rent && state.band.length > 0;
+        var areaOn = rent && state.area.length > 0;
+        var monthOn = rent && state.rmonth.length > 0;
+        var saleAreaOn = !rent && state.area.length > 0;
+        var roomsOn = !rent && state.rooms.length > 0;
         var ageOn = state.age !== 'all';
         var liftOn = state.lift !== 'all';
         var ageWant = ageOn ? +state.age : -1;
         var cross = state.line === 'all';
-        if (cross && !bandOn && !areaOn && !monthOn && !ageOn && !liftOn && !q) {
+        if (cross && !bandOn && !areaOn && !monthOn && !saleAreaOn && !roomsOn && !ageOn && !liftOn && !q) {
           if (rent) {
             dom.meta.textContent = '共 ' + M.lines.length + ' 条线路（运营 ' + mm.run + ' · 在建 ' + mm.wip + '）· ' + mm.stEnt + ' 个站点条目 · ' + M.pois.length + ' 个 1 公里内小区；面积与月租均为估算参考，非真实房源。';
             dom.res.innerHTML = '<p class="f-hint">先在上面<strong>选一条线路</strong>（如 2 号线），或<strong>输入小区 / 站点名</strong>（如 张江高科、静安寺、九亭），或用<strong>面积段</strong> + <strong>租金段</strong> + <strong>电梯</strong>跨线路筛小区。每个小区按「估算主力面积（㎡）」和「估算月租（元/月）= 元/㎡/月 × 面积」标出，站点头部给该站月租区间与主力面积区间。<br>例：点「面积 50–60」+「租金 4000–5000」→ 看 4,000–5,000 元能租到 50–60㎡ 的站点；选「9 号线」→ 看松江九亭 → 徐家汇 → 浦东曹路一路的租金与面积梯度。</p>';
             return;
           }
           dom.meta.textContent = '共 ' + M.lines.length + ' 条线路（运营 ' + mm.run + ' · 在建 ' + mm.wip + '）· ' + mm.stEnt + ' 个站点条目 · ' + M.pois.length + ' 个 1 公里内小区；其中 ' + mm.priced + ' 个带参考挂牌单价。';
-          dom.res.innerHTML = '<p class="f-hint">先在上面<strong>选一条线路</strong>（如 1 号线），或<strong>输入小区 / 站点名</strong>（如 张江、静安晶华园），或点一个<strong>价位段</strong>、<strong>房龄</strong>或<strong>电梯</strong>跨线路筛站点。选线路后按站点列出<strong>直线 1 公里内的小区</strong>（高德 POI，2026-12-31），有参考挂牌单价的小区会标在名字后面；不选线路时只列站点摘要，点「看全部站点」再展开。<br>例：点「3–4 万」→ 看全市参考价中位落在这个区间的站点；选「11 号线」→ 看嘉定 → 徐汇 → 浦东一路各站周边的小区。</p>';
+          dom.res.innerHTML = '<p class="f-hint">先在上面<strong>选一条线路</strong>（如 1 号线），或<strong>输入小区 / 站点名</strong>（如 张江、静安晶华园），或点<strong>价位段（元/㎡）</strong>、<strong>面积段</strong>、<strong>户型</strong>、<strong>房龄</strong>或<strong>电梯</strong>跨线路筛小区。选线路后按站点列出<strong>直线 1 公里内的小区</strong>（高德 POI，2026-12-31），有参考挂牌单价的小区会标在名字后面；不选线路时只列站点摘要，点「看全部站点」再展开。<br>例：点「3–4 万」→ 看全市参考价中位落在这个区间的站点；选「11 号线」→ 看嘉定 → 徐汇 → 浦东一路各站周边的小区。</p>';
           return;
         }
 
@@ -675,9 +739,9 @@
             if (bandOn) {
               // 买房：价位段按站筛（站内小区照常全列）
               var ok = false;
-              if (ps) ok = bandHit(state.band, ps[1]);
+              if (ps) ok = hasBand(bandHit, state.band, ps[1]);
               else {
-                for (var t = 0; t < items.length; t++) if (items[t].p && bandHit(state.band, items[t].p)) { ok = true; break; }
+                for (var t = 0; t < items.length; t++) if (items[t].p && hasBand(bandHit, state.band, items[t].p)) { ok = true; break; }
               }
               if (!ok) continue;
             }
@@ -690,15 +754,21 @@
               if (rent && (areaOn || monthOn)) {
                 // 租房：面积段 / 租金段按小区（估算主力面积 / 估算月租）筛
                 var ia = areaOf(it, ps);
-                if (areaOn && !areaHit(state.area, ia)) continue;
+                if (areaOn && !hasBand(areaHit, state.area, ia)) continue;
                 if (monthOn) {
                   if (!rs) continue;
-                  if (!rentHit(state.rmonth, itemRent(it, rs, ps) * ia)) continue;
+                  if (!hasBand(rentHit, state.rmonth, itemRent(it, rs, ps) * ia)) continue;
                 }
+              }
+              if (!rent && (saleAreaOn || roomsOn)) {
+                // 买房：面积段 / 户型按小区（估算主力面积及其折算居室数）筛
+                var ia2 = areaOf(it, ps);
+                if (saleAreaOn && !hasBand(areaHitSale, state.area, ia2)) continue;
+                if (roomsOn && !hasBand(roomsHit, state.rooms, roomsOf(ia2))) continue;
               }
               matched.push(it);
             }
-            if ((ageOn || liftOn || areaOn || monthOn) && !matched.length) continue;
+            if ((ageOn || liftOn || areaOn || monthOn || saleAreaOn || roomsOn) && !matched.length) continue;
             if (q && !lineHit && !sNameHit && !matched.length) continue;
             if (stCount >= ST_CAP) { truncated = true; break; }
 
@@ -735,7 +805,7 @@
             if (cross) {
               // 跨线路：只列站点摘要（命中筛选时把命中的小区名列出来）
               var names = '';
-              if (q || areaOn || monthOn || ageOn || liftOn) {
+              if (q || areaOn || monthOn || ageOn || liftOn || saleAreaOn || roomsOn) {
                 var show = matched.slice(0, 8).map(function (x) {
                   if (rent && rs) return esc(x.n) + '（约 ' + money(itemRent(x, rs, ps) * areaOf(x, ps)) + ' 元/月）';
                   return esc(x.n) + (!rent && x.p ? '（' + wan(x.p) + '）' : '');
@@ -755,7 +825,7 @@
               list = list.slice(0, Math.max(0, remaining));
               total = total - matched.length + list.length;
             }
-            var showAll = !!(q || areaOn || monthOn || ageOn || liftOn);
+            var showAll = !!(q || areaOn || monthOn || ageOn || liftOn || saleAreaOn || roomsOn);
             for (var x = 0; x < list.length; x++) {
               var c = list[x], priceHtml;
               if (rent) {
@@ -797,15 +867,17 @@
 
         if (!stCount) {
           dom.meta.textContent = '没有匹配的站点 / 小区。';
-          dom.res.innerHTML = '<p class="f-hint">' + (bandOn || areaOn || monthOn || ageOn || liftOn
-            ? (rent ? '面积段 / 租金段 / 房龄 / 电梯只筛<strong>有估算样本</strong>的 1 公里小区；' : '价位段 / 房龄 / 电梯只筛<strong>有样本</strong>的站点与小区；')
-            : '') + '换个关键词，或把' + (rent ? '面积段 / 租金段' : '价位段') + '、房龄、电梯改回「不限」，也可以只选一条线路浏览。</p>';
+          dom.res.innerHTML = '<p class="f-hint">' + (bandOn || areaOn || monthOn || ageOn || liftOn || saleAreaOn || roomsOn
+            ? (rent ? '面积段 / 租金段 / 房龄 / 电梯只筛<strong>有估算样本</strong>的 1 公里小区；' : '价位段 / 房龄 / 电梯 / 面积段 / 户型只筛<strong>有样本</strong>的站点与小区；')
+            : '') + '换个关键词，或把' + (rent ? '面积段 / 租金段' : '价位段、面积段、户型') + '、房龄、电梯改回「不限」，也可以只选一条线路浏览。</p>';
           return;
         }
         var onTxt = [];
-        if (bandOn) onTxt.push('价位按站点参考价中位');
-        if (areaOn) onTxt.push('面积 ' + labelOf(AREA_BANDS, state.area));
-        if (monthOn) onTxt.push('月租 ' + labelOf(RENT_BANDS, state.rmonth));
+        if (bandOn) onTxt.push('价位 ' + labelsOf(BANDS, state.band) + '（按站点参考价中位 · 元/㎡）');
+        if (saleAreaOn) onTxt.push('面积 ' + labelsOf(AREA_BANDS_SALE, state.area) + '（按估算主力面积）');
+        if (roomsOn) onTxt.push('户型 ' + labelsOf(ROOMS, state.rooms) + '（按估算面积折算）');
+        if (areaOn) onTxt.push('面积 ' + labelsOf(AREA_BANDS, state.area));
+        if (monthOn) onTxt.push('月租 ' + labelsOf(RENT_BANDS, state.rmonth));
         if (ageOn) onTxt.push('房龄只筛有样本的小区');
         if (liftOn) onTxt.push(state.lift === '1' ? '有电梯（按房龄估算）' : '无电梯（按房龄估算）');
         var filterTxt = onTxt.length ? ' · 已筛：' + onTxt.join(' / ') : '';
