@@ -1071,3 +1071,6 @@ summary:hover .arrow { background: var(--md-primary-container); }
 #rent-1 summary:hover .arrow,
 details.subcard > summary:hover .arrow { background: var(--md-amber-container); }
 .ai-card summary:hover .arrow { background: var(--ai-red-soft); }
+
+/* R3：notebox 内的费用对照表去掉外层左右边距 */
+.notebox .tbl-wrap { margin: 8px 0 10px; background: var(--card); }
