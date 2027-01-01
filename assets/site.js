@@ -97,6 +97,7 @@
     }
     bindToggle('toggleAll', '#flow details');
     bindToggle('toggleLease', '#flow-lease details');
+    bindToggle('toggleRelocation', '#flow-relocation details');
 
     // 锚点深链：/ #buy-5 自动展开所在卡片并滚动到位
     function openForHash(hash, smooth) {
