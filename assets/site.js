@@ -185,6 +185,159 @@
     document.querySelectorAll('.toggle, .dl, summary, #toTop').forEach(addRipple);
   })();
 
+  /* ---------- 站内关键词搜索：Ctrl+F 式高亮全部命中并跳转 ---------- */
+  (function () {
+    var form = document.getElementById('siteSearch');
+    if (!form) return;
+    var input = document.getElementById('ssInput');
+    var clearBtn = document.getElementById('ssClear');
+    var bar = document.getElementById('ssBar');
+    var countEl = document.getElementById('ssCount');
+    var prevBtn = document.getElementById('ssPrev');
+    var nextBtn = document.getElementById('ssNext');
+    var root = document.querySelector('main');
+    if (!input || !root) return;
+
+    var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEMPLATE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, BUTTON: 1 };
+    var MAX_MARKS = 500;
+    var marks = [];
+    var current = -1;
+    var query = '';
+    var timer = null;
+    var capped = false;
+
+    function clearMarks() {
+      var parents = [];
+      for (var i = 0; i < marks.length; i++) {
+        var m = marks[i];
+        var p = m.parentNode;
+        if (!p) continue;
+        p.replaceChild(document.createTextNode(m.textContent), m);
+        if (parents.indexOf(p) === -1) parents.push(p);
+      }
+      for (var j = 0; j < parents.length; j++) {
+        try { parents[j].normalize(); } catch (e) { /* ignore */ }
+      }
+      marks = [];
+      current = -1;
+    }
+
+    function collectTextNodes() {
+      var out = [];
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          if (!node.nodeValue || !/\S/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          var p = node.parentElement;
+          if (!p || SKIP_TAGS[p.tagName]) return NodeFilter.FILTER_REJECT;
+          if (p.closest('.sr-only, .ss-bar, .ss-hint, .ss-count, .ss-input')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      var n;
+      while ((n = walker.nextNode())) out.push(n);
+      return out;
+    }
+
+    function setCount(text, empty) {
+      countEl.textContent = text;
+      countEl.className = empty ? 'ss-count ss-empty' : 'ss-count';
+    }
+
+    function go(i) {
+      if (!marks.length) return;
+      if (current >= 0 && marks[current]) marks[current].classList.remove('ss-hit--on');
+      current = ((i % marks.length) + marks.length) % marks.length;
+      var m = marks[current];
+      m.classList.add('ss-hit--on');
+      // 展开命中所在的折叠卡片
+      var node = m.parentElement;
+      while (node && node !== document.body) {
+        if (node.tagName === 'DETAILS' && !node.open) node.open = true;
+        node = node.parentElement;
+      }
+      setCount('共 ' + marks.length + ' 处命中，第 ' + (current + 1) + ' / ' + marks.length + ' 处' + (capped ? '（仅显示前 ' + MAX_MARKS + ' 处，可换个更具体的词）' : ''), false);
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          m.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'center' });
+        });
+      });
+    }
+
+    function runSearch(raw) {
+      clearMarks();
+      query = raw || '';
+      var t = query.trim();
+      if (!t) {
+        bar.hidden = true;
+        clearBtn.hidden = true;
+        setCount('', false);
+        return;
+      }
+      clearBtn.hidden = false;
+      bar.hidden = false;
+      capped = false;
+      var ql = t.toLowerCase();
+      var qlen = ql.length;
+      var nodes = collectTextNodes();
+      for (var i = 0; i < nodes.length; i++) {
+        if (marks.length >= MAX_MARKS) { capped = true; break; }
+        var node = nodes[i];
+        var text = node.nodeValue;
+        var lower = text.toLowerCase();
+        var idx = lower.indexOf(ql);
+        if (idx === -1) continue;
+        var frag = document.createDocumentFragment();
+        var last = 0;
+        while (idx !== -1) {
+          if (idx > last) frag.appendChild(document.createTextNode(text.slice(last, idx)));
+          var m = document.createElement('mark');
+          m.className = 'ss-hit';
+          m.textContent = text.slice(idx, idx + qlen);
+          frag.appendChild(m);
+          marks.push(m);
+          last = idx + qlen;
+          idx = lower.indexOf(ql, last);
+        }
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+      if (!marks.length) {
+        setCount('未找到「' + t + '」，换个词试试（如：增值税、维修资金、迁户口）', true);
+        prevBtn.disabled = nextBtn.disabled = true;
+        return;
+      }
+      prevBtn.disabled = nextBtn.disabled = false;
+      go(0);
+    }
+
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { runSearch(input.value); }, 180);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        clearTimeout(timer);
+        if (query !== input.value) runSearch(input.value);
+        if (marks.length) go(e.shiftKey ? current - 1 : current + 1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        clearTimeout(timer);
+        input.value = '';
+        runSearch('');
+      }
+    });
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      clearTimeout(timer);
+      input.value = '';
+      runSearch('');
+      input.focus();
+    });
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(current + 1); });
+  })();
+
   /* ---------- 贷款计算器 ---------- */
   (function () {
     var box = document.getElementById('loanCalc');
